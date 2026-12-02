@@ -1,6 +1,6 @@
 # Project: Figma → Webflow → DevLink/React → Vercel + Sanity
 
-Working name: TBD. Roy's portfolio project for design engineer / frontend web designer roles. The repo will be shown to interviewers, so the process and the reasoning matter as much as the output.
+Working name: **cauliflower** (placeholder; GitHub repo `headwall78/cauliflower`, private. The local folder stays `figma-to-vercel`). Roy's portfolio project for design engineer / frontend web designer roles. The repo will be shown to interviewers, so the process and the reasoning matter as much as the output.
 
 Global rules in `~/.claude/CLAUDE.md` still apply (explain the why, explain git/terminal concepts the first time, commit only when asked, consult `roy-design-taste` before visual decisions). This file adds project-specific rules.
 
@@ -120,7 +120,7 @@ Commit only when Roy asks. Suggest a commit after: tokens done, styles done, eac
 
 ## Open items
 
-- Project name, folder and GitHub repo
+- Final project name (working name `cauliflower`; repo can be renamed on GitHub later)
 - Keep an untouched reference duplicate of the kit next to the working copy (Roy to confirm one exists)
 - Fonts, colors and other decisions for stage 1
 - Relume license check
