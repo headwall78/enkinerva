@@ -1,0 +1,128 @@
+# Project: Figma → Webflow → DevLink/React → Vercel + Sanity
+
+Working name: TBD. Roy's portfolio project for design engineer / frontend web designer roles. The repo will be shown to interviewers, so the process and the reasoning matter as much as the output.
+
+Global rules in `~/.claude/CLAUDE.md` still apply (explain the why, explain git/terminal concepts the first time, commit only when asked, consult `roy-design-taste` before visual decisions). This file adds project-specific rules.
+
+## How we work
+
+**Roy decides:** brand colors, fonts and weights, radius, shadows, spacing feel, vector patterns, image choices, and all high-fidelity styling.
+
+**Claude builds:** variables/tokens, text and effect styles, components and variants, auto layout, the style guide page, documentation, alignment and consistency cleanup, sitemap/flow diagrams (FigJam), and wireframes assembled from Relume sections.
+
+**Full-page and hi-fi drafts on request.** Roy may ask for complete page designs as raw material, then pull pieces out and rework them to his taste. Never start one unprompted. A draft is source material, not a deliverable, and it follows the rules in "Drafts and provenance".
+
+**Gated stages.** Finish one stage, show the result, stop, and wait for Roy's edits and approval before the next. Before editing a Figma file Roy has touched, re-read it. Never overwrite his manual changes.
+
+**Explain decisions.** For each structural choice (token layering, scopes, naming), say what it is and why. Roy needs to be able to explain it in an interview.
+
+## Stages
+
+1. Decisions brief (fonts, colors, radius, shadows, naming)
+2. Variables/tokens (primitives → semantic → component)
+3. Text and effect styles bound to variables
+4. Components and variants
+5. Style guide page, bound to the tokens
+6. Sitemap and user flows (FigJam)
+7. Wireframes from Relume sections
+8. Webflow build (Client First)
+9. DevLink export to React
+10. Next.js app with Tailwind v4
+11. Sanity (embedded Studio)
+12. Deploy to Vercel
+13. Webflow code components (see below)
+
+## Figma rules
+
+- **Work only in Roy's working copy of the Relume Figma Kit (v3.7):** file key `mWdOYQmxgCDnootPoeSVUi`, in headwall's Team (Professional plan, Full seat). Edit access was confirmed on 2026-12-01. Community originals are read-only; never target them. If a call says "no edit access", the wrong Figma account is probably connected (see below); do not retry blindly.
+- **Use the claude.ai "Figma" connector, not the `figma-to-code` plugin.** They are signed into two different Figma accounts. The connector sees headwall's Team (Professional: about 200 MCP calls a day). The plugin sees a Starter team (about 20 calls a month) and reported no edit access. Roy's other Figma teams (Starter) are also capped, so keep all project files in headwall's Team. In VS Code, check `/mcp` and confirm a Figma `whoami` shows headwall's Team on `pro`.
+- Call `create_session` before any other Figma file tool. Load `figma-use` before `use_figma`. For library work (variables, variants, components) also load `figma-generate-library`. Load `figma-generate-design` only when Roy has asked for a draft, and use design-system components and variables rather than loose shapes.
+- Return all created/mutated node IDs from every write. Set `variable.scopes` explicitly. Use auto layout for related children. One screenshot to check, one after a fix, then stop.
+
+### What the kit contains (v3.6 read 2026-10-29; v3.7 working copy re-checked 2026-12-01 with the same structure)
+
+The v3.7 copy has 74 pages, the same 5 collections and variable counts, 42 text styles, 7 effect styles and no paint styles; color variables are still `ALL_SCOPES`. The details below were first read on v3.6.
+
+- 5 variable collections: Primitives (8 neutral grays + 17 opacity variants), Color Schemes (one scheme, 5 slots: Text, Foreground, Background, Border, Accent), Typography (11 font sizes, Desktop/Mobile), Spacing & Sizing (containers, max widths, page/section padding, Desktop/Mobile), UI Styles (3 radii, all 0; 2 stroke widths).
+- 42 text styles (`Heading/H1`, `Text/Large/Bold`, ...), 7 effect styles, no paint styles.
+- All color variables use `ALL_SCOPES`; number variables are scoped correctly.
+- Gaps to fill: no brand colors, no font family/weight/line-height variables, no general spacing scale (4/8/16...), only one color scheme.
+- Unverified: which variables the components actually bind to. Check a real hero and a navbar before renaming anything. Prefer extending Relume's existing variable names over replacing them.
+
+### Token architecture
+
+Primitives (raw palette, type scale, spacing) → semantic (`text-primary`, `surface`, `border-subtle`, as color schemes with modes) → component-level only where needed. Names stay Client First-compatible so the same names carry into Webflow and code. Variables cannot hold images or patterns: those live as components, styles or fills.
+
+## Tokens in code
+
+- `tokens/tokens.json` is the code-side record of the Figma variables. A generated CSS file feeds Tailwind v4 `@theme`.
+- Direction is Figma → file. Writing back to Figma is untested; verify before relying on it.
+- No hard-coded hex values, font names or pixel sizes in components. Everything references a token.
+
+## Webflow
+
+- Use the `webflow-mcp` connection (see global notes for site IDs).
+- Client First naming. Mirror the tokens as Webflow variables.
+- Build recurring UI as real **Webflow Components**: DevLink only exports Components.
+- Name CMS fields with the Sanity schema in mind. Keep a migration spec at `docs/migration-spec.md`.
+
+## App stack
+
+- Next.js (App Router), TypeScript, Tailwind v4, deployed on Vercel.
+- Sanity Studio **embedded** in the Next app at `/studio`, one repo, one deploy.
+- Sanity and Vercel MCP servers need authorizing through `/mcp` before use. Tell Roy if a task needs one that is not connected.
+- Pin Node with `.nvmrc` (see global machine quirks).
+
+## Webflow code components
+
+Separate project: `~/Projects/webflow-code-components` (see its CLAUDE.md). Components written here should be portable to it: no app-specific imports, props documented, styles from tokens.
+
+## Relume
+
+- Reference sources: the Relume Figma Kit duplicate, and the Relume React component library connector (search, list, fetch code, Tailwind preset).
+- **Do not commit** Relume Kit contents, Relume React component source, or Figma exports to this repo until Roy has checked Relume's license terms. Keep them in a gitignored `relume/` folder.
+- Use Relume as reference. What goes in the repo should be Roy's own tokens, components and decisions.
+
+## Drafts and provenance
+
+Keeps draft material separate so it is easy to harvest from and easy to leave out later.
+
+- **Figma:** drafts go on a page named `Drafts (scratch)` in Roy's file, one frame per draft, named `DRAFT-<topic>-<date>`. Never build drafts on the Wireframe, Design or Style Guide pages.
+- **Harvesting:** when Roy pulls a piece into the real design, he (or I, on his word) copies it out and rebuilds it from tokens and components. Do not move the draft frame itself.
+- **Repo:** anything draft-related (exports, screenshots, generated code, notes) lives in `drafts/` and is gitignored. It never gets committed.
+- **Provenance log:** keep `docs/process-log.md` as a short, plain list of what was drafted, what Roy changed and why. It is for Roy's own use and for the "How this was built" write-up. It is committed only if Roy decides to.
+- Keep Roy's personal skills, notes and memory out of the repo (they stay in `~/.claude`).
+
+## Before sharing the repo
+
+Run this checklist when Roy says he is ready to share. Do not run any step that rewrites history without his explicit go-ahead.
+
+1. **Secrets and tokens:** scan for API keys, Sanity/Vercel/Figma/Webflow tokens, `.env` files. Rotate anything that was ever committed.
+2. **Licensed material:** confirm no Relume Kit contents, Relume React source or Figma exports are tracked (see Relume).
+3. **Scratch and drafts:** confirm `drafts/`, `relume/`, exports and test files are untracked and not in history.
+4. **Personal material:** remove personal notes, private skill excerpts and anything about other clients or employers.
+5. **History:** review `git log`. Preferred approach is a **clean export**: create a fresh repo from the final tree and curate a readable history, leaving the working repo untouched. Only rewrite the existing repo's history (rebase/`git filter-repo`) if Roy asks, after a backup, and never force-push without confirming.
+6. **Docs:** README, decision notes and the migration spec are accurate and current. Include a short "How this was built" section with two parts. Roy decides the final wording; Claude only checks that it is accurate.
+   - **Design (Figma):** creative direction, colors, fonts, patterns, imagery and detailing are Roy's. The token system and component structure were built with Claude's help under Roy's direction. Do not describe the design system as hand-built from scratch if it was not, and do not itemize every tool used. Whatever is written must be something Roy would repeat if asked directly.
+   - **Build (Webflow, DevLink, Next.js, Sanity, Vercel):** state openly that this was substantially AI-assisted, how Roy directed it (CLAUDE.md, skills, decision notes) and what Roy reviewed and verified himself.
+   - **Design evidence to include:** the style guide, short notes on why each font and color was chosen, and Roy's own patterns and images. Draft-versus-final comparisons are optional and only if Roy chooses to show them.
+7. **Final check:** fresh clone, install, build, run. Check Lighthouse and accessibility. Check that links and screenshots in the README work.
+
+## Docs to keep current
+
+- `README.md`: what this is, the pipeline, how to run it.
+- `docs/decisions/`: one short note per structural decision (context, decision, why).
+- `docs/migration-spec.md`: Webflow → React/Sanity mapping.
+
+## Git
+
+Commit only when Roy asks. Suggest a commit after: tokens done, styles done, each component set, style guide, each pipeline stage.
+
+## Open items
+
+- Project name, folder and GitHub repo
+- Keep an untouched reference duplicate of the kit next to the working copy (Roy to confirm one exists)
+- Fonts, colors and other decisions for stage 1
+- Relume license check
+- Whether the Figma → token file sync round trip works
+- How the README describes the AI-assisted process (Roy's call)
