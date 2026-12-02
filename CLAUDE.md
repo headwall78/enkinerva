@@ -21,16 +21,19 @@ Global rules in `~/.claude/CLAUDE.md` still apply (explain the why, explain git/
 1. Decisions brief (fonts, colors, radius, shadows, naming)
 2. Variables/tokens (primitives → semantic → component)
 3. Text and effect styles bound to variables
-4. Components and variants
+4. Shared components only: Button (re-point fills to the color scheme) and any other primitives every section uses
 5. Style guide page, bound to the tokens
 6. Sitemap and user flows (FigJam)
 7. Wireframes from Relume sections
+7b. Used-components pass: list the Kit components the wireframe actually uses; bind inner spacing to tokens, add Roy's variants and note content fields **only in those**
 8. Webflow build (Client First)
 9. DevLink export to React
 10. Next.js app with Tailwind v4
 11. Sanity (embedded Studio)
 12. Deploy to Vercel
 13. Webflow code components (see below)
+
+**Selective by default.** Roy will use a small fraction of the Kit. Shared things every component already points at (color scheme values, text styles, radius and stroke variables, the Button component) are changed once for the whole Kit, because that is one or two calls. Per-component work (spacing bindings, variants, content notes) is done only on components the wireframe uses. Leave unused Kit components untouched.
 
 ## Figma rules
 
@@ -47,7 +50,7 @@ The v3.7 copy has 74 pages, the same 5 collections and variable counts, 42 text 
 - 42 text styles (`Heading/H1`, `Text/Large/Bold`, ...), 7 effect styles, no paint styles.
 - All color variables use `ALL_SCOPES`; number variables are scoped correctly.
 - Gaps to fill: no brand colors, no font family/weight/line-height variables, no general spacing scale (4/8/16...), only one color scheme.
-- Unverified: which variables the components actually bind to. Check a real hero and a navbar before renaming anything. Prefer extending Relume's existing variable names over replacing them.
+- Bindings (checked 2026-12-01 on Navbar 1 and Header 1, desktop): all solid colors are bound, all text uses text styles, and page padding, section padding, container width and radius are bound. **But** button fills bind to `Primitives / Neutral Darkest` / `White` directly, not to the color scheme, and inner gaps and paddings are hard-coded. So recoloring the scheme will not recolor buttons until the Button component is re-pointed, and spacing needs binding only in components we actually use. Prefer extending Relume's existing variable names over replacing them (the Relume React code uses the same scheme names, e.g. `bg-scheme-background`).
 
 ### Token architecture
 
