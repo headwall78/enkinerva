@@ -37,7 +37,7 @@ Global rules in `~/.claude/CLAUDE.md` still apply (explain the why, explain git/
 
 ## Figma rules
 
-- **Work only in Roy's working copy of the Relume Figma Kit (v3.7):** file key `mWdOYQmxgCDnootPoeSVUi`, in headwall's Team (Professional plan, Full seat). Edit access was confirmed on 2026-12-01. Community originals are read-only; never target them. If a call says "no edit access", the wrong Figma account is probably connected (see below); do not retry blindly.
+- **Work only in Roy's working copy of the Relume Figma Kit (v3.7):** file key `mWdOYQmxgCDnootPoeSVUi`, in headwall's Team (Professional plan, Full seat). Edit access was confirmed on 2026-12-01. This is the only working copy (Roy deleted a second duplicate on 2026-12-02); no separate reference copy is kept, since a fresh one can be duplicated from Figma Community. Community originals are read-only; never target them. If a call says "no edit access", the wrong Figma account is probably connected (see below); do not retry blindly.
 - **Use the claude.ai "Figma" connector, not the `figma-to-code` plugin.** They are signed into two different Figma accounts. The connector sees headwall's Team (Professional: about 200 MCP calls a day). The plugin sees a Starter team (about 20 calls a month) and reported no edit access. Roy's other Figma teams (Starter) are also capped, so keep all project files in headwall's Team. In VS Code, check `/mcp` and confirm a Figma `whoami` shows headwall's Team on `pro`.
 - Call `create_session` before any other Figma file tool. Load `figma-use` before `use_figma`. For library work (variables, variants, components) also load `figma-generate-library`. Load `figma-generate-design` only when Roy has asked for a draft, and use design-system components and variables rather than loose shapes.
 - Return all created/mutated node IDs from every write. Set `variable.scopes` explicitly. Use auto layout for related children. One screenshot to check, one after a fix, then stop.
@@ -124,7 +124,6 @@ Commit only when Roy asks. Suggest a commit after: tokens done, styles done, eac
 ## Open items
 
 - Final project name (working name `cauliflower`; repo can be renamed on GitHub later)
-- Keep an untouched reference duplicate of the kit next to the working copy (Roy to confirm one exists)
 - Fonts, colors and other decisions for stage 1
 - Relume license check
 - Whether the Figma → token file sync round trip works

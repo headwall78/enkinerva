@@ -1,0 +1,163 @@
+# Data model
+
+*Status: draft, 2026-12-02. Designed for Webflow CMS first and Sanity later; names are chosen to carry across both. See `docs/decisions/0001-content-model.md` for why the content is split this way.*
+
+## Overview
+
+```
+Event ──venue──────────▶ Place ◀──usual place── Group
+  ├──organizer──▶ Group
+  └──organizer──▶ Company ──site stack──▶ Stack
+                     └──signals──▶ Signal
+
+Event, Group, Place, Company ──topics──▶ Topic
+```
+
+- Five **content collections**: Event, Group, Place, Company, Resource (Pick comes later). An Event can link to the Place it happens at and the Group or Company that runs it.
+- One shared **Topic** collection for tags that apply across types (Webflow, React, motion, accessibility…). It is the one filter that works across every content type.
+- **Area** (which part of the Bay Area) is a fixed list, so it is an option field, not a collection.
+
+## Shared fields (every content collection)
+
+| Field | Webflow type | Sanity type | Notes |
+|---|---|---|---|
+| `name` | Plain text (the Name field) | `string` | |
+| `slug` | Slug | `slug` | URL of the item page |
+| `summary` | Plain text, max ~160 chars | `string` | One line shown in lists |
+| `description` | Rich text | Portable Text (`array` of blocks) | Shown on the item page and when a row is expanded |
+| `area` | Option: SF, East Bay, Peninsula, South Bay, North Bay, Online | `string` with a list | Single choice |
+| `topics` | Multi-reference → Topic | `array` of `reference` → `topic` | Cross-type filter |
+| `website` | Link | `url` | |
+| `image` | Image | `image` with `alt` | Alt text required |
+| `featured` | Switch | `boolean` | Pin to the top of lists |
+| `lastChecked` | Date | `date` | Shown publicly as "Checked Dec 2026"; drives a re-check reminder |
+| `sourceNote` | Plain text | `string` | Internal: where the information came from. Not shown on the site. |
+
+## Event
+
+Big one-off events only, announced well in advance (conferences, design weeks, notable talks). Reviewed about weekly.
+
+| Field | Webflow type | Sanity type | Notes |
+|---|---|---|---|
+| `kind` | Option: Conference, Design week or festival, Talk, Workshop, Hackathon, Exhibition | `string` list | Subcategory in the explorer tree |
+| `angle` | Option: Design-leaning, Build-leaning, Both | `string` list | See `docs/scope.md`. Filterable. |
+| `startDate` | Date (with time) | `datetime` | Lists sort by this |
+| `endDate` | Date (with time) | `datetime` | Optional; multi-day events. Used to hide the event once it is over. |
+| `cost` | Option: Free, Paid, Mixed | `string` list | |
+| `format` | Option: In person, Online, Hybrid | `string` list | |
+| `ticketUrl` | Link | `url` | Registration or tickets |
+| `venue` | Reference → Place | `reference` → `place` | Optional; plain-text fallback below |
+| `venueText` | Plain text | `string` | For venues not worth a Place entry |
+| `organizerGroup` | Reference → Group | `reference` → `group` | Optional |
+| `organizerCompany` | Reference → Company | `reference` → `company` | Optional. Two fields in Webflow because a reference points at one collection; in Sanity this can be one `organizer` reference to either type. |
+
+**Past events:** Webflow collection lists can filter by date ("start date is in the future"), so finished events drop off the explorer without manual work and stay reachable on an archive list. In Next.js the same filter is part of the query.
+
+## Group
+
+Recurring meetups, talk series and communities.
+
+| Field | Webflow type | Sanity type | Notes |
+|---|---|---|---|
+| `kind` | Option: Meetup, Talk series, Workshop series, Online community, Conference | `string` list | Subcategory in the explorer tree |
+| `angle` | Option: Design-leaning, Build-leaning, Both | `string` list | Same as Event |
+| `frequency` | Option: Weekly, Monthly, Quarterly, Yearly, Irregular, Always on | `string` list | |
+| `cost` | Option: Free, Paid, Mixed | `string` list | |
+| `format` | Option: In person, Online, Hybrid | `string` list | |
+| `calendarFeedUrl` | Link | `url` | Public iCal/ICS feed for the Next meetup widget. Empty if none. |
+| `joinUrl` | Link | `url` | Slack/Discord invite, Luma or Meetup page |
+| `usualPlace` | Reference → Place | `reference` → `place` | Optional: where it usually meets |
+
+## Place
+
+Coworking, maker spaces, laptop-friendly cafés and venues.
+
+| Field | Webflow type | Sanity type | Notes |
+|---|---|---|---|
+| `kind` | Option: Coworking, Maker space, Café, Event venue, Library | `string` list | Subcategory in the explorer tree |
+| `address` | Plain text | `string` | |
+| `neighborhood` | Plain text | `string` | e.g. "SoMa", "Temescal" |
+| `latitude` / `longitude` | Number / Number | `geopoint` | Webflow has no map field; two numbers it is. Sanity uses one `geopoint`. |
+| `cost` | Option: Free, Day pass, Membership, Buy something | `string` list | |
+| `laptopFriendly` | Switch | `boolean` | |
+| `hostsEvents` | Switch | `boolean` | |
+| `nearestTransit` | Plain text | `string` | e.g. "16th St Mission BART, 4 min walk" |
+
+## Company
+
+Bay Area companies where design engineering visibly happens. Listing rules are in `docs/scope.md` (stricter than other types, because a listing reads as an endorsement).
+
+| Field | Webflow type | Sanity type | Notes |
+|---|---|---|---|
+| `kind` | Option: Product company, Agency or studio, Startup, Nonprofit | `string` list | Subcategory in the explorer tree |
+| `whyListed` | Plain text, required, max ~140 chars | `string` (required) | The curator's one-line reason. Shown prominently. |
+| `signals` | Multi-reference → Signal | `array` of `reference` → `signal` | At least one required: Hires for these roles, Publishes talks or writing, Open-source design work, Notable site, Hosts or sponsors events. Filterable ("hiring design engineers"). |
+| `siteStack` | Multi-reference → Stack | `array` of `reference` → `stack` | Webflow, Next.js, Framer, Astro… Multi-select, so it needs its own small collection in Webflow (option fields allow only one value). |
+| `size` | Option: 1–10, 11–50, 51–200, 201–1000, 1000+ | `string` list | |
+| `workStyle` | Option: On site, Hybrid, Remote friendly | `string` list | |
+| `careersUrl` | Link | `url` | Link out only; no job listings on this site |
+| `siteNotes` | Plain text | `string` | One line on what's notable about their site |
+
+## Taxonomy collections
+
+| Collection | Fields | Used by |
+|---|---|---|
+| **Topic** | `name`, `slug`, `color` (optional) | Event, Group, Place, Company, Resource |
+| **Stack** | `name`, `slug`, `website` | Company (`siteStack`), Resource (`worksWith`) |
+| **Signal** | `name`, `slug`, `description` | Company (`signals`). A fixed list of five, kept as a collection only because Webflow option fields are single-choice. |
+
+## Resource
+
+Tools to use and things to read. Not limited to the Bay Area (see `docs/scope.md`).
+
+| Field | Webflow type | Sanity type | Notes |
+|---|---|---|---|
+| `kind` | Option: Tool, Library or framework, Article or guide, Course, Newsletter, Podcast or video, Book | `string` list | List grouping in the explorer |
+| `angle` | Option: Design-leaning, Build-leaning, Both | `string` list | Same as Event and Group |
+| `pricing` | Option: Free, Free tier, Paid, Open source | `string` list | |
+| `author` | Plain text | `string` | Person or organization behind it |
+| `worksWith` | Multi-reference → Stack | `array` of `reference` → `stack` | e.g. a library that works with Webflow or Next.js. Reuses the Stack collection. |
+| `testedNote` | Plain text | `string` | Optional: Roy's own note from using it ("tested as a Webflow code component, Dec 2026") |
+
+The `area` shared field is optional here (most resources are online); leave it empty unless something is Bay Area-specific.
+
+## How lists are grouped in the explorer
+
+Each collection is grouped the way its readers think about it, not all the same way. Headings appear only when a collection has more than about 12 entries and the groups are reasonably balanced; otherwise the list is flat, with the subcategory shown as a tag. Every subcategory is still a filter on the search page.
+
+| Collection | Grouped by |
+|---|---|
+| Event | Time: This week, This month, Later (fallback: sorted by date with the month on each row) |
+| Group | `kind` |
+| Place | `area` |
+| Company | None (A–Z) |
+| Resource | `kind` |
+
+## Search filters per collection
+
+Each collection is searched and filtered on its own (decision 0002). Every list also has a quick text search on `name` and `summary`.
+
+| Collection | Filters |
+|---|---|
+| Event | Date range, `kind`, `angle`, `cost`, `format`, `area`, `topics` |
+| Group | `kind`, `angle`, `frequency`, `cost`, `format`, `area`, `topics` |
+| Place | `kind`, `area`, `cost`, `laptopFriendly`, `hostsEvents`, `topics` |
+| Company | `kind`, `signals`, `siteStack`, `size`, `workStyle`, `area`, `topics` |
+| Resource | `kind`, `angle`, `pricing`, `worksWith`, `topics` |
+
+**Topic pages** (`/topics/<slug>`) list every entry with that topic, grouped by collection, for browsing across types.
+
+## Later collections (not in version 1)
+
+- **Pick:** `title`, `date`, `items` (references to any type), `note`. In Sanity this becomes one reference field across several types; in Webflow it needs one multi-reference field per type.
+
+## Webflow limits to check during the build
+
+- Option fields are single choice, so anything multi-select becomes a multi-reference to a small collection.
+- Webflow caps how many reference fields a collection can have, and how many nested collection lists a page can hold. This model uses at most four reference fields per collection (Event: venue, organizerGroup, organizerCompany, topics; Company: siteStack, signals, topics); check the current numbers before adding more.
+- CMS item limits depend on the site plan.
+
+## Naming
+
+- Field names are camelCase here because that is what Sanity and code use. In Webflow, the display name can be friendly ("Last checked"), but the field's slug should match (`last-checked` maps to `lastChecked`).
+- The migration spec (`docs/migration-spec.md`, written at Stage 8) records the exact Webflow-to-Sanity mapping.
