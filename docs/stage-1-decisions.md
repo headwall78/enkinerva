@@ -14,6 +14,7 @@
 | Main text and light surfaces | `#F7E1C6` | 10.95:1 on the main background. Shades for secondary text and borders. |
 | Green | `#00A276` | Small things: tags, status dots, alternate text. As small text it needs a lighter version (about `#00B987`) to pass contrast. |
 | Red | `#BF291F` | Small things: tags, status dots. Not readable as text on the dark background (2.35:1); use as a fill with `#F7E1C6` text on it (4.66:1). |
+| Buttons | `#BD331C` | Primary button fill with cream `#F7E1C6` labels (4.53:1). Roy picked `#C3341D`; it was darkened one barely visible step so cream labels pass at any size (4.32:1 before). Open, deferred until designs exist: it is nearly identical to status red (1.08:1), so decide whether red means action, urgency or both. |
 | Coral | `#F8865C` | From the original palette. Readable as text on the background (5.67:1). Role to be decided while prototyping. |
 | Navy | `#293950` | From the original palette. A possible panel surface (1.19:1 against the background: subtle layering). |
 
@@ -35,6 +36,13 @@ Contrast between two monospace fonts comes from weight and role, not shape.
 ## Shape
 
 **Sharp corners: radius 0** everywhere. The Kit's radius variables are already 0, so nothing changes there.
+
+## Style guide direction (Stage 5, after the design settles)
+
+- Eye-catching and creative, closer to an agency brand-guidelines document than a plain token sheet. Roy's reference: brand guidelines Noise 13 made for a client project.
+- Built from **panels**, one per aspect of the design (color, type, buttons, patterns, and so on), with a consistent panel structure across them.
+- Includes **patterns** Roy will create for the site (not made yet).
+- Deferred until the palette and type have been through a few rounds of prototyping.
 
 ## Not decided yet
 

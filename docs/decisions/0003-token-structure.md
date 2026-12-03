@@ -29,6 +29,8 @@ Text on Background 10.95:1, on Foreground 9.06:1. Text Secondary 7.89:1 and 6.53
 
 ## Known follow-ups
 
-- Buttons bind directly to `Neutral Darkest` and `White`, so they now render dark on dark. Stage 4 re-points the Button component to scheme roles.
+- ~~Buttons bind directly to `Neutral Darkest` and `White`, so they render dark on dark.~~ Done in Stage 4 (2026-12-02): added `Color/Button` (`#BD331C`) and scheme roles `Button` and `Button Text`; all 56 Button variants (132 paints) now use scheme roles, with none left on the primitives. Primary is red with cream labels, Secondary is a cream outline, Tertiary and Link are cream text. `Alternate=True` is now the inverse for light surfaces (cream fill, dark text).
+- The Button set's showcase frame on the Style Guide page still has a white background; restyle it in Stage 5.
+- Button labels use `Text/Regular/Normal` (Courier Prime). Whether interface labels switch to IBM Plex Mono is Roy's call.
 - The Relume placeholder logo is a dark image and disappears on the dark background. Replace it in the design stage.
 - Text styles still use Relume's fonts until Stage 3.
