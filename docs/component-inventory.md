@@ -37,7 +37,7 @@ The same pattern holds for every row below.
 |---|---|---|---|---|
 | 1 | **Button** (Kit, done) | Style, Small, Alternate, Icon position | Label | Everywhere |
 | 2 | **Icon** | Name (13 icons) | – | Rail, tab bar, search, links |
-| 3 | **Tag** | Style: Outline, Solid, Active (green, filter), Selected (cream fill) · Removable: yes/no | Text (`topics`, `angle`, `kind`) | Topic chips, filter chips, row tags, kind chips, title chips |
+| 3 | **Tag** | Style: Outline (Default, Hover), Active (green filter, with ×), Selected (cream fill). Solid was folded into Selected (they looked the same); only Active is removable | Text (`topics`, `angle`, `kind`) | Topic chips, filter chips, row tags, kind chips, title chips |
 | 4 | **Label tab** | Surface: Background, Peach | Text | Text on patterns and images ("Image 01", the rail wordmark style, top bar brand/status) |
 | 5 | **Date box** | Highlight: off/on (Peach) · Size: Desktop (112), Compact (72) | Top (`startDate` month, weekday or kind), Main (day or index) | All box rows |
 
