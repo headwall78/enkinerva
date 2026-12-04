@@ -71,7 +71,7 @@ The same pattern holds for every row below.
 | 24 | **Detail header** | – | Breadcrumb, URL, title, summary | Every detail page, About, topic |
 | 25 | **Facts grid** | Columns: 4, 2 | 8 Facts | Detail pages |
 | 26 | **Detail footer** | – | Last checked (`lastChecked`), Official site (`website`), Report a change | Detail pages |
-| 27 | **Hero cells** | Cell: Intro, Image, Pattern, Stat, Next up, Index, Scroll strip | Atoms above | Hero #1 desktop and compact mobile |
+| 27 | **Hero cell** | Cell: Intro, Image, Pattern, Stat, Next up, Index, Scroll strip · Size: Desktop, Mobile (no mobile Index) | Atoms above | Hero #1 desktop and compact mobile |
 
 ## Not components (layout, built per page)
 
