@@ -51,13 +51,13 @@ The same pattern holds for every row below.
 | 9 | **List row** (exists as draft) | State: Default, Hover, Selected · Size: Desktop, Mobile | `name`, `startDate`, place, `angle` tag | Explorer list |
 | 10 | **Box row** | Size: Desktop, Mobile · Highlight | `name`, meta line, Date box content, arrow | More like this, This week, Next up, Start here |
 | 11 | **Group heading** | State: Open, Closed | Title (month, kind, area), count | List column, topic list, mobile sticky headings |
-| 12 | **Section header** | Right label: yes/no | Title, right label | Every detail-panel section |
+| 12 | **Section header** | – (right label is a Show right label toggle, not a variant) | Title, right label | Every detail-panel section |
 | 13 | **Fact** | – | Label, value (one data-model field each) | Facts grids (desktop 4 columns, mobile 2) |
-| 14 | **Card** | Surface: Background, Foreground, Deep Teal | Eyebrow, title (a reference's `name`), meta | Where and who, Featured |
-| 15 | **Callout** | Tone: Deep Teal, Foreground | Eyebrow, text (`whyListed`, `testedNote`, the About test) | Company, Resource, About |
-| 16 | **Index row** | State: Default, Selected | Number, title, count | About contents, hero index |
+| 14 | **Card** | Surface: Background, Foreground, Deep Teal · State: Default, Hover | Eyebrow, title (a reference's `name`), meta | Where and who, Featured |
+| 15 | **Callout** | Tone: Deep Teal, Foreground, Peach (navy text) | Eyebrow, text (`whyListed`, `testedNote`, the About test) | Company, Resource, About |
+| 16 | **Index row** | State: Default, Hover, Selected | Number, title, count | About contents, hero index |
 | 17 | **Search bar** | Size: Desktop, Mobile | Placeholder, Filters button | List column |
-| 18 | **Pattern tile** | Pattern: Lines up, Lines down, Stripes, Grid, Image placeholder · Surface | Label tab text | Hero cells, empty states, image placeholders, map |
+| 18 | **Pattern tile** | Pattern: Lines up, Lines down, Stripes, Grid, Image placeholder (Foreground surface only until Roy's patterns exist) | Label tab text | Hero cells, empty states, image placeholders, map |
 | 19 | **Empty state** | – | Tag, heading, body, actions slot | No results, no filter matches, no upcoming events |
 
 ## 3. Organisms
