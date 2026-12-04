@@ -14,7 +14,7 @@
 | Main text and light surfaces | `#F7E1C6` | 10.95:1 on the main background. Shades for secondary text and borders. |
 | Green | `#00A276` | Small things: tags, status dots, alternate text. As small text it needs a lighter version (about `#00B987`) to pass contrast. |
 | Red | `#BF291F` | Small things: tags, status dots. Not readable as text on the dark background (2.35:1); use as a fill with `#F7E1C6` text on it (4.66:1). |
-| Buttons | `#BD331C` | Primary button fill with cream `#F7E1C6` labels (4.53:1). Roy picked `#C3341D`; it was darkened one barely visible step so cream labels pass at any size (4.32:1 before). Open, deferred until designs exist: it is nearly identical to status red (1.08:1), so decide whether red means action, urgency or both. |
+| Buttons | `#BD331C` | Primary button fill with cream `#F7E1C6` labels (4.53:1). Roy picked `#C3341D`; it was darkened one barely visible step so cream labels pass at any size (4.32:1 before). Decided 2026-12-03: red means action (decision 0004). |
 | Coral | `#FFA17F` | Changed from `#F8865C` on 2026-12-02. 7.06:1 on the main background; dark navy text on it 7.06:1. Distinct from Peach (1.23:1 between them), so the two read as a light and a deeper version of one hue. Role still being decided. |
 | Peach | `#F68962` | Added 2026-12-02 for alternate backgrounds and accents. 5.74:1 on the main background; dark navy text on it is 5.74:1. Coral was changed to `#FFA17F` so the two no longer clash. |
 | Deep teal | `#13433A` | Added 2026-12-02 for alternate backgrounds and accents. Cream text on it 8.74:1; as text on cream 8.74:1. Close to the main background (1.25:1), so it separates surfaces subtly. |
@@ -22,13 +22,13 @@
 
 Shades and tints of the two main colors are generated in Stage 2 and adjusted while prototyping.
 
-Open: whether accents mean **status** (new / live, urgent / ending) or there is **a color per content type**.
+Decided 2026-12-03: accents carry no fixed meaning; red means action; colors follow a balance rule. See decision 0004.
 
 ## Typography
 
 | Use | Font | Notes |
 |---|---|---|
-| Headings, and possibly interface text (rail labels, tags, buttons, counts) | **IBM Plex Mono**, SemiBold or Bold | Open source (Google Fonts); fine for Webflow and Next.js. Provisional: Roy may revisit after the first designs. |
+| Headings, and possibly interface text (rail labels, tags, buttons, counts) | **IBM Plex Mono**, SemiBold or Bold | Open source (Google Fonts); fine for Webflow and Next.js. Confirmed by Roy 2026-12-03, including Plex Mono Medium uppercase for small interface labels. |
 | Body and reading text | **Courier Prime**, Regular | Open source, screen-optimized, on Google Fonts. Chosen over the system Courier / Courier New, which are not licensed for web use. |
 
 Starting points: body 16–17px minimum, line height about 1.6, regular weight (light text on dark backgrounds looks thinner). Monospace text is wide: a 340px list column fits about 30–35 characters per line at 16px, so list rows are designed for two-line names.
@@ -61,4 +61,7 @@ For this project the same skeleton fits: dark `#1F2E3A` panels, cream text, and 
 
 - Shadows and depth (on a dark background, borders and surface shades do more work than shadows)
 - Spacing feel
-- Icons for the rail
+
+## Decided 2026-12-03
+
+- Icons: keep the current line icons (Lucide-style, drawn as placeholders in the drafts). Before the build, swap them for the matching icons from the open-source Lucide set, so they're consistent and licensed.
