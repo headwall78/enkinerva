@@ -109,7 +109,11 @@ Run this checklist when Roy says he is ready to share. Do not run any step that 
    - **Design (Figma):** creative direction, colors, fonts, patterns, imagery and detailing are Roy's. The token system and component structure were built with Claude's help under Roy's direction. Do not describe the design system as hand-built from scratch if it was not, and do not itemize every tool used. Whatever is written must be something Roy would repeat if asked directly.
    - **Build (Webflow, DevLink, Next.js, Sanity, Vercel):** state openly that this was substantially AI-assisted, how Roy directed it (CLAUDE.md, skills, decision notes) and what Roy reviewed and verified himself.
    - **Design evidence to include:** the style guide, short notes on why each font and color was chosen, and Roy's own patterns and images. Draft-versus-final comparisons are optional and only if Roy chooses to show them.
-7. **Final check:** fresh clone, install, build, run. Check Lighthouse and accessibility. Check that links and screenshots in the README work.
+7. **Figma file cleanup** (Roy deletes the unused Kit pages and components once the project is finished):
+   - First move the Kit's Button component set (page "↳ Style Guide", node `4179:8871`) onto "Components (cauliflower)". Moving keeps its instances linked; deleting the page would leave every button as a missing-component instance.
+   - Check no other Kit component is used on Roy's pages before deleting the rest (variables and text styles belong to the file, not a page, so they survive).
+   - Afterwards, scan Roy's pages for instances with a missing main component, and list unused Kit variables and styles for Roy to decide on.
+8. **Final check:** fresh clone, install, build, run. Check Lighthouse and accessibility. Check that links and screenshots in the README work.
 
 ## Docs to keep current
 
