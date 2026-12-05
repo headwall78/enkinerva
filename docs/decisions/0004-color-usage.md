@@ -13,7 +13,7 @@ The palette now has two base colors (dark navy `#1F2E3A`, cream `#F7E1C6`) and s
 3. **Balance rule, roughly 70 / 20 / 10:**
    - about 70%: navy and cream (backgrounds, text, rules)
    - about 20%: supporting surfaces (Foreground, Deep Teal)
-   - about 10%: loud accents (Peach, Coral, Green, red)
+   - about 10%: loud accents (Peach, Green, red)
 4. **One loud accent per cell,** and at most two color-blocked cells in view at once. Text on patterns sits on a solid tab.
 5. **Deep Teal is the dark accent in `Inverse` mode** (Accent and Status Positive Text), because green fails contrast on cream. Deep Teal on cream is 8.74:1.
 
@@ -34,3 +34,12 @@ Accents still don't stand for content types. Two placements are now fixed by **p
 3. **Deep Teal areas have a cream border** (Border color, 2px, the same rule as everywhere else). Cells that already sit inside the grid's 2px rules (hero Stat cell, Teal fine tile) don't get a second one.
 
 The "at most two color-blocked cells in view" limit from point 4 still applies; the band counts as one.
+
+## Amendment, 2026-12-04: Coral removed; Peach is the lighter red
+
+*Decided by Roy, 2026-12-04.*
+
+- **Coral is removed** from the palette (`Color/Coral` variable deleted). It sat too close to Peach (1.23:1) to have a job of its own, and few warm tiles are planned. The Coral fine tile preset became **Peach fine** (same navy lines on Peach), which also recolored the footer tile.
+- **Red and Peach are one warm family.** Red is for the main action; Peach, its lighter version, is for decoration: the closing band, patterns and small tiles. Peach never marks an action.
+- The palette is now five accents: Foreground, Deep Teal, Peach, Green, Red.
+- **Label colours.** Green marks *where you are or what kind of thing this is* (breadcrumbs, card and callout eyebrows, kinds, date tops, the top bar tagline). All other labels (section titles, group headings, data, counts, URLs, links) stay cream: peach group titles were tried and dropped because alternating green and peach labels clashed. On Deep Teal surfaces labels stay cream, because green small text there is about 4.4:1, under the 4.5:1 minimum.

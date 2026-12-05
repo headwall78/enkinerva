@@ -41,3 +41,4 @@ Text on Background 10.95:1, on Foreground 9.06:1. Text Secondary 7.89:1 and 6.53
 - **Inverse accent chosen (2026-12-03):** in `Inverse`, Accent and Status Positive Text now alias `Color/Deep Teal` (were `Neutral Darkest`).
 - **Button spacing bound (2026-12-03, Stage 7b):** all 56 Button variants' padding and gap use Spacing tokens. Small buttons' 20px side padding has no token yet (open: snap to 16 or 24).
 - **Type additions (2026-12-03):** `Text Sizes/Label`, `Label Small` and `Display` variables (Display has a Mobile value), with text styles `Label/Default`, `Label/Small` and `Heading/Display`. Code names follow the Kit: `--text-label`, `--text-display`.
+- **Coral removed (2026-12-04):** `Color/Coral` was deleted; see decision 0004's second amendment.

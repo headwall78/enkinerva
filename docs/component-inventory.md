@@ -45,7 +45,7 @@ The same pattern holds for every row below.
 
 | # | Component | Variants | Properties | Where |
 |---|---|---|---|---|
-| 6 | **Accent tile** | Preset: Teal fine, Peach bold, Panel medium, Coral fine, Green medium, Hairline | – | Small decorative nuggets in leftover grid spaces (see below) |
+| 6 | **Accent tile** | Preset: Teal fine, Peach bold, Panel medium, Peach fine, Green medium, Hairline | – | Small decorative nuggets in leftover grid spaces (see below) |
 | 7 | **Rail item** (exists as draft) | State: Default, Hover, Selected | Icon, Label | Desktop rail |
 | 8 | **Tab item** | State: Default, Selected | Icon, Label | Mobile tab bar |
 | 9 | **List row** (exists as draft) | State: Default, Hover, Selected · Size: Desktop, Mobile | `name`, `startDate`, place, `angle` tag | Explorer list |
@@ -72,7 +72,7 @@ The same pattern holds for every row below.
 | 25 | **Facts grid** | Columns: 4, 2 | 8 Facts | Detail pages |
 | 26 | **Detail footer** | – | Last checked (`lastChecked`), Official site (`website`), Report a change | Detail pages |
 | 27 | **Hero cell** | Cell: Intro, Image, Pattern, Stat, Next up, Index, Scroll strip · Size: Desktop, Mobile (no mobile Index) | Atoms above | Hero #1 desktop and compact mobile |
-| 28 | **Footer** | Size: Desktop (full page width, poster stretches), Mobile (compact) | Poster (Hairline tile with Accent lines, wordmark on a tab), two link columns, Coral fine tile, base line with "Back to top" | End of every scrolling page, full width under the rail, list and detail columns on desktop; above the tab bar on mobile. Roy's design (footer D, 2026-12-04) |
+| 28 | **Footer** | Size: Desktop (full page width, poster stretches), Mobile (compact) | Poster (Hairline tile with Accent lines, wordmark on a tab), two link columns, Peach fine tile, base line with "Back to top" | End of every scrolling page, full width under the rail, list and detail columns on desktop; above the tab bar on mobile. Roy's design (footer D, 2026-12-04) |
 
 ## Not components (layout, built per page)
 
@@ -104,7 +104,7 @@ A curated set of presets (not free combinations), so every tile is one that was 
 | Teal fine | Deep Teal | cream ↗, 1px every 10px, 30% |
 | Peach bold | Peach | navy ↘, 3px every 14px |
 | Panel medium | Foreground | Border colour ↗, 2px every 12px, 50% |
-| Coral fine | Coral | navy ↗, 1px every 8px, 80% |
+| Peach fine | Peach | navy ↗, 1px every 8px, 80% (was Coral fine; Coral removed 2026-12-04) |
 | Green medium | Background | green ↘, 2px every 16px, 70% |
 | Hairline | Background | Border colour ↘, 1px every 6px, 35% |
 
