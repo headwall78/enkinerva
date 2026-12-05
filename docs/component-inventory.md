@@ -74,6 +74,21 @@ The same pattern holds for every row below.
 | 27 | **Hero cell** | Cell: Intro, Image, Pattern, Stat, Next up, Index, Scroll strip · Size: Desktop, Mobile (no mobile Index) | Atoms above | Hero #1 desktop and compact mobile |
 | 28 | **Footer** | Size: Desktop (full page width, poster stretches), Mobile (compact) | Poster (Hairline tile with Accent lines, wordmark on a tab), two link columns, Peach fine tile, base line with "Back to top" | End of every scrolling page, full width under the rail, list and detail columns on desktop; above the tab bar on mobile. Roy's design (footer D, 2026-12-04) |
 
+## 4. Forms (added 2026-12-04, from the Stage 7 form wireframes)
+
+| # | Component | Variants | Properties | Where |
+|---|---|---|---|---|
+| 29 | **Text field** | Lines: Single, Multi (text area) · State: Default, Focused, Filled, Error | Text | Inside Form field |
+| 30 | **Form field** | Lines: Single, Multi | Label, Optional (shows "(optional)"), Helper + Show helper, Error + Show error; nested Text field exposed | Suggest an entry, Report a change |
+| 31 | **Checkbox** | State: Unchecked, Checked | Label | "What's out of date?", "Mention me" |
+| 32 | **Form message** | – | Eyebrow, Body | Error summary at the top of a form after a failed send |
+
+- One-of-many choices ("What is it?") reuse **Tag** (Outline / Selected) as chips; in code they are a radio group.
+- **Focused** is a green border (green marks where you are). **Error** is a Peach border plus a "!" message. Status Negative (`#BF291F`) is only 2.35:1 on the navy background, under the 3:1 minimum for borders, and red already means action. Peach (5.74:1) is the lighter red.
+- Optional fields are labelled "(optional)" instead of starring required ones. The send button is never disabled; errors show on submit.
+- Field text is 16px so phones don't zoom in when a field gets focus.
+- There is no success tone: success is the thank-you state that replaces the form.
+
 ## Not components (layout, built per page)
 
 The explorer's three-column shell, the hero grid, and the mobile screens are page layouts, built in Webflow with Client First structure classes, not as components. Page-specific one-offs (the 404's giant number, the poster wordmark) stay on their page.
@@ -86,7 +101,7 @@ The explorer's three-column shell, the hero grid, and the mobile screens are pag
 4. Rebuild the drafts into a clean **Design** page from these components (the drafts stay on `Drafts (scratch)` as reference).
 5. Stage 5 style guide, now that the system is settled.
 
-About 28 components plus the Kit Button, with roughly 60 variants in total.
+About 32 components plus the Kit Button, with roughly 75 variants in total (the four form components were added after Stage 7).
 
 ## Decisions (Roy, 2026-12-03)
 
