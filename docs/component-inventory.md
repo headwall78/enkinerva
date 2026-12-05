@@ -51,10 +51,10 @@ The same pattern holds for every row below.
 | 9 | **List row** (exists as draft) | State: Default, Hover, Selected · Size: Desktop, Mobile | `name`, `startDate`, place, `angle` tag | Explorer list |
 | 10 | **Box row** | Size: Desktop, Mobile · Highlight | `name`, meta line, Date box content, arrow | More like this, This week, Next up, Start here |
 | 11 | **Group heading** | State: Open, Closed | Title (month, kind, area), count | List column, topic list, mobile sticky headings |
-| 12 | **Section header** | – (right label is a Show right label toggle, not a variant) | Title, right label | Every detail-panel section |
+| 12 | **Section header** | Style: Default, Band (Peach bold lines, title on a navy tab; the closing section of each page, see 0004 amendment). Right label is a toggle, not a variant | Title, right label (Default only) | Every detail-panel section |
 | 13 | **Fact** | – | Label, value (one data-model field each) | Facts grids (desktop 4 columns, mobile 2) |
 | 14 | **Card** | Surface: Background, Foreground, Deep Teal · State: Default, Hover | Eyebrow, title (a reference's `name`), meta | Where and who, Featured |
-| 15 | **Callout** | Tone: Deep Teal, Foreground, Peach (navy text) | Eyebrow, text (`whyListed`, `testedNote`, the About test) | Company, Resource, About |
+| 15 | **Callout** | Tone: Deep Teal (cream border), Foreground, Peach (navy text) | Eyebrow, text (`whyListed`, `testedNote`, the About test) | Company, Resource, About |
 | 16 | **Index row** | State: Default, Hover, Selected | Number, title, count | About contents, hero index |
 | 17 | **Search bar** | Size: Desktop, Mobile | Placeholder, Filters button | List column |
 | 18 | **Pattern tile** | Pattern: Lines up, Lines down, Stripes, Grid, Image placeholder (Foreground surface only until Roy's patterns exist) | Label tab text | Hero cells, empty states, image placeholders, map |
@@ -72,6 +72,7 @@ The same pattern holds for every row below.
 | 25 | **Facts grid** | Columns: 4, 2 | 8 Facts | Detail pages |
 | 26 | **Detail footer** | – | Last checked (`lastChecked`), Official site (`website`), Report a change | Detail pages |
 | 27 | **Hero cell** | Cell: Intro, Image, Pattern, Stat, Next up, Index, Scroll strip · Size: Desktop, Mobile (no mobile Index) | Atoms above | Hero #1 desktop and compact mobile |
+| 28 | **Footer** | Size: Desktop (full page width, poster stretches), Mobile (compact) | Poster (Hairline tile with Accent lines, wordmark on a tab), two link columns, Coral fine tile, base line with "Back to top" | End of every scrolling page, full width under the rail, list and detail columns on desktop; above the tab bar on mobile. Roy's design (footer D, 2026-12-04) |
 
 ## Not components (layout, built per page)
 
@@ -85,7 +86,7 @@ The explorer's three-column shell, the hero grid, and the mobile screens are pag
 4. Rebuild the drafts into a clean **Design** page from these components (the drafts stay on `Drafts (scratch)` as reference).
 5. Stage 5 style guide, now that the system is settled.
 
-About 27 components plus the Kit Button, with roughly 60 variants in total.
+About 28 components plus the Kit Button, with roughly 60 variants in total.
 
 ## Decisions (Roy, 2026-12-03)
 

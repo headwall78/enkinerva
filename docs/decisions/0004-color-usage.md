@@ -22,3 +22,15 @@ The palette now has two base colors (dark navy `#1F2E3A`, cream `#F7E1C6`) and s
 - Fixed meanings (a color per content type) would force color into places where it unbalances a layout, and would need a legend. Treating color as styling keeps the design flexible while the rules keep it from getting noisy.
 - Giving red one job (action) makes the main button easy to find on a busy, patterned page, and it reads as intentional.
 - A ratio is easy to check by eye on any screen and easy to explain to whoever maintains the site.
+
+## Amendment, 2026-12-04: peach bands and Deep Teal boxes
+
+*Accepted by Roy, 2026-12-04, after drafts on the scratch page.*
+
+Accents still don't stand for content types. Two placements are now fixed by **position on the page**, so color appears "here and there" with a rule behind it:
+
+1. **Peach band closes the page.** The last section of each long page, the one that sends the reader somewhere else (More like this, Related topics, Recently added, How this site was built), uses `Section header / Style=Band`: Peach bold lines with the title on a navy Label tab. One per page.
+2. **Deep Teal only on boxes, and only occasionally.** Most boxes stay navy. Deep Teal goes on an existing box component (Card, Callout, a hero cell, a tile), at most one per screen, never as a full-section background: a section fill needs inner padding, which pushes its rows out of line with the sections around it (tried and dropped in the draft).
+3. **Deep Teal areas have a cream border** (Border color, 2px, the same rule as everywhere else). Cells that already sit inside the grid's 2px rules (hero Stat cell, Teal fine tile) don't get a second one.
+
+The "at most two color-blocked cells in view" limit from point 4 still applies; the band counts as one.
