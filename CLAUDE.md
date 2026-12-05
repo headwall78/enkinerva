@@ -96,6 +96,14 @@ Keeps draft material separate so it is easy to harvest from and easy to leave ou
 - **Provenance log:** keep `docs/process-log.md` as a short, plain list of what was drafted, what Roy changed and why. It is for Roy's own use and for the "How this was built" write-up. It is committed only if Roy decides to.
 - Keep Roy's personal skills, notes and memory out of the repo (they stay in `~/.claude`).
 
+## Design references
+
+Roy's user-level `design-reference` skill runs the study-and-translate loop. In this project:
+
+- Variations follow "Drafts and provenance": only on the Figma `Drafts (scratch)` page, never on the Design, Wireframe or Style Guide pages.
+- Translate references through the existing Figma variables and styles. Nothing from a reference writes into `tokens/`.
+- Reference folders live in `references/` and stay local; only `references/README.md` is tracked.
+
 ## Before sharing the repo
 
 Run this checklist when Roy says he is ready to share. Do not run any step that rewrites history without his explicit go-ahead.

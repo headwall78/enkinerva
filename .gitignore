@@ -28,5 +28,10 @@ npm-debug.log*
 drafts/
 relume/
 
+# Design references: other people's work stays local; only the README is tracked
+references/*
+!references/README.md
+.extract-design-system/
+
 # Local Claude settings and personal notes
 .claude/settings.local.json
