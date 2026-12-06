@@ -1,0 +1,104 @@
+# Asset register
+
+*Started 2026-12-05. One row per asset that the site uses or might use, across every tool. The tools can't see each other; this file is what ties them together.*
+
+## How to use it
+
+- **Add a row** whenever an asset is created, downloaded or generated, even as a draft.
+- **One name everywhere.** The same kebab-case name is used for the Figma component, Rive artboard, export file and Webflow class; the React component uses the PascalCase form (`accent-tile` → `AccentTile`).
+- **Status** has three values, with the same meaning in every tool:
+  - `reference`: other people's work, for study only. Lives in `references/` (gitignored). Never used in the site.
+  - `draft`: exploratory or generated. Lives in `drafts/` (gitignored), the Figma `Drafts (scratch)` page, or a "Drafts" folder in Rive or Canva.
+  - `final`: chosen, reworked where needed, rights checked. Lives on Roy's Figma pages and in the repo.
+- **Rights** says under what terms the asset may be used. Fill it in before an asset becomes `final`. A draft made on a free plan whose terms don't allow commercial use or don't give ownership (Recraft Free, Rive Free exports) cannot become `final` as is: rebuild it, or regenerate it on a paid plan.
+- **Source of truth.** Each asset has one editable original. Exports and code are copies of it.
+
+| Kind of asset | Original lives in | Repo holds |
+|---|---|---|
+| Tokens, components, layouts | Figma (Relume Kit working copy) | `tokens/tokens.json`, code components |
+| Sitemap and flows | FigJam | Nothing (link only) |
+| Animated pieces | Rive (cloud files) | Final `.riv` exports in `public/rive/` |
+| Generated images (Recraft, Midjourney, Figma AI, Draw Things) | The tool | Final, reworked files only |
+| Marketing extras (social images) | Canva | Nothing, or final exports only |
+
+Figma links below point to the working file `mWdOYQmxgCDnootPoeSVUi`; the node ID opens the exact component.
+
+## Foundations
+
+| Asset | Tool | Location | Status | Rights | Used in |
+|---|---|---|---|---|---|
+| Variables (colors, type, spacing, radius) | Figma | File variables, mirrored in `tokens/tokens.json` | final | Own values, built on the Relume Kit's variable structure and names (licence check pending) | Everything |
+| Text and effect styles | Figma | File styles | final | Relume Kit styles, restyled (licence check pending) | Everything |
+| IBM Plex Mono | Google Fonts | – | final | SIL Open Font License | Headings, labels |
+| Courier Prime | Google Fonts | – | final | SIL Open Font License | Body text |
+| Icon set (13 icons) | Lucide → Figma | [Icon](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10313-6758) | final | Lucide, ISC licence | Rail, tab bar, search, links |
+| Line patterns (placeholders) | Figma | Inside Pattern tile and Accent tile | draft | Own | Until Roy's patterns exist |
+| Roy's patterns | – | Not made yet | – | – | Pattern tiles, rail, strips |
+
+## Components (Figma page "Components (cauliflower)")
+
+All 32 are built from the variables above. Rights for all: own design and construction, except the Kit Button.
+
+| Asset | Figma | Variants | Status |
+|---|---|---|---|
+| button (Relume Kit) | [Button](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=4179-8871) on "↳ Style Guide" | Kit set, re-pointed to the color scheme | final; Relume Kit licence check pending |
+| icon | [10313:6758](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10313-6758) | 13 | final |
+| tag | [10315:6707](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10315-6707) | 4 | final |
+| label-tab | [10315:6713](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10315-6713) | 2 | final |
+| date-box | [10315:6726](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10315-6726) | 4 | final |
+| accent-tile | [10315:6739](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10315-6739) | 6 | final |
+| _hover-lines (helper) | [10319:6699](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10319-6699) | 1 | final |
+| rail-item | [10319:6725](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10319-6725) | 3 | final |
+| tab-item | [10319:6742](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10319-6742) | 2 | final |
+| list-row | [10319:6803](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10319-6803) | 6 | final |
+| box-row | [10319:6842](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10319-6842) | 4 | final |
+| index-row | [10319:6869](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10319-6869) | 3 | final |
+| group-heading | [10322:6751](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10322-6751) | 2 | final |
+| fact | [10322:6757](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10322-6757) | 1 | final |
+| card | [10322:6790](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10322-6790) | 6 | final |
+| callout | [10322:6800](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10322-6800) | 3 | final |
+| search-bar | [10322:6817](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10322-6817) | 2 | final |
+| pattern-tile | [10322:6838](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10322-6838) | 5 | final (patterns inside are placeholders) |
+| empty-state | [10322:6839](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10322-6839) | 1 | final |
+| top-bar | [10326:6760](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10326-6760) | 1 | final |
+| rail | [10326:6768](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10326-6768) | 1 | final |
+| mobile-header | [10326:6862](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10326-6862) | 2 | final |
+| mobile-tab-bar | [10326:6863](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10326-6863) | 1 | final |
+| detail-header | [10326:6923](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10326-6923) | 1 | final |
+| facts-grid | [10326:6986](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10326-6986) | 2 | final |
+| detail-footer | [10326:6987](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10326-6987) | 1 | final |
+| hero-cell | [10330:6968](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10330-6968) | 13 | final |
+| footer | [10367:6958](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10367-6958) | 2 | final |
+| section-header | [10376:6915](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10376-6915) | 2 | final |
+| text-field | [10398:6928](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10398-6928) | 8 | final |
+| checkbox | [10398:6937](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10398-6937) | 2 | final |
+| form-message | [10398:6946](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10398-6946) | 1 | final |
+| form-field | [10399:10348](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10399-10348) | 2 | final |
+
+Variants and properties for each are in `docs/component-inventory.md`.
+
+## Pages and boards
+
+| Asset | Tool | Location | Status |
+|---|---|---|---|
+| Style guide | Figma | [Style guide (cauliflower)](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10379-6698) | final |
+| Screen designs | Figma | [Design](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10333-6896) | final |
+| Form wireframes | Figma | [Wireframes (cauliflower)](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10392-6698) | final |
+| Drafts | Figma | [Drafts (scratch)](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10260-6698) | draft |
+| Sitemap v1, v2 and user flows | FigJam | "cauliflower: Sitemap v1" board, headwall's Team (link to add) | final |
+
+## Animation (Rive)
+
+| Asset | Rive file | Status | Rights | Used in |
+|---|---|---|---|---|
+| *(none yet)* | | | | |
+
+Rive is on the Free plan: no Listeners (pointer input comes from the page through view-model properties), and exports carry a splash screen. A Free export is never `final`; ship either a Cadet export or a code rebuild (SVG + GSAP).
+
+## Generated and sourced images
+
+| Asset | Tool and model | Location | Status | Rights | Used in |
+|---|---|---|---|---|---|
+| *(none yet)* | | | | | |
+
+Record the tool, the plan, and for Draw Things the model (e.g. FLUX.1 [dev] is non-commercial; FLUX.1 [schnell] and SDXL are permissive).

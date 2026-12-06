@@ -104,12 +104,22 @@ Roy's user-level `design-reference` skill runs the study-and-translate loop. In 
 - Translate references through the existing Figma variables and styles. Nothing from a reference writes into `tokens/`.
 - Reference folders live in `references/` and stay local; only `references/README.md` is tracked.
 
+## Assets
+
+Tools in use: Figma (system), FigJam (sitemap), Rive (animation), Canva (marketing extras), Recraft, Midjourney, Figma AI and Draw Things (generated images). `docs/assets.md` is the register that ties them together.
+
+- **Register every asset** in `docs/assets.md` when it is created, downloaded or generated, drafts included: name, tool, link, status, rights, where it's used.
+- **One name everywhere:** kebab-case for the Figma component, Rive artboard, export file and Webflow class; PascalCase for the React component.
+- **Statuses:** `reference` (others' work, `references/`), `draft` (`drafts/`, the Figma `Drafts (scratch)` page, or a "Drafts" folder in Rive or Canva), `final` (Roy's Figma pages and the repo). Only `final` assets are committed.
+- **Rights before final.** Fill in the rights column before anything becomes `final`. Free-plan output that the provider owns or watermarks (Recraft Free, Rive Free exports with the splash screen) never becomes `final` as is: rebuild it or regenerate it on a paid plan. For Draw Things, record the model and its licence.
+- **One editable original per asset.** Exports and code are copies. Canva is output only, never the source for anything the site uses.
+
 ## Before sharing the repo
 
 Run this checklist when Roy says he is ready to share. Do not run any step that rewrites history without his explicit go-ahead.
 
 1. **Secrets and tokens:** scan for API keys, Sanity/Vercel/Figma/Webflow tokens, `.env` files. Rotate anything that was ever committed.
-2. **Licensed material:** confirm no Relume Kit contents, Relume React source or Figma exports are tracked (see Relume).
+2. **Licensed material:** confirm no Relume Kit contents, Relume React source or Figma exports are tracked (see Relume). Check every `final` row in `docs/assets.md` has a rights entry that allows public use.
 3. **Scratch and drafts:** confirm `drafts/`, `relume/`, exports and test files are untracked and not in history.
 4. **Personal material:** remove personal notes, private skill excerpts and anything about other clients or employers.
 5. **History:** review `git log`. Preferred approach is a **clean export**: create a fresh repo from the final tree and curate a readable history, leaving the working repo untouched. Only rewrite the existing repo's history (rebase/`git filter-repo`) if Roy asks, after a backup, and never force-push without confirming.
@@ -128,6 +138,7 @@ Run this checklist when Roy says he is ready to share. Do not run any step that 
 - `README.md`: what this is, the pipeline, how to run it.
 - `docs/decisions/`: one short note per structural decision (context, decision, why).
 - `docs/migration-spec.md`: Webflow → React/Sanity mapping.
+- `docs/assets.md`: asset register (see Assets).
 
 ## Git
 
