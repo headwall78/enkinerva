@@ -69,7 +69,7 @@ The same pattern holds for every row below.
 | 22 | **Mobile header** | Type: Default, Detail (back arrow + URL) | Logo, icon buttons | Mobile |
 | 23 | **Mobile tab bar** | – | 5 Tab items, safe-area padding | Mobile |
 | 24 | **Detail header** | – | Breadcrumb, URL, title, summary | Every detail page, About, topic |
-| 25 | **Facts grid** | Columns: 4, 2 | 8 Facts | Detail pages |
+| 25 | **Facts grid** | Columns: 4, 2 | 8 Facts; the first fact sits on `Background Alt` (Deep Teal), the last (Last checked) on `Accent Alt` (Peach) with navy text | Detail pages |
 | 26 | **Detail footer** | – | Last checked (`lastChecked`), Official site (`website`), Report a change | Detail pages |
 | 27 | **Hero cell** | Cell: Intro, Image, Pattern, Stat, Next up, Index, Scroll strip · Size: Desktop, Mobile (no mobile Index) | Atoms above | Hero #1 desktop and compact mobile |
 | 28 | **Footer** | Size: Desktop (full page width, poster stretches), Mobile (compact) | Poster (Hairline tile with Accent lines, wordmark on a tab), two link columns, Peach fine tile, base line with "Back to top" | End of every scrolling page, full width under the rail, list and detail columns on desktop; above the tab bar on mobile. Roy's design (footer D, 2026-12-04) |

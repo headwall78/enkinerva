@@ -85,6 +85,7 @@ Variants and properties for each are in `docs/component-inventory.md`.
 | Screen designs | Figma | [Design](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10333-6896) | final |
 | Form wireframes | Figma | [Wireframes (cauliflower)](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10392-6698) | final |
 | Drafts | Figma | [Drafts (scratch)](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10260-6698) | draft |
+| Birthday card for Dad (front and inside, built from the components) | Figma | [DRAFT-birthday-card-2026-12-05](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10436-7604) on Drafts (scratch) | draft |
 | Sitemap v1, v2 and user flows | FigJam | "cauliflower: Sitemap v1" board, headwall's Team (link to add) | final |
 
 ## Animation (Rive)

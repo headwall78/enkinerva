@@ -30,7 +30,7 @@ Event, Group, Place, Company ──topics──▶ Topic
 | `website` | Link | `url` | |
 | `image` | Image | `image` with `alt` | Alt text required |
 | `featured` | Switch | `boolean` | Pin to the top of lists |
-| `lastChecked` | Date | `date` | Shown publicly as "Checked Dec 2026"; drives a re-check reminder |
+| `lastChecked` | Date | `date` | Shown publicly as "Checked Dec 2026"; drives a re-check reminder. Set by hand, not the system "updated" date (that changes on any edit). Sanity: `initialValue` is today. Webflow has no CMS defaults, so show `lastChecked` if set, else the built-in Created On (conditional visibility) |
 | `sourceNote` | Plain text | `string` | Internal: where the information came from. Not shown on the site. |
 
 ## Event
