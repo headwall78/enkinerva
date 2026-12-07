@@ -43,3 +43,13 @@ The "at most two color-blocked cells in view" limit from point 4 still applies; 
 - **Red and Peach are one warm family.** Red is for the main action; Peach, its lighter version, is for decoration: the closing band, patterns and small tiles. Peach never marks an action.
 - The palette is now five accents: Foreground, Deep Teal, Peach, Green, Red.
 - **Label colours.** Green marks *where you are or what kind of thing this is* (breadcrumbs, card and callout eyebrows, kinds, date tops, the top bar tagline). All other labels (section titles, group headings, data, counts, URLs, links) stay cream: peach group titles were tried and dropped because alternating green and peach labels clashed. On Deep Teal surfaces labels stay cream, because green small text there is about 4.4:1, under the 4.5:1 minimum.
+
+## Amendment, 2026-12-06: green labels use Accent, System colours are pairs
+
+*Error colours chosen by Roy; the rest proposed by Claude and approved by Roy, 2026-12-06.*
+
+- **Green labels and markers use `Accent/primary`** (Green in Dark, Deep Teal in Inverse): eyebrows, breadcrumbs, date tops, the top bar tagline and status dot, active tags. They were bound to the old "Status Positive" variables, which only happened to be the same green. Their meaning is "where you are / what kind of thing this is", which is an accent, not a status.
+- **System colours follow Client-First v3 pairs:** each `System/*-text` is the text colour on its `System/*-background`.
+  - Success: Green background with Navy text (Dark), Deep Teal with Cream (Inverse).
+  - Warning and error: Peach background with Navy text in both modes. **Red is no longer an error colour,** which keeps point 2 (red means action) true.
+- Point 5 still holds (Deep Teal replaces green on cream); it now applies to `Accent/primary` and `System/success-background`.

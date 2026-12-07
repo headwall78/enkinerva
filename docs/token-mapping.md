@@ -52,16 +52,16 @@ Every Theme variable points at a Base variable; none holds a raw hex value.
 | (none) | navy | cream | Text/alternate (text on an inverted block) |
 | Border | cream-muted | navy | Border/primary |
 | (none) | green | deep-teal | Border/secondary |
-| Accent | green | deep-teal | **new** Accent/primary |
+| Accent | green | deep-teal | **new** Accent/primary: also the green label and marker colour (eyebrows, breadcrumbs, date tops, status dot, active tag); scopes include TEXT_FILL |
 | Accent Alt | peach | deep-teal | **new** Accent/alternate |
 | Button | red | red | Button Primary/background |
 | Button Text | cream | cream | Button Primary/text |
 | (none) | deep-teal | deep-teal | Button Primary/background-hover (Roy's choice) |
 | (none) | cream / transparent / light-navy | navy / transparent / cream-muted | Button Secondary/text, background, background-hover |
 | (none) | cream, green | navy, deep-teal | Link/primary, Link/secondary |
-| Status Positive, Status Positive Text | green | deep-teal | System/success-background, success-text |
-| Status Negative | red | red | System/error-background |
-| (none) | peach | red | System/error-text (peach on navy, decision 0004) |
+| Status Positive | green | deep-teal | System/success-background |
+| (none) | navy | cream | System/success-text: text **on** success-background (v3 pairing; 5.4:1 and 8.7:1) |
+| (none) | peach / navy | peach / navy | System/error-background / error-text (navy on peach, like warning; red stays action-only, decision 0004) |
 | (none) | peach / navy | peach / navy | System/warning-background / warning-text |
 | (none) | green | deep-teal | System/focus-state |
 | (none) | peach / navy | peach / navy | System/selection-background / selection-text |
@@ -162,4 +162,5 @@ The two spacing scales match by value almost exactly; only the names differ, so 
 3. ~~Line heights and letter spacing~~ done 2026-12-06 (Webflow Base and Typography aliases; Figma stays percent in the styles).
 4. ~~Shell sizes~~ done 2026-12-06 (Figma Spacing & Sizing and Webflow Sizes). Not yet tokens: mobile header (58) and mobile tab bar (82). Binding the sizes to the Top bar, Rail and List column components belongs to the used-components pass (stage 7b).
 5. ~~Code syntax~~ decided and done 2026-12-06: **v3 names.** Every Figma variable's WEB code syntax is now the CSS name Webflow generates for the same variable, so the three tools use one vocabulary: Base is `var(--group--name)` (`var(--neutral--navy)`, `var(--font-weight--semi-bold)`), everything else is `var(--_collection---group--name)` (`var(--_theme---background--primary)`, `var(--_layout---spacing--medium)`, `var(--_typography---h1--h1-font-size)`, `var(--_sizes---shell--rail-width)`). This replaced the Relume/Tailwind names (`--color-scheme-background`, `--text-h1`), so the Relume React preset's names will not match; the Tailwind `@theme` file should map to these. Tailwind v4 only generates utilities for variables in its namespaces (`--color-*`, `--text-*`, `--spacing-*`), so `@theme` will need entries like `--color-background-primary: var(--_theme---background--primary)`.
-6. New Theme variables (Text/alternate, Button hover, Link, System focus and so on).
+6. ~~New Theme variables~~ done 2026-12-06: the 14 missing variables were added to Figma Color Schemes (Text/alternate, Border/secondary, Button Primary/background-hover, Button Secondary x3, Link x2, System warning x2, error-text, focus-state, selection x2), aliasing Base in Dark and Inverse exactly as Webflow has them. Figma Color Schemes now has 27 variables, matching Webflow's Theme. Also added the primitive `Neutral/transparent` (Button Secondary/background aliases it; it matches Webflow's Base). Scopes: text roles TEXT_FILL + SHAPE_FILL, fills and button backgrounds FRAME_FILL + SHAPE_FILL + STROKE_COLOR, borders and focus STROKE_COLOR; code syntax follows item 5.
+7. ~~System colour pairs~~ fixed 2026-12-06 (Roy's call). In v3, each System `*-text` is the text that sits on its `*-background`. The old values made success text green on a green box (invisible) and error text peach or red on a red box. Now success is Green/Deep Teal with Navy/Cream text, and error is Peach with Navy text. Because the design used `System/success-text` and `success-background` as its general green (about 230 bindings on Roy's pages: 27 in components, 45 on Design, 15 on the style guide, 144 in Drafts), those bindings were moved to `Accent/primary` first. Screenshots before and after were identical. A standalone peach error message on the page has no variable yet; decide when designing form feedback.
