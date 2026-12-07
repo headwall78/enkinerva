@@ -45,14 +45,14 @@ The same pattern holds for every row below.
 
 | # | Component | Variants | Properties | Where |
 |---|---|---|---|---|
-| 6 | **Accent tile** | Preset: Teal fine, Peach bold, Panel medium, Peach fine, Green medium, Hairline | – | Small decorative nuggets in leftover grid spaces (see below) |
+| 6 | **Accent tile** | Preset: Teal fine, Peach bold, Panel medium, Peach fine, Green medium, Hairline | Border (boolean, on by default) | Small decorative nuggets in leftover grid spaces (see below) |
 | 7 | **Rail item** (exists as draft) | State: Default, Hover, Selected | Icon, Label | Desktop rail |
 | 8 | **Tab item** | State: Default, Selected | Icon, Label | Mobile tab bar |
 | 9 | **List row** (exists as draft) | State: Default, Hover, Selected · Size: Desktop, Mobile | `name`, `startDate`, place, `angle` tag | Explorer list |
 | 10 | **Box row** | Size: Desktop, Mobile · Highlight | `name`, meta line, Date box content, arrow | More like this, This week, Next up, Start here |
 | 11 | **Group heading** | State: Open, Closed | Title (month, kind, area), count | List column, topic list, mobile sticky headings |
 | 12 | **Section header** | Style: Default, Band (Peach bold lines, title on a navy tab; the closing section of each page, see 0004 amendment). Right label is a toggle, not a variant | Title, right label (Default only) | Every detail-panel section |
-| 13 | **Fact** | – | Label, value (one data-model field each) | Facts grids (desktop 4 columns, mobile 2) |
+| 13 | **Fact** | Content: Filled, Empty (added 2026-12-06: the Hairline accent tile fills the cell when the field has no value) | Label, value (one data-model field each) | Facts grids (desktop 4 columns, mobile 2) |
 | 14 | **Card** | Surface: Background, Foreground, Deep Teal · State: Default, Hover | Eyebrow, title (a reference's `name`), meta | Where and who, Featured |
 | 15 | **Callout** | Tone: Deep Teal (cream border), Foreground, Peach (navy text) | Eyebrow, text (`whyListed`, `testedNote`, the About test) | Company, Resource, About |
 | 16 | **Index row** | State: Default, Hover, Selected | Number, title, count | About contents, hero index |
@@ -102,7 +102,7 @@ Each component's Figma description ends with its content mapping; this table is 
 | Card | Eyebrow → relationship label (fixed) / referenced collection; Title → referenced `name`; Meta → one line from the referenced entry (Place neighbourhood or `summary`, Event dates · `area`, Group `frequency`, Company `whyListed` or `siteNotes`, Resource `summary`) |
 | Callout | Text → `whyListed` (Company), `testedNote` (Resource), or fixed About copy |
 | Detail header | Breadcrumb → collection / `kind`; URL → `slug`; Title → `name`; Summary → `summary` |
-| Facts grid / Fact | Label → field name; Value → field content. Per collection, see below |
+| Facts grid / Fact | Label → field name; Value → field content. An empty field uses Content=Empty (Hairline tile, border kept) instead of a blank, a dash or a hidden cell, so the grid stays even. Per collection, see below |
 | Detail footer | Last checked → `lastChecked`; Official site → `website` (hidden when empty) |
 | Group heading | Title → group value (month, `kind` or `area`); Count → entries in the group |
 | Index row | Title → section or `kind`; Count → number of entries |
@@ -171,3 +171,5 @@ A curated set of presets (not free combinations), so every tile is one that was 
 - **Snapped to the grid:** full cells or whole spacing steps, with the same 2px rules as everything else.
 - **At most two in view at once, never touching another colour-blocked cell.** They count toward the 10% loud-accent share in decision 0004.
 - **Text never sits directly on one.** If a tile carries a label, it sits on a Label tab.
+- **Border where a bordered thing would be** (Roy, 2026-12-06). Accent tile has a Border property (on by default): a 2px `Border/primary` line at `Border Width/default`, the same as cards and cells. Keep it on when the tile stands in for a cell, card or panel (Footer poster and corner). Turn it off when the surrounding layout already draws that line (Fact Content=Empty, whose cell has its own border; hero cells, whose rules come from the grid's 2px gaps) or when the tile is a band or texture (Section header Band). Webflow: `accent-tile_component` with an `is-bordered` combo class. React: a `bordered` prop.
+- **Empty facts use Hairline** (Roy, 2026-12-06). An empty field in a Facts grid is leftover space the layout creates, so the cell shows the Hairline tile (Fact, Content=Empty). Hairline rather than Green medium, because the grid already has two colour blocks (the first fact on Deep Teal, Last checked on Peach) and green means "selected". 
