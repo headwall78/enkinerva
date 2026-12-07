@@ -14,6 +14,7 @@ The design system lives in Figma: variables, text styles, and Roy's components o
    - It gets child classes only where a child has a layout job (`tag_remove`).
    - States are Webflow component **variants** (Tag: Outline / Active / Selected), not combo classes.
    - Content is set through **props** (Tag: Text).
+   - Theme modes have the same names as in Figma (`base` = Dark, `Inverse`; Roy renamed Webflow's "Dark Mode" to Inverse on 2026-12-06).
    - Every value is a Webflow variable, which Webflow outputs as a CSS custom property with the same name as the Figma code syntax (`var(--_theme---accent--primary)`).
 3. **Pilot before the full build.** Start with three components, Tag, Box row and Hero cell, and take them through Webflow → DevLink → Tailwind. Build the rest only after that round trip works.
 4. **DevLink is a one-time scaffold.**
@@ -39,5 +40,4 @@ The design system lives in Figma: variables, text styles, and Roy's components o
 
 ## Open
 
-- **Theme mode name:** Webflow's Theme collection still calls the cream mode "Dark Mode". It should be renamed `Inverse` to match Figma. That is a manual step for Roy in the Variables panel.
 - **Explorer data source:** how the explorer gets the full event list inside Webflow. Either the Sanity public API early, or sample JSON for now.
