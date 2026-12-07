@@ -173,3 +173,12 @@ The two spacing scales match by value almost exactly; only the names differ, so 
 
 Hover lives in Webflow and code only for now (Roy, 2026-12-06). `Button Primary/background-hover` and `Button Secondary/background-hover` exist in Figma so the names and values stay in sync, but no Figma variant uses them. A Figma hover variant can be added later if a prototype needs it.
 
+
+### Spacing and size bindings (2026-12-06)
+
+Only the kit Button and Roy's own components (page "Components (cauliflower)") are used, so this is the whole list. Almost everything was already bound; the remaining typed-in values were:
+
+- Bound: Tag (Active) gap 6 → `Spacing/xtiny` (8, Roy's choice, a small visible change); Date box gap → `Spacing/xxxtiny` (2); Detail footer row gap → `Spacing/tiny` (12).
+- Shell sizes bound: Top bar height → `Shell/top-bar-height` (the frame was switched from hug to fixed so the variable controls it; still 70), Rail width → `Shell/rail-width`, List row Desktop variants width → `Shell/list-width`.
+- Left typed in on purpose: Facts grid gap −2 (overlaps 2px borders so cells don't double up; geometry, not spacing), the 98px Hero cell label tab (it hugs its text; the match with the rail width is a coincidence), and stroke widths on icons and pattern drawings (hatch lines, image and pattern placeholders). Border widths on real borders were already bound to `Border Width/*`.
+- Radius: nothing typed in. All three `Border Radius/*` are 0, so the square corners already come from tokens.
