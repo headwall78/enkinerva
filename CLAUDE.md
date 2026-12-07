@@ -42,19 +42,22 @@ Global rules in `~/.claude/CLAUDE.md` still apply (explain the why, explain git/
 - Call `create_session` before any other Figma file tool. Load `figma-use` before `use_figma`. For library work (variables, variants, components) also load `figma-generate-library`. Load `figma-generate-design` only when Roy has asked for a draft, and use design-system components and variables rather than loose shapes.
 - Return all created/mutated node IDs from every write. Set `variable.scopes` explicitly. Use auto layout for related children. One screenshot to check, one after a fix, then stop.
 
-### What the kit contains (v3.6 read 2026-10-29; v3.7 working copy re-checked 2026-12-01 with the same structure)
+### What the file's variables look like (updated 2026-12-06)
 
-The v3.7 copy has 74 pages, the same 5 collections and variable counts, 42 text styles, 7 effect styles and no paint styles; color variables are still `ALL_SCOPES`. The details below were first read on v3.6.
+`docs/token-mapping.md` is the full record; this is the summary.
 
-- 5 variable collections: Primitives (8 neutral grays + 17 opacity variants), Color Schemes (one scheme, 5 slots: Text, Foreground, Background, Border, Accent), Typography (11 font sizes, Desktop/Mobile), Spacing & Sizing (containers, max widths, page/section padding, Desktop/Mobile), UI Styles (3 radii, all 0; 2 stroke widths).
-- 42 text styles (`Heading/H1`, `Text/Large/Bold`, ...), 7 effect styles, no paint styles.
-- All color variables use `ALL_SCOPES`; number variables are scoped correctly.
-- Gaps to fill: no brand colors, no font family/weight/line-height variables, no general spacing scale (4/8/16...), only one color scheme.
-- Bindings (checked 2026-12-01 on Navbar 1 and Header 1, desktop): all solid colors are bound, all text uses text styles, and page padding, section padding, container width and radius are bound. **But** button fills bind to `Primitives / Neutral Darkest` / `White` directly, not to the color scheme, and inner gaps and paddings are hard-coded. So recoloring the scheme will not recolor buttons until the Button component is re-pointed, and spacing needs binding only in components we actually use. Prefer extending Relume's existing variable names over replacing them (the Relume React code uses the same scheme names, e.g. `bg-scheme-background`).
+- **Names are Client-First v3**, the same as the `nuckelavee` Webflow site (`Background/primary`, `Spacing/medium`, `Neutral/navy`). Bindings follow a variable's ID, so renaming never breaks them.
+- **Collections** keep Relume's names and map one to one onto Webflow: Primitives → Base, Color Schemes → Theme (modes `Dark` / `Inverse`), Typography → Typography (Desktop/Mobile), Spacing & Sizing → Layout + Sizes (Desktop/Mobile), UI Styles → Sizes.
+- **Code syntax** on every variable is the CSS name Webflow generates: `var(--neutral--navy)` for Base, `var(--_collection---group--name)` for the rest (`var(--_theme---background--primary)`). Not the Relume React names (`bg-scheme-background`).
+- **Scopes are explicit**: primitives are hidden (`[]`), semantic colours are scoped by role.
+- **Theme** (27 variables) matches Webflow's Theme exactly and aliases Base; nothing holds a raw hex value. `Accent/primary` is the green label and marker colour; `System/*-text` is always the text on its `System/*-background` (decision 0004).
+- **Line height and letter spacing are not variables in Figma**: a bound variable is read as px. They stay as percentages in the text styles; Webflow's Base mirrors them.
+- **Button** (kit set `4179:8871`, 28 variants: Style × Small × Icon position; the Alternate axis was removed, Inverse mode does that job) takes all its colours from `Button Primary/*`, `Button Secondary/*` and `Link/primary`. Its inner gaps and paddings are still hard-coded, like every kit component: bind spacing only in components the wireframe uses.
+- **Leftovers:** `Color/Neutral` and `Color/Neutral Light` are still bound on the Wireframes page; they go once those form wireframes are redone in system colours.
 
 ### Token architecture
 
-Primitives (raw palette, type scale, spacing) → semantic (`text-primary`, `surface`, `border-subtle`, as color schemes with modes) → component-level only where needed. Names stay Client First-compatible so the same names carry into Webflow and code. Variables cannot hold images or patterns: those live as components, styles or fills.
+Primitives (raw palette, type scale, spacing) → semantic (`Text/primary`, `Background/secondary`, `Border/primary`, as color schemes with modes) → component-level only where needed (`Button Primary/*`, `Button Secondary/*`). Names stay Client First-compatible so the same names carry into Webflow and code. Variables cannot hold images or patterns: those live as components, styles or fills.
 
 ## Tokens in code
 
