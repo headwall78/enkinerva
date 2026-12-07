@@ -53,7 +53,8 @@ Global rules in `~/.claude/CLAUDE.md` still apply (explain the why, explain git/
 - **Theme** (27 variables) matches Webflow's Theme exactly and aliases Base; nothing holds a raw hex value. `Accent/primary` is the green label and marker colour; `System/*-text` is always the text on its `System/*-background` (decision 0004).
 - **Line height and letter spacing are not variables in Figma**: a bound variable is read as px. They stay as percentages in the text styles; Webflow's Base mirrors them.
 - **Button** (kit set `4179:8871`, 28 variants: Style × Small × Icon position; the Alternate axis was removed, Inverse mode does that job) takes all its colours from `Button Primary/*`, `Button Secondary/*` and `Link/primary`. Its inner gaps and paddings are still hard-coded, like every kit component: bind spacing only in components the wireframe uses.
-- **Leftovers:** `Color/Neutral` and `Color/Neutral Light` are still bound on the Wireframes page; they go once those form wireframes are redone in system colours.
+- **Wireframes** bind Theme variables (no raw primitives), so they render in Dark like the Design page. The off-system greys `Color/Neutral` and `Color/Neutral Light` were deleted.
+- **Hover** states live in Webflow and code only; the `*-hover` variables exist in Figma but no variant uses them.
 
 ### Token architecture
 
