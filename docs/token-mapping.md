@@ -1,6 +1,6 @@
 # Token mapping: Figma → Webflow (Client-First v3)
 
-**Status: applied to Webflow (2026-12-06).** The `nuckelavee` site now uses these names and values. The Figma renames are next and have not been done yet.
+**Status: applied to Webflow (2026-12-06).** The `nuckelavee` site now uses these names and values. The Figma variable renames were done on 2026-12-06 (74 variables, names only). The merges, deletions and new variables are still to do.
 
 Source: Figma working file (5 collections, read 2026-12-06) and the `nuckelavee` Webflow site (Client-First v3 starter, 5 collections).
 
@@ -140,6 +140,6 @@ The two spacing scales match by value almost exactly; only the names differ, so 
 ## Still to do
 
 1. **Webflow, by hand in the Designer** (no MCP action for these): rename the Theme mode "Dark Mode" to "Inverse"; add IBM Plex Mono and Courier Prime to the site fonts; rename the `theme-dark` utility class to `theme-inverse`.
-2. **Figma:** rename the variables to these names (bindings follow the ID, so nothing breaks); merge Green Text into Green at #00b987; merge Red into the Button red; delete Color/Navy; set the Spacing Mobile mode to v3's shrink values; check the unused greys and opacity variables before deleting.
+2. **Figma:** done 2026-12-06: variables renamed (74), Green Text merged into Brand/green (#00b987), Color/Button into Brand/red (#bd331c), Color/Navy and the 17 opacity variables deleted (Roy deleted the opacity ones), Spacing Mobile mode set to v3's shrink values (medium 20, large 24, xlarge 32, xxlarge 48, huge 64, xhuge 80, xxhuge 96; global-padding and section padding already matched). The style guide's `08 Spacing` board text was updated to the new names and Mobile values. **Deferred:** Neutral Light and Neutral (#a59d91, #71726f) are still bound on the Wireframes page (57 and 64 nodes: form-field borders, placeholder text, rules). Those form wireframes were built in off-system greys after the design system was mostly set. Roy's decision: redo them later in the real design system colours (not now), then delete the two neutrals.
 3. Line heights and letter spacing from the Figma text styles.
 4. Shell sizes (top-bar-height, rail-width, list-width) from the Design page.
