@@ -35,7 +35,7 @@ The same pattern holds for every row below.
 
 | # | Component | Variants | Properties (CMS field where it applies) | Where in the drafts |
 |---|---|---|---|---|
-| 1 | **Button** (Kit, done) | Style, Small, Alternate, Icon position | Label | Everywhere |
+| 1 | **Button** (Kit, done) | Style, Small, Icon position (Alternate removed 2026-12-06: Inverse mode does that job) | Label (text property, added 2026-12-06), Icon | Everywhere |
 | 2 | **Icon** | Name (13 icons) | – | Rail, tab bar, search, links |
 | 3 | **Tag** | Style: Outline (Default, Hover), Active (green filter, with ×), Selected (cream fill). Solid was folded into Selected (they looked the same); only Active is removable | Text (`topics`, `angle`, `kind`) | Topic chips, filter chips, row tags, kind chips, title chips |
 | 4 | **Label tab** | Surface: Background, Peach | Text | Text on patterns and images ("Image 01", the rail wordmark style, top bar brand/status) |
@@ -88,6 +88,39 @@ The same pattern holds for every row below.
 - Optional fields are labelled "(optional)" instead of starring required ones. The send button is never disabled; errors show on submit.
 - Field text is 16px so phones don't zoom in when a field gets focus.
 - There is no success tone: success is the thank-you state that replaces the form.
+
+## Content fields (stage 7b, 2026-12-06)
+
+Each component's Figma description ends with its content mapping; this table is the same information in one place. Property names stay readable ("Name", "Meta") because they are what an editor sees in Webflow; the mapping to data-model fields lives here and in the descriptions. Fixed copy (button labels, section titles, the footer links) is not a CMS field.
+
+| Component | Property → data-model field |
+|---|---|
+| List row | Name → `name`; Date top / main → `startDate` (month, day); Meta → place · `area`; Angle tag → `angle` |
+| Box row | Name → `name`; Meta → short line joined with " · " (Event: `kind` · venue neighbourhood · time or `cost`; Group: `frequency` · neighbourhood · `cost`); Date box → `startDate` |
+| Date box | Top → `startDate` month, weekday or `kind`; Main → day or index number |
+| Tag | Text → a `topics` name, `angle` or `kind` |
+| Card | Eyebrow → relationship label (fixed) / referenced collection; Title → referenced `name`; Meta → one line from the referenced entry (Place neighbourhood or `summary`, Event dates · `area`, Group `frequency`, Company `whyListed` or `siteNotes`, Resource `summary`) |
+| Callout | Text → `whyListed` (Company), `testedNote` (Resource), or fixed About copy |
+| Detail header | Breadcrumb → collection / `kind`; URL → `slug`; Title → `name`; Summary → `summary` |
+| Facts grid / Fact | Label → field name; Value → field content. Per collection, see below |
+| Detail footer | Last checked → `lastChecked`; Official site → `website` (hidden when empty) |
+| Group heading | Title → group value (month, `kind` or `area`); Count → entries in the group |
+| Index row | Title → section or `kind`; Count → number of entries |
+| Hero cell | Next up → next Event (`startDate`, `name`, place); Stat → a live count |
+| Top bar | Status → site-level last checked date |
+| Search bar | Placeholder → current collection name; searches `name` and `summary` |
+| Button | Label → fixed copy per placement; the link target is a CMS link field (`ticketUrl`, `joinUrl`, `careersUrl`, `website`) |
+| Form field, Checkbox, Form message | User input for the Suggest and Report forms, not CMS content |
+
+**Facts per collection** (eight each, in grid order):
+
+| Collection | Facts |
+|---|---|
+| Event | Date (`startDate`–`endDate`), Where (`venue` or `venueText`), Cost, Angle, Format, Organizer (`organizerGroup` / `organizerCompany`), Area, Last checked |
+| Group | Kind, Frequency, Format, Cost, Angle, Usually meets (`usualPlace`), Area, Last checked |
+| Place | Kind, Neighborhood, Cost, Area, Laptop-friendly, Hosts events, Nearest transit, Last checked |
+| Company | Kind, Size, Work style, Area, Site stack, Signals, Careers (`careersUrl`), Last checked |
+| Resource | Kind, Pricing, Author, Angle, Works with, Area, Tested (`testedNote`), Last checked |
 
 ## Not components (layout, built per page)
 
