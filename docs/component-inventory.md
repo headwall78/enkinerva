@@ -96,7 +96,7 @@ Each component's Figma description ends with its content mapping; this table is 
 | Component | Property → data-model field |
 |---|---|
 | List row | Name → `name`; Date top / main → `startDate` (month, day); Meta → place · `area`; Angle tag → `angle` |
-| Box row | Name → `name`; Meta → short line joined with " · " (Event: `kind` · venue neighbourhood · time or `cost`; Group: `frequency` · neighbourhood · `cost`); Date box → `startDate` |
+| Box row | Name → `name`; Date box → `startDate`, or index + `kind` when undated; Meta → see "Box row meta order" below |
 | Date box | Top → `startDate` month, weekday or `kind`; Main → day or index number |
 | Tag | Text → a `topics` name, `angle` or `kind` |
 | Card | Eyebrow → relationship label (fixed) / referenced collection; Title → referenced `name`; Meta → one line from the referenced entry (Place neighbourhood or `summary`, Event dates · `area`, Group `frequency`, Company `whyListed` or `siteNotes`, Resource `summary`) |
@@ -111,6 +111,17 @@ Each component's Figma description ends with its content mapping; this table is 
 | Search bar | Placeholder → current collection name; searches `name` and `summary` |
 | Button | Label → fixed copy per placement; the link target is a CMS link field (`ticketUrl`, `joinUrl`, `careersUrl`, `website`) |
 | Form field, Checkbox, Form message | User input for the Suggest and Report forms, not CMS content |
+
+**Box row meta order** (Roy, 2026-12-06). Always *what or when · where · cost*, joined with " · ", and never repeating what the Date box already shows. "Online" fills the where slot for online entries.
+
+| Collection | Meta |
+|---|---|
+| Event | `kind` · venue or `neighborhood` · `cost` |
+| Group on a date (This week, Next meetup) | time · `neighborhood` · `cost` |
+| Group, undated | `frequency` · `neighborhood` · `cost` |
+| Place | `neighborhood` · `cost` |
+| Company | `neighborhood` · `size` · `workStyle` |
+| Resource | `pricing` · `angle` |
 
 **Facts per collection** (eight each, in grid order):
 

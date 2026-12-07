@@ -43,7 +43,7 @@ Big one-off events only, announced well in advance (conferences, design weeks, n
 | `angle` | Option: Design-leaning, Build-leaning, Both | `string` list | See `docs/scope.md`. Filterable. |
 | `startDate` | Date (with time) | `datetime` | Lists sort by this |
 | `endDate` | Date (with time) | `datetime` | Optional; multi-day events. Used to hide the event once it is over. |
-| `cost` | Option: Free, Paid, Mixed | `string` list | |
+| `cost` | Option: Free, Paid, Mixed | `string` list | The Cost fact shows only the option for now (Roy, 2026-12-06). A plain-text price line ("$350 · students $90") is parked for later. |
 | `format` | Option: In person, Online, Hybrid | `string` list | |
 | `ticketUrl` | Link | `url` | Registration or tickets |
 | `venue` | Reference → Place | `reference` → `place` | Optional; plain-text fallback below |
