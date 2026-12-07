@@ -36,7 +36,7 @@ Source: Figma working file (5 collections, read 2026-12-06) and the `nuckelavee`
 | Font Family/Body | Courier Prime | Font Family/body | |
 | Font Style/Heading | SemiBold | Font Weight/semi-bold (600) | exists |
 | Font Style/Body, Body Bold | Regular, Bold | Font Weight/normal (400), bold (700) | exist |
-| (none) | | Line Height/*, Letter Spacing/* | still to read from the Figma text styles |
+| Text styles (percent, hard-coded) | | Line Height/*, Letter Spacing/* | see "Line height and letter spacing" below: Webflow only, not variables in Figma |
 
 ## Theme (semantic colour, modes: Dark / Inverse)
 
@@ -85,7 +85,25 @@ Every Theme variable points at a Base variable; none holds a raw hex value.
 | Label Small | 9 | 9 | **new** Font Size/label-small |
 | Display | 240 (15rem) | 112 (7rem) | **new** Font Size/display |
 
-Each H1–H6 weight points at Base `semi-bold`, and the font family at `heading`. Line heights and letter spacing come from the Figma text styles (to read).
+Each H1–H6 weight points at Base `semi-bold`, and the font family at `heading`. Line heights and letter spacing: see the next section.
+
+### Line height and letter spacing
+
+**Figma keeps these as percentages inside the text styles. They are not variables.** Tested 2026-12-06: when a variable is bound to line height or letter spacing, Figma reads its value as **pixels** (a bound 1.6 becomes 1.6px), so a unitless or percent scale cannot be bound. The text styles are the source of truth; Webflow's Base mirrors them as unitless numbers and em values.
+
+| Figma text styles | Webflow Base | Used by (Webflow Typography alias) |
+|---|---|---|
+| 90% (Display) | Line Height/xsmall 0.9 (new) | none yet |
+| 120% (H1, H2, H3) | Line Height/small 1.2 (was 1.1) | H1, H2, H3 |
+| 130% (H4, Label, Label Small) | Line Height/medium 1.3 (was 1.2) | H4 |
+| 140% (H5, H6) | Line Height/large 1.4 (unchanged) | H5, H6 |
+| 150% (Tagline) | Line Height/xlarge 1.5 (unchanged) | none now (was H5, H6, body) |
+| 160% (all body text) | Line Height/xxlarge 1.6 (new) | Body |
+| -4% (Display) | Letter Spacing/tighter -0.04em (was -0.02) | none yet |
+| 0% (everything else) | Letter Spacing/default 0 (unchanged) | |
+| +8% (Label, Label Small) | Letter Spacing/wider 0.08em (was 0.02) | none yet |
+
+Webflow's `tight` (-0.01em) and `wide` (0.01em) are starter values nothing uses; left in place. Display, Label and Tagline have no Typography alias in Webflow yet; they get one when those styles are built there.
 
 ## Layout (spacing, modes as above)
 
@@ -134,12 +152,14 @@ The two spacing scales match by value almost exactly; only the names differ, so 
 | Radius/Small, Medium, Large | 0 | Border Radius/small, medium, large | all 0 |
 | Stroke/Border Width | 2 | **new** Border Width/default | 2px |
 | Stroke/Divider Width | 1 | **new** Border Width/divider | 1px |
-| (none) | | **new** Shell/top-bar-height, Shell/rail-width, Shell/list-width | values to read from the Design page |
+| Shell/top-bar-height 70, Shell/rail-width 98, Shell/list-width 420 | 70 / 98 / 420 | **new** Shell/top-bar-height, Shell/rail-width, Shell/list-width | 4.375rem, 6.125rem, 26.25rem. Outer sizes including the 2px border (inside stroke): the rail is 96px of items + 2px, the list column 418 + 2, the top bar 68 + 2. Same in both modes (mobile has no rail or list column) |
 | (none) | | Focus/*, Icon/*, Grid Columns/* | keep starter values for now |
 
 ## Still to do
 
 1. **Webflow, by hand in the Designer** (no MCP action for these): rename the Theme mode "Dark Mode" to "Inverse"; add IBM Plex Mono and Courier Prime to the site fonts; rename the `theme-dark` utility class to `theme-inverse`.
 2. **Figma:** done 2026-12-06: variables renamed (74), Green Text merged into Brand/green (#00b987), Color/Button into Brand/red (#bd331c), Color/Navy and the 17 opacity variables deleted (Roy deleted the opacity ones), Spacing Mobile mode set to v3's shrink values (medium 20, large 24, xlarge 32, xxlarge 48, huge 64, xhuge 80, xxhuge 96; global-padding and section padding already matched). The style guide's `08 Spacing` board text was updated to the new names and Mobile values. **Deferred:** Neutral Light and Neutral (#a59d91, #71726f) are still bound on the Wireframes page (57 and 64 nodes: form-field borders, placeholder text, rules). Those form wireframes were built in off-system greys after the design system was mostly set. Roy's decision: redo them later in the real design system colours (not now), then delete the two neutrals.
-3. Line heights and letter spacing from the Figma text styles.
-4. Shell sizes (top-bar-height, rail-width, list-width) from the Design page.
+3. ~~Line heights and letter spacing~~ done 2026-12-06 (Webflow Base and Typography aliases; Figma stays percent in the styles).
+4. ~~Shell sizes~~ done 2026-12-06 (Figma Spacing & Sizing and Webflow Sizes). Not yet tokens: mobile header (58) and mobile tab bar (82). Binding the sizes to the Top bar, Rail and List column components belongs to the used-components pass (stage 7b).
+5. ~~Code syntax~~ decided and done 2026-12-06: **v3 names.** Every Figma variable's WEB code syntax is now the CSS name Webflow generates for the same variable, so the three tools use one vocabulary: Base is `var(--group--name)` (`var(--neutral--navy)`, `var(--font-weight--semi-bold)`), everything else is `var(--_collection---group--name)` (`var(--_theme---background--primary)`, `var(--_layout---spacing--medium)`, `var(--_typography---h1--h1-font-size)`, `var(--_sizes---shell--rail-width)`). This replaced the Relume/Tailwind names (`--color-scheme-background`, `--text-h1`), so the Relume React preset's names will not match; the Tailwind `@theme` file should map to these. Tailwind v4 only generates utilities for variables in its namespaces (`--color-*`, `--text-*`, `--spacing-*`), so `@theme` will need entries like `--color-background-primary: var(--_theme---background--primary)`.
+6. New Theme variables (Text/alternate, Button hover, Link, System focus and so on).
