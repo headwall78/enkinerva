@@ -29,7 +29,12 @@ The design system lives in Figma: variables, text styles, and Roy's components o
    | Raw values in the export | Treated as wrong by default: map each one to a token, or add the token to `tokens/tokens.json` |
    | A meaningful change made in Webflow | Fed back to Figma, or noted in the process log |
 
-6. **Interactive pieces become code components.** Explorer filters, the This week date logic and relative dates are written once in `.tsx` and deployed to Webflow as code components. Next.js imports the same files directly, without DevLink. That only works if Webflow and `tokens.css` use identical CSS variable names, class names are prefixed, data arrives through props, and the files are marked `'use client'`.
+6. **Exception to "Figma decides component boundaries":** a Figma variant axis that changes structure (different children, not just different styles) becomes separate components in Webflow and code.
+   - Webflow variants can only change styles; every variant shares one element tree.
+   - Forcing such a set into one component would mean every element in every cell, hidden per variant, and a bloated React export.
+   - First case: Hero cell (2026-12-07). Figma keeps the single set for now, with the mapping noted in `docs/component-inventory.md`.
+   - Desktop/Mobile size axes are different: they become breakpoint CSS, even when the mobile layout changes (Hero next up), as long as the same elements are reused.
+7. **Interactive pieces become code components.** Explorer filters, the This week date logic and relative dates are written once in `.tsx` and deployed to Webflow as code components. Next.js imports the same files directly, without DevLink. That only works if Webflow and `tokens.css` use identical CSS variable names, class names are prefixed, data arrives through props, and the files are marked `'use client'`.
 
 ## Why
 
