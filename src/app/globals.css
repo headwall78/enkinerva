@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/*
+ * Tailwind theme, mapped onto the design tokens.
+ *
+ * `@theme inline` makes each utility point straight at the token variable
+ * (bg-background-primary -> var(--_theme---background--primary)). That is what lets a Theme
+ * mode swap work: `hover:theme-inverse` redefines the variables on an element and every
+ * utility inside it follows.
+ *
+ * Tailwind's default colours, radii and breakpoints are cleared so only system values exist.
+ * Utility names repeat the token group (text-text-primary, border-border-primary). Verbose,
+ * but each class reads as the token it uses.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-text-primary: var(--_theme---text--primary);
+  --color-text-secondary: var(--_theme---text--secondary);
+  --color-text-alternate: var(--_theme---text--alternate);
+  --color-background-primary: var(--_theme---background--primary);
+  --color-background-secondary: var(--_theme---background--secondary);
+  --color-background-alternate: var(--_theme---background--alternate);
+  --color-border-primary: var(--_theme---border--primary);
+  --color-border-secondary: var(--_theme---border--secondary);
+  --color-border-accent-alternate: var(--_theme---border--accent-alternate);
+  --color-accent-primary: var(--_theme---accent--primary);
+  --color-accent-alternate: var(--_theme---accent--alternate);
+  --color-link-primary: var(--_theme---link--primary);
+  --color-link-secondary: var(--_theme---link--secondary);
+
+  --spacing-none: var(--_layout---spacing--none);
+  --spacing-xxxtiny: var(--_layout---spacing--xxxtiny);
+  --spacing-xxtiny: var(--_layout---spacing--xxtiny);
+  --spacing-xtiny: var(--_layout---spacing--xtiny);
+  --spacing-tiny: var(--_layout---spacing--tiny);
+  --spacing-xxsmall: var(--_layout---spacing--xxsmall);
+  --spacing-xsmall: var(--_layout---spacing--xsmall);
+  --spacing-small: var(--_layout---spacing--small);
+  --spacing-medium: var(--_layout---spacing--medium);
+  --spacing-large: var(--_layout---spacing--large);
+  --spacing-xlarge: var(--_layout---spacing--xlarge);
+
+  --font-*: initial;
+  --font-heading: var(--font-family--heading);
+  --font-body: var(--font-family--body);
+
+  /* Type scale: size plus the line height, weight and tracking that belong to it */
+  --text-*: initial;
+  --text-label: var(--_typography---font-size--label);
+  --text-label--line-height: var(--line-height--medium);
+  --text-label--letter-spacing: var(--letter-spacing--wider);
+  --text-label--font-weight: var(--font-weight--medium);
+  --text-small: var(--_typography---font-size--small);
+  --text-small--line-height: var(--line-height--xxlarge);
+  --text-small--font-weight: var(--font-weight--normal);
+  --text-regular: var(--_typography---font-size--regular);
+  --text-large: var(--_typography---font-size--large);
+  --text-h2: var(--_typography---h2--h2-font-size);
+  --text-h2--line-height: var(--_typography---h2--h2-line-height);
+  --text-h2--letter-spacing: var(--_typography---h2--h2-letter-spacing);
+  --text-h2--font-weight: var(--_typography---h2--h2-font-weight);
+  --text-h4: var(--_typography---h4--h4-font-size);
+  --text-h4--line-height: var(--_typography---h4--h4-line-height);
+  --text-h4--letter-spacing: var(--_typography---h4--h4-letter-spacing);
+  --text-h4--font-weight: var(--_typography---h4--h4-font-weight);
+  --text-h5: var(--_typography---h5--h5-font-size);
+  --text-h5--line-height: var(--_typography---h5--h5-line-height);
+  --text-h5--letter-spacing: var(--_typography---h5--h5-letter-spacing);
+  --text-h5--font-weight: var(--_typography---h5--h5-font-weight);
+  --text-h6: var(--_typography---h6--h6-font-size);
+  --text-h6--line-height: var(--_typography---h6--h6-line-height);
+  --text-h6--letter-spacing: var(--_typography---h6--h6-letter-spacing);
+  --text-h6--font-weight: var(--_typography---h6--h6-font-weight);
+
+  --radius-*: initial;
+
+  /* Webflow breakpoints: small = up to 767px, medium = up to 991px. Mobile-first here. */
+  --breakpoint-*: initial;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 62rem;
+}
+
+/* Border widths: Figma Border Width/default (2px) and /divider (1px) */
+@utility border-default {
+  border-width: var(--_sizes---border-width--default);
+}
+@utility border-r-default {
+  border-right-width: var(--_sizes---border-width--default);
+}
+
+/*
+ * Frame for Accent/alternate boxes (decision 0004: Deep Teal areas get a cream border).
+ * Drawn inside the box so nothing shifts when the mode changes. Border/accent-alternate is
+ * Peach in Dark (invisible on the Peach fill; the surrounding cream rules already frame it)
+ * and cream in Inverse (frames the Deep Teal fill).
+ */
+/* Recolours the row border around a highlighted Date box. The shadow sits
+   outside the box, on top of the row's own border, so nothing is added inside
+   and nothing moves; clip-path trims the right side, where the box's own
+   right border (border-border-accent-alternate in DateBox) takes over. z-index keeps it above the next row's
+   overlapping top border. */
+@utility frame-accent-alternate {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 0 var(--_sizes---border-width--default)
+    var(--_theme---border--accent-alternate);
+  clip-path: inset(
+    calc(-1 * var(--_sizes---border-width--default)) 0
+      calc(-1 * var(--_sizes---border-width--default))
+      calc(-1 * var(--_sizes---border-width--default))
+  );
+}
+
+body {
+  background-color: var(--_theme---background--primary);
+  color: var(--_theme---text--primary);
+  font-family: var(--font-family--body);
+}

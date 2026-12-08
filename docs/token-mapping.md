@@ -52,6 +52,7 @@ Every Theme variable points at a Base variable; none holds a raw hex value.
 | (none) | navy | cream | Text/alternate (text on an inverted block) |
 | Border | cream-muted | navy | Border/primary |
 | (none) | green | deep-teal | Border/secondary |
+| (none) | cream-muted | cream | **new** Border/accent-alternate (added 2026-12-07): the border around a highlighted Date box. Same as Border/primary in Dark, so nothing shows at rest; turns cream when the row inverts on hover, so the Deep Teal box keeps its cream border (decision 0004). In code and Webflow it is drawn as a 2px outer shadow over the row's own border plus the box's right border, so the box doesn't change size. STROKE_COLOR scope |
 | Accent | green | deep-teal | **new** Accent/primary: also the green label and marker colour (eyebrows, breadcrumbs, date tops, status dot, active tag); scopes include TEXT_FILL |
 | Accent Alt | peach | deep-teal | **new** Accent/alternate |
 | Button | red | red | Button Primary/background |

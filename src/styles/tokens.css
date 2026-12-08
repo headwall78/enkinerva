@@ -1,0 +1,193 @@
+/*
+ * Design tokens: the CSS custom properties the Figma variables' code syntax names.
+ *
+ * Source for now: Webflow's variables, as exported by DevLink (pilot, 2026-12-07).
+ * The same names are used in Figma (code syntax), Webflow and here, so a component can
+ * move between Webflow code components and this app without renaming anything.
+ * Planned: generate this file from tokens/tokens.json instead of copying it.
+ *
+ * Not here yet: the Mobile modes of Typography and Layout (DevLink did not export them).
+ */
+
+:root {
+  --_layout---section-padding--large: 7rem;
+  --_layout---section-padding--medium: 5rem;
+  --_layout---section-padding--small: 3rem;
+  --_layout---spacing--global-padding: 4rem;
+  --_layout---spacing--huge: 6rem;
+  --_layout---spacing--large: 3rem;
+  --_layout---spacing--medium: 2rem;
+  --_layout---spacing--none: 0rem;
+  --_layout---spacing--small: 1.5rem;
+  --_layout---spacing--tiny: 0.75rem;
+  --_layout---spacing--xhuge: 8rem;
+  --_layout---spacing--xlarge: 4rem;
+  --_layout---spacing--xsmall: 1.25rem;
+  --_layout---spacing--xtiny: 0.5rem;
+  --_layout---spacing--xxhuge: 12rem;
+  --_layout---spacing--xxlarge: 5rem;
+  --_layout---spacing--xxsmall: 1rem;
+  --_layout---spacing--xxtiny: 0.25rem;
+  --_layout---spacing--xxxtiny: 0.125rem;
+  --_sizes---border-radius--large: 0rem;
+  --_sizes---border-radius--medium: 0rem;
+  --_sizes---border-radius--small: 0rem;
+  --_sizes---border-width--default: 2px;
+  --_sizes---border-width--divider: 1px;
+  --_sizes---container--large: 80rem;
+  --_sizes---container--medium: 64rem;
+  --_sizes---container--small: 48rem;
+  --_sizes---focus--offset: 0.125rem;
+  --_sizes---focus--width: 0.125rem;
+  --_sizes---grid-columns--large: 40rem;
+  --_sizes---grid-columns--medium: 30rem;
+  --_sizes---grid-columns--small: 20rem;
+  --_sizes---grid-columns--xsmall: 15rem;
+  --_sizes---icon--large: 2.5rem;
+  --_sizes---icon--medium: 2rem;
+  --_sizes---icon--small: 1rem;
+  --_sizes---max-width--large: 48rem;
+  --_sizes---max-width--medium: 35rem;
+  --_sizes---max-width--small: 30rem;
+  --_sizes---max-width--xlarge: 64rem;
+  --_sizes---max-width--xsmall: 25rem;
+  --_sizes---max-width--xxlarge: 80rem;
+  --_sizes---max-width--xxsmall: 20rem;
+  --_sizes---shell--list-width: 26.25rem;
+  --_sizes---shell--rail-width: 6.125rem;
+  --_sizes---shell--top-bar-height: 4.375rem;
+  --_theme---accent--alternate: var(--brand--peach);
+  --_theme---accent--primary: var(--brand--green);
+  --_theme---background--alternate: var(--brand--deep-teal);
+  --_theme---background--primary: var(--neutral--navy);
+  --_theme---background--secondary: var(--neutral--light-navy);
+  --_theme---border--accent-alternate: var(--neutral--cream-muted);
+  --_theme---border--primary: var(--neutral--cream-muted);
+  --_theme---border--secondary: var(--brand--green);
+  --_theme---button-primary--background-hover: var(--brand--deep-teal);
+  --_theme---button-primary--background: var(--brand--red);
+  --_theme---button-primary--text: var(--neutral--cream);
+  --_theme---button-secondary--background-hover: var(--neutral--light-navy);
+  --_theme---button-secondary--background: var(--neutral--transparent);
+  --_theme---button-secondary--text: var(--neutral--cream);
+  --_theme---link--primary: var(--neutral--cream);
+  --_theme---link--secondary: var(--brand--green);
+  --_theme---system--error-background: var(--brand--peach);
+  --_theme---system--error-text: var(--neutral--navy);
+  --_theme---system--focus-state: var(--brand--green);
+  --_theme---system--selection-background: var(--brand--peach);
+  --_theme---system--selection-text: var(--neutral--navy);
+  --_theme---system--success-background: var(--brand--green);
+  --_theme---system--success-text: var(--neutral--navy);
+  --_theme---system--warning-background: var(--brand--peach);
+  --_theme---system--warning-text: var(--neutral--navy);
+  --_theme---text--alternate: var(--neutral--navy);
+  --_theme---text--primary: var(--neutral--cream);
+  --_theme---text--secondary: var(--neutral--cream-muted);
+  --_typography---body--body-font-size: 1rem;
+  --_typography---body--body-font-weight: var(--font-weight--normal);
+  --_typography---body--body-letter-spacing: var(--letter-spacing--default);
+  --_typography---body--body-line-height: var(--line-height--xlarge);
+  --_typography---font-size--display: 15rem;
+  --_typography---font-size--label-small: 0.5625rem;
+  --_typography---font-size--label: 0.6875rem;
+  --_typography---font-size--large: 1.25rem;
+  --_typography---font-size--medium: 1.125rem;
+  --_typography---font-size--regular: 1rem;
+  --_typography---font-size--small: 0.875rem;
+  --_typography---font-size--tiny: 0.75rem;
+  --_typography---h1--h1-font-size: 3.5rem;
+  --_typography---h1--h1-font-weight: var(--font-weight--semi-bold);
+  --_typography---h1--h1-letter-spacing: var(--letter-spacing--default);
+  --_typography---h1--h1-line-height: var(--line-height--small);
+  --_typography---h2--h2-font-size: 3rem;
+  --_typography---h2--h2-font-weight: var(--font-weight--semi-bold);
+  --_typography---h2--h2-letter-spacing: var(--letter-spacing--default);
+  --_typography---h2--h2-line-height: var(--line-height--medium);
+  --_typography---h3--h3-font-size: 2.5rem;
+  --_typography---h3--h3-font-weight: var(--font-weight--semi-bold);
+  --_typography---h3--h3-letter-spacing: var(--letter-spacing--default);
+  --_typography---h3--h3-line-height: var(--line-height--medium);
+  --_typography---h4--h4-font-size: 2rem;
+  --_typography---h4--h4-font-weight: var(--font-weight--semi-bold);
+  --_typography---h4--h4-letter-spacing: var(--letter-spacing--default);
+  --_typography---h4--h4-line-height: var(--line-height--large);
+  --_typography---h5--h5-font-size: 1.5rem;
+  --_typography---h5--h5-font-weight: var(--font-weight--semi-bold);
+  --_typography---h5--h5-letter-spacing: var(--letter-spacing--default);
+  --_typography---h5--h5-line-height: var(--line-height--xlarge);
+  --_typography---h6--h6-font-size: 1.25rem;
+  --_typography---h6--h6-font-weight: var(--font-weight--semi-bold);
+  --_typography---h6--h6-letter-spacing: var(--letter-spacing--default);
+  --_typography---h6--h6-line-height: var(--line-height--xlarge);
+  --brand--deep-teal: #13433a;
+  --brand--green: #00b987;
+  --brand--peach: #f68962;
+  --brand--red: #bd331c;
+  --font-family--body: var(--font-courier-prime), "Courier Prime", monospace;
+  --font-family--heading: var(--font-ibm-plex-mono), "IBM Plex Mono", monospace;
+  --font-weight--black: 900;
+  --font-weight--bold: 700;
+  --font-weight--light: 300;
+  --font-weight--medium: 500;
+  --font-weight--normal: 400;
+  --font-weight--semi-bold: 600;
+  --font-weight--thin: 100;
+  --font-weight--xbold: 800;
+  --font-weight--xlight: 200;
+  --letter-spacing--default: 0em;
+  --letter-spacing--tight: -0.01em;
+  --letter-spacing--tighter: -0.04em;
+  --letter-spacing--wide: 0.01em;
+  --letter-spacing--wider: 0.08em;
+  --line-height--large: 1.4;
+  --line-height--medium: 1.3;
+  --line-height--small: 1.2;
+  --line-height--xlarge: 1.5;
+  --line-height--xsmall: 0.9;
+  --line-height--xxlarge: 1.6;
+  --neutral--cream-muted: #d0c1ad;
+  --neutral--cream: #f7e1c6;
+  --neutral--light-navy: #2e3b44;
+  --neutral--navy-muted: #464e53;
+  --neutral--navy: #1f2e3a;
+  --neutral--transparent: transparent;
+  --neutral--white: hsla(0, 0%, 100%, 1);
+}
+
+/*
+ * Theme mode "Inverse" (cream). Figma: Color Schemes > Inverse. Webflow: Theme > Inverse.
+ * Use as a class (`theme-inverse`) or with a variant (`hover:theme-inverse`): it swaps the
+ * Theme variables, and everything inside that reads them follows.
+ */
+@utility theme-inverse {
+    --_theme---accent--alternate: var(--brand--deep-teal);
+    --_theme---accent--primary: var(--brand--deep-teal);
+    --_theme---background--alternate: var(--brand--peach);
+    --_theme---background--primary: var(--neutral--cream);
+    --_theme---background--secondary: var(--neutral--cream-muted);
+    --_theme---border--accent-alternate: var(--neutral--cream);
+  --_theme---border--primary: var(--neutral--navy);
+    --_theme---border--secondary: var(--brand--deep-teal);
+    --_theme---button-primary--background-hover: var(--brand--deep-teal);
+    --_theme---button-primary--background: var(--brand--red);
+    --_theme---button-primary--text: var(--neutral--cream);
+    --_theme---button-secondary--background-hover: var(--neutral--cream-muted);
+    --_theme---button-secondary--background: var(--neutral--transparent);
+    --_theme---button-secondary--text: var(--neutral--navy);
+    --_theme---link--primary: var(--neutral--navy);
+    --_theme---link--secondary: var(--brand--deep-teal);
+    --_theme---system--error-background: var(--brand--peach);
+    --_theme---system--error-text: var(--neutral--navy);
+    --_theme---system--focus-state: var(--brand--deep-teal);
+    --_theme---system--selection-background: var(--brand--peach);
+    --_theme---system--selection-text: var(--neutral--navy);
+    --_theme---system--success-background: var(--brand--deep-teal);
+    --_theme---system--success-text: var(--neutral--cream);
+    --_theme---system--warning-background: var(--brand--peach);
+    --_theme---system--warning-text: var(--neutral--navy);
+    --_theme---text--alternate: var(--neutral--cream);
+    --_theme---text--primary: var(--neutral--navy);
+    --_theme---text--secondary: var(--neutral--navy-muted);
+    background-color: var(--_theme---background--primary);
+}

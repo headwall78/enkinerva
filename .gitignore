@@ -38,3 +38,7 @@ references/*
 
 # Local Claude settings and personal notes
 .claude/settings.local.json
+
+# Next.js extras
+/coverage
+*.pem
