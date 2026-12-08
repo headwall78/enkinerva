@@ -30,6 +30,12 @@
   --color-accent-alternate: var(--_theme---accent--alternate);
   --color-link-primary: var(--_theme---link--primary);
   --color-link-secondary: var(--_theme---link--secondary);
+  --color-button-primary-text: var(--_theme---button-primary--text);
+  --color-button-primary-background: var(--_theme---button-primary--background);
+  --color-button-primary-background-hover: var(--_theme---button-primary--background-hover);
+  --color-button-secondary-text: var(--_theme---button-secondary--text);
+  --color-button-secondary-background: var(--_theme---button-secondary--background);
+  --color-button-secondary-background-hover: var(--_theme---button-secondary--background-hover);
 
   --spacing-none: var(--_layout---spacing--none);
   --spacing-xxxtiny: var(--_layout---spacing--xxxtiny);
@@ -57,8 +63,14 @@
   --text-small--line-height: var(--line-height--xxlarge);
   --text-small--font-weight: var(--font-weight--normal);
   --text-regular: var(--_typography---font-size--regular);
+  --text-regular--line-height: var(--line-height--xxlarge);
   --text-large: var(--_typography---font-size--large);
-  --text-h2: var(--_typography---h2--h2-font-size);
+  --text-large--line-height: var(--line-height--xxlarge);
+  --text-h1: var(--_typography---h1--h1-font-size);
+  --text-h1--line-height: var(--_typography---h1--h1-line-height);
+  --text-h1--letter-spacing: var(--_typography---h1--h1-letter-spacing);
+  --text-h1--font-weight: var(--_typography---h1--h1-font-weight);
+  --text-h2:var(--_typography---h2--h2-font-size);
   --text-h2--line-height: var(--_typography---h2--h2-line-height);
   --text-h2--letter-spacing: var(--_typography---h2--h2-letter-spacing);
   --text-h2--font-weight: var(--_typography---h2--h2-font-weight);
@@ -89,6 +101,88 @@
 }
 @utility border-r-default {
   border-right-width: var(--_sizes---border-width--default);
+}
+@utility border-y-default {
+  border-block-width: var(--_sizes---border-width--default);
+}
+@utility border-t-default {
+  border-top-width: var(--_sizes---border-width--default);
+}
+@utility border-divider {
+  border-width: var(--_sizes---border-width--divider);
+}
+/* Hero grid: cells sit on a Border/primary backing and the 2px gaps draw the rules */
+@utility gap-rule {
+  gap: var(--_sizes---border-width--default);
+}
+
+/*
+ * Line patterns (Figma: Hero cell pattern fills). Stand-ins until Roy's own patterns exist.
+ * Code only for now: Webflow's style API mangles background-image values that hold var().
+ *
+ * repeating-linear-gradient draws stripes at right angles to its angle, so -45deg gives "/"
+ * lines and 45deg gives "\" lines. Figma spaces the lines horizontally; along the gradient
+ * that distance shrinks by sin 45° (0.7071), hence the multiplier. The spacing values
+ * (14px, 12px) are pattern geometry, like icon strokes: not layout spacing, so not tokens.
+ * Line weights and colours are tokens.
+ */
+@utility pattern-lines-up {
+  /* Pattern cell: "/" lines, 14px apart, 2px, Background/primary at 60% */
+  --pattern-period: calc(0.875rem * 0.7071);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--_theme---background--primary) 60%, transparent) 0
+      var(--_sizes---border-width--default),
+    transparent var(--_sizes---border-width--default) var(--pattern-period)
+  );
+}
+@utility pattern-accent-lines {
+  /* Accent tile, Green medium (Pattern 02): "\" lines, 16px apart, 2px, Accent/primary at 70% */
+  --pattern-period: calc(1rem * 0.7071);
+  background-image: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--_theme---accent--primary) 70%, transparent) 0
+      var(--_sizes---border-width--default),
+    transparent var(--_sizes---border-width--default) var(--pattern-period)
+  );
+}
+@utility pattern-lines-down {
+  /* Scroll strip: "\" lines, 12px apart, 1px, Border/primary at 35% */
+  --pattern-period: calc(0.75rem * 0.7071);
+  background-image: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--_theme---border--primary) 35%, transparent) 0
+      var(--_sizes---border-width--divider),
+    transparent var(--_sizes---border-width--divider) var(--pattern-period)
+  );
+}
+@utility pattern-hatch {
+  /* Index row hover: "/" lines, 12px apart, 1px, Text/primary at 15% */
+  --pattern-period: calc(0.75rem * 0.7071);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--_theme---text--primary) 15%, transparent) 0
+      var(--_sizes---border-width--divider),
+    transparent var(--_sizes---border-width--divider) var(--pattern-period)
+  );
+}
+@utility pattern-image-placeholder {
+  /* Image placeholder: corner-to-corner X, 2px, Border/primary at 35%. Works at any ratio. */
+  --pattern-line: color-mix(in srgb, var(--_theme---border--primary) 35%, transparent);
+  --pattern-half: calc(var(--_sizes---border-width--default) / 2);
+  background-image:
+    linear-gradient(
+      to top right,
+      transparent calc(50% - var(--pattern-half)),
+      var(--pattern-line) calc(50% - var(--pattern-half)) calc(50% + var(--pattern-half)),
+      transparent calc(50% + var(--pattern-half))
+    ),
+    linear-gradient(
+      to bottom right,
+      transparent calc(50% - var(--pattern-half)),
+      var(--pattern-line) calc(50% - var(--pattern-half)) calc(50% + var(--pattern-half)),
+      transparent calc(50% + var(--pattern-half))
+    );
 }
 
 /*
