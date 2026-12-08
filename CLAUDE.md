@@ -62,8 +62,9 @@ Primitives (raw palette, type scale, spacing) → semantic (`Text/primary`, `Bac
 
 ## Tokens in code
 
-- `tokens/tokens.json` is the code-side record of the Figma variables. A generated CSS file feeds Tailwind v4 `@theme`.
-- Direction is Figma → file. Writing back to Figma is untested; verify before relying on it.
+- `tokens/tokens.json` is the code-side record of the variables (decision 0006). It is read from Webflow's **per-mode** values (the top-level value can be stale) and checked against Figma; Figma lacks line-height, letter-spacing and font-weight variables.
+- `npm run tokens` generates `src/styles/tokens.css` (feeds Tailwind v4 `@theme`); `npm run tokens:check` catches hand edits. Never edit `tokens.css` by hand.
+- Refreshing the JSON is manual (Figma's variables REST API is Enterprise-only). Writing back to Figma is untested; verify before relying on it.
 - No hard-coded hex values, font names or pixel sizes in components. Everything references a token.
 
 ## Webflow
