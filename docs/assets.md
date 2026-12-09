@@ -16,7 +16,7 @@
 | Kind of asset | Original lives in | Repo holds |
 |---|---|---|
 | Tokens, components, layouts | Figma (Relume Kit working copy) | `tokens/tokens.json`, code components |
-| Sitemap and flows | FigJam | Nothing (link only) |
+| Sitemap and flows | FigJam ([board](https://www.figma.com/board/B0aknJOmvaEghXWbxd2xGu/)) | Nothing (link only) |
 | Animated pieces | Rive (cloud files) | Final `.riv` exports in `public/rive/` |
 | Generated images (Recraft, Midjourney, Figma AI, Draw Things) | The tool | Final, reworked files only |
 | Marketing extras (social images) | Canva | Nothing, or final exports only |
@@ -100,6 +100,8 @@ Rive is on the Free plan: no Listeners (pointer input comes from the page throug
 
 | Asset | Tool and model | Location | Status | Rights | Used in |
 |---|---|---|---|---|---|
-| *(none yet)* | | | | | |
+| `enkinerva-screens` (portfolio graphic, 1920×1280) | Figma (copies of the Design page and Style guide screens) | Figma page "Portfolio (enkinerva)" | draft | Roy's own design; image cells are still placeholders | Upwork profile, case study |
+| `enkinerva-sitemap` (portfolio graphic, 1920×1280) | Figma, rebuilt from Sitemap v2 in FigJam | Figma page "Portfolio (enkinerva)" | final | Roy's own | Upwork profile, case study |
+| `enkinerva-user-flows` (portfolio graphic, 1920×1280; flows 1, 4 and 5 from FigJam) | Figma, rebuilt from the FigJam flows | Figma page "Portfolio (enkinerva)" | final | Roy's own | Upwork profile, case study |
 
 Record the tool, the plan, and for Draw Things the model (e.g. FLUX.1 [dev] is non-commercial; FLUX.1 [schnell] and SDXL are permissive).

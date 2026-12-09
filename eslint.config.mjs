@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     "drafts/**",
     "relume/**",
     "references/**",
+    // Sanity Studio: its own package, dependencies and config
+    "studio/**",
   ]),
 ]);
 

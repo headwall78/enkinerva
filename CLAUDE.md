@@ -29,7 +29,7 @@ Global rules in `~/.claude/CLAUDE.md` still apply (explain the why, explain git/
 8. Webflow build (Client First)
 9. DevLink export to React
 10. Next.js app with Tailwind v4
-11. Sanity (embedded Studio)
+11. Sanity (standalone Studio in `studio/`)
 12. Deploy to Vercel
 13. Webflow code components (see below)
 
@@ -77,7 +77,7 @@ Primitives (raw palette, type scale, spacing) → semantic (`Text/primary`, `Bac
 ## App stack
 
 - Next.js (App Router), TypeScript, Tailwind v4, deployed on Vercel.
-- Sanity Studio **embedded** in the Next app at `/studio`, one repo, one deploy.
+- Sanity Studio is **standalone** in `studio/`, in the same repo, with its own `package.json` (decision 0007). Run it with `npm run studio` (localhost:3333); it deploys to `*.sanity.studio`. Project `v9wr53lp`, dataset `production`. The schema in `studio/schemaTypes/` is the source of truth; never edit it through MCP schema tools.
 - Sanity and Vercel MCP servers need authorizing through `/mcp` before use. Tell Roy if a task needs one that is not connected.
 - Pin Node with `.nvmrc` (see global machine quirks).
 
