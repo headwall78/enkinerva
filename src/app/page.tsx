@@ -1,10 +1,13 @@
 import { BoxRow } from "@/components/BoxRow";
+import { Card } from "@/components/Card";
+import { Fact, FactsGrid } from "@/components/Fact";
 import { HeroIndex } from "@/components/HeroIndex";
 import { HeroIntro } from "@/components/HeroIntro";
 import { HeroMedia } from "@/components/HeroMedia";
 import { HeroNextUp } from "@/components/HeroNextUp";
 import { HeroStat } from "@/components/HeroStat";
 import { ScrollStrip } from "@/components/ScrollStrip";
+import { SectionHeader } from "@/components/SectionHeader";
 import { Tag } from "@/components/Tag";
 import {
   areaLabel,
@@ -71,13 +74,12 @@ async function HeroLab() {
         <div className="hidden md:block">
           <HeroMedia label="Image 02 · landscape" note="Field note Nº 1" />
         </div>
-        {/* Event pages don't exist yet, so links point to # for now. */}
         {nextUp?.startDate ? (
           <HeroNextUp
             date={shortDate(nextUp.startDate)}
             title={nextUp.name}
             meta={joinMeta(nextUp.venueText, areaLabel(nextUp.area))}
-            href="#"
+            href={`/events/${nextUp.slug}`}
           />
         ) : (
           // Empty state (placeholder copy, Roy to rewrite).
@@ -127,7 +129,7 @@ async function ComingUp() {
                   event.venueText ?? areaLabel(event.area),
                   costLabel(event.cost),
                 )}
-                href="#"
+                href={`/events/${event.slug}`}
                 dateTop={monthShort(event.startDate)}
                 dateMain={dayOfMonth(event.startDate)}
                 highlight={index === 0}
@@ -205,6 +207,50 @@ export default function ComponentsLab() {
               meta="Fort Mason · San Francisco"
               href="#"
             />
+          </div>
+        </section>
+
+        {/* Detail page parts in every state, since the live event pages only show the states
+            their data reaches (one event: no "More like this", so no band header). */}
+        <section className="flex flex-col gap-xxsmall">
+          <h2 className="font-heading text-label uppercase text-text-secondary">
+            Detail page parts
+          </h2>
+          <div className="flex flex-col gap-medium">
+            <SectionHeader title="More like this" variant="band" />
+            <SectionHeader title="About this event" rightLabel="Same topics" />
+            <FactsGrid>
+              <Fact label="Date" value="Dec 12–14, 2026" tone="alternate" />
+              <Fact label="Where" value="Fort Mason Center, SF" />
+              <Fact label="Cost" />
+              <Fact label="Angle" value="Both" />
+              <Fact label="Format" value="In person" />
+              <Fact label="Organizer" />
+              <Fact label="Area" value="San Francisco" />
+              <Fact label="Last checked" value="Dec 1, 2026" tone="peach" />
+            </FactsGrid>
+            <div className="grid grid-cols-1 gap-small md:grid-cols-3">
+              <Card
+                eyebrow="Venue / Place"
+                title="Fort Mason Center"
+                meta="Marina, San Francisco"
+                surface="deep-teal"
+                href="#"
+              />
+              <Card
+                eyebrow="Organized by / Group"
+                title="SF Design Engineers"
+                meta="Monthly talks"
+                surface="foreground"
+                href="#"
+              />
+              <Card eyebrow="Topics">
+                <div className="flex flex-wrap gap-xtiny">
+                  <Tag text="Design systems" />
+                  <Tag text="Motion" />
+                </div>
+              </Card>
+            </div>
           </div>
         </section>
       </main>

@@ -308,10 +308,111 @@ export type HOME_EVENTS_QUERY_RESULT = {
   upcomingCount: number;
 };
 
+// Source: ../src/sanity/queries.ts
+// Variable: EVENT_SLUGS_QUERY
+// Query: *[_type == "event" && defined(slug.current)].slug.current
+export type EVENT_SLUGS_QUERY_RESULT = Array<string>;
+
+// Source: ../src/sanity/queries.ts
+// Variable: EVENT_DETAIL_QUERY
+// Query: *[_type == "event" && slug.current == $slug][0] {    _id,    name,    "slug": slug.current,    summary,    kind,    startDate,    endDate,    venueText,    area,    cost,    angle,    format,    ticketUrl,    website,    lastChecked,    description,    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },    "topics": topics[]->{ _id, name, "slug": slug.current },    "related": *[      _type == "event" && _id != ^._id && defined(slug.current)      && coalesce(endDate, startDate) >= $now    ] | order(count((topics[]._ref)[@ in ^.^.topics[]._ref]) desc, startDate asc) [0...3] {      _id,      name,      "slug": slug.current,      startDate,      venueText,      area,      cost,      kind    }  }
+export type EVENT_DETAIL_QUERY_RESULT = {
+  _id: string;
+  name: string | null;
+  slug: string | null;
+  summary: string | null;
+  kind:
+    | "conference"
+    | "design-week"
+    | "exhibition"
+    | "hackathon"
+    | "talk"
+    | "workshop"
+    | null;
+  startDate: string | null;
+  endDate: string | null;
+  venueText: string | null;
+  area:
+    | "east-bay"
+    | "north-bay"
+    | "online"
+    | "peninsula"
+    | "sf"
+    | "south-bay"
+    | null;
+  cost: "free" | "mixed" | "paid" | null;
+  angle: "both" | "build" | "design" | null;
+  format: "hybrid" | "in-person" | "online" | null;
+  ticketUrl: string | null;
+  website: string | null;
+  lastChecked: string | null;
+  description: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }> | null;
+  image: {
+    alt: string | null;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    asset: {
+      _id: string;
+      url: string | null;
+      metadata: {
+        lqip: string | null;
+      } | null;
+    } | null;
+  } | null;
+  topics: Array<{
+    _id: string;
+    name: string | null;
+    slug: string | null;
+  }> | null;
+  related: Array<{
+    _id: string;
+    name: string | null;
+    slug: string;
+    startDate: string | null;
+    venueText: string | null;
+    area:
+      | "east-bay"
+      | "north-bay"
+      | "online"
+      | "peninsula"
+      | "sf"
+      | "south-bay"
+      | null;
+    cost: "free" | "mixed" | "paid" | null;
+    kind:
+      | "conference"
+      | "design-week"
+      | "exhibition"
+      | "hackathon"
+      | "talk"
+      | "workshop"
+      | null;
+  }>;
+} | null;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
     '{\n  "events": *[_type == "event" && defined(slug.current) && coalesce(endDate, startDate) >= $since]\n    | order(startDate asc) {\n      _id,\n      name,\n      "slug": slug.current,\n      startDate,\n      endDate,\n      venueText,\n      area,\n      cost,\n      kind\n    },\n  "upcomingCount": count(*[_type == "event" && coalesce(endDate, startDate) >= $now])\n}': HOME_EVENTS_QUERY_RESULT;
+    '\n  *[_type == "event" && defined(slug.current)].slug.current\n': EVENT_SLUGS_QUERY_RESULT;
+    '\n  *[_type == "event" && slug.current == $slug][0] {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    startDate,\n    endDate,\n    venueText,\n    area,\n    cost,\n    angle,\n    format,\n    ticketUrl,\n    website,\n    lastChecked,\n    description,\n    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },\n    "topics": topics[]->{ _id, name, "slug": slug.current },\n    "related": *[\n      _type == "event" && _id != ^._id && defined(slug.current)\n      && coalesce(endDate, startDate) >= $now\n    ] | order(count((topics[]._ref)[@ in ^.^.topics[]._ref]) desc, startDate asc) [0...3] {\n      _id,\n      name,\n      "slug": slug.current,\n      startDate,\n      venueText,\n      area,\n      cost,\n      kind\n    }\n  }\n': EVENT_DETAIL_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

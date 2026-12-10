@@ -1,9 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  angleLabel,
   areaLabel,
+  calendarDate,
   costLabel,
+  dateRange,
   dayOfMonth,
+  formatLabel,
   joinMeta,
   monthKey,
   monthShort,
@@ -37,4 +41,26 @@ test("labels map schema values and fall back to the raw value", () => {
 test("joinMeta skips empty parts", () => {
   assert.equal(joinMeta("6:30 pm", undefined, "SoMa", null, "Free"), "6:30 pm · SoMa · Free");
   assert.equal(joinMeta(undefined, null), "");
+});
+
+test("dateRange collapses shared month and year", () => {
+  // Dec 12 and Dec 14, evening in San Francisco (already the next day in UTC).
+  const start = "2026-12-13T02:00:00.000Z";
+  assert.equal(dateRange(start), "Dec 12, 2026");
+  assert.equal(dateRange(start, "2026-12-15T02:00:00.000Z"), "Dec 12–14, 2026");
+  assert.equal(dateRange(start, "2027-01-03T02:00:00.000Z"), "Dec 12, 2026 – Jan 2, 2027");
+  assert.equal(dateRange("2026-11-30T18:00:00.000Z", "2026-12-02T18:00:00.000Z"), "Nov 30 – Dec 2, 2026");
+  // Same-day end (a long evening) reads as one date.
+  assert.equal(dateRange(start, "2026-12-13T05:00:00.000Z"), "Dec 12, 2026");
+});
+
+test("calendarDate reads a date-only value as that calendar day in any time zone", () => {
+  assert.equal(calendarDate("2026-12-01"), "Dec 1, 2026");
+  assert.equal(calendarDate(null), undefined);
+});
+
+test("angle and format labels", () => {
+  assert.equal(angleLabel("design"), "Design-leaning");
+  assert.equal(formatLabel("in-person"), "In person");
+  assert.equal(formatLabel(undefined), undefined);
 });

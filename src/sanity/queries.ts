@@ -22,3 +22,48 @@ export const HOME_EVENTS_QUERY = defineQuery(`{
     },
   "upcomingCount": count(*[_type == "event" && coalesce(endDate, startDate) >= $now])
 }`);
+
+/** Every event slug, for generateStaticParams (prerenders each event page at build time). */
+export const EVENT_SLUGS_QUERY = defineQuery(`
+  *[_type == "event" && defined(slug.current)].slug.current
+`);
+
+/**
+ * One event for its detail page, plus up to three "More like this" events: other events that
+ * haven't ended, the ones sharing the most topics first, then soonest first.
+ */
+export const EVENT_DETAIL_QUERY = defineQuery(`
+  *[_type == "event" && slug.current == $slug][0] {
+    _id,
+    name,
+    "slug": slug.current,
+    summary,
+    kind,
+    startDate,
+    endDate,
+    venueText,
+    area,
+    cost,
+    angle,
+    format,
+    ticketUrl,
+    website,
+    lastChecked,
+    description,
+    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },
+    "topics": topics[]->{ _id, name, "slug": slug.current },
+    "related": *[
+      _type == "event" && _id != ^._id && defined(slug.current)
+      && coalesce(endDate, startDate) >= $now
+    ] | order(count((topics[]._ref)[@ in ^.^.topics[]._ref]) desc, startDate asc) [0...3] {
+      _id,
+      name,
+      "slug": slug.current,
+      startDate,
+      venueText,
+      area,
+      cost,
+      kind
+    }
+  }
+`);
