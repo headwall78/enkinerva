@@ -127,12 +127,17 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
       </FactsGrid>
 
       {/* Get tickets is the page's one Primary action (decision 0004), shown only when there
-          is a ticket link. Add to calendar waits for the .ics route. */}
-      {event.ticketUrl && (
-        <div className="flex flex-col gap-xxsmall md:flex-row">
-          <Button text="Get tickets" href={event.ticketUrl} />
-        </div>
-      )}
+          is a ticket link. Add to calendar is always there and stays Secondary even on its own:
+          Primary is kept for the ticket action. Full width and stacked on mobile (flex-col
+          stretches the buttons), side by side from md. */}
+      <div className="flex flex-col gap-xxsmall md:flex-row">
+        {event.ticketUrl && <Button text="Get tickets" href={event.ticketUrl} />}
+        <Button
+          text="Add to calendar"
+          href={`/events/${event.slug}/calendar.ics`}
+          variant="secondary"
+        />
+      </div>
 
       {hasImage && event.image && (
         <div className="relative aspect-video overflow-hidden bg-background-secondary">
