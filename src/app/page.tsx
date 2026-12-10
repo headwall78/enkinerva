@@ -6,9 +6,19 @@ import { HeroNextUp } from "@/components/HeroNextUp";
 import { HeroStat } from "@/components/HeroStat";
 import { ScrollStrip } from "@/components/ScrollStrip";
 import { Tag } from "@/components/Tag";
+import {
+  areaLabel,
+  costLabel,
+  dayOfMonth,
+  joinMeta,
+  monthShort,
+  shortDate,
+  timeOfDay,
+} from "@/sanity/format";
+import { getHomeEvents } from "@/sanity/home";
 
-const indexRows = [
-  { title: "Events", count: "12", href: "#" },
+// Placeholder counts until Groups, Places, Companies and Resources exist in Sanity.
+const placeholderIndexRows = [
   { title: "Groups", count: "41", href: "#" },
   { title: "Places", count: "118", href: "#" },
   { title: "Companies", count: "64", href: "#" },
@@ -18,7 +28,14 @@ const indexRows = [
 // The hero as Figma's "Home / Hero / Desktop" lays it out: cells on a Border/primary backing,
 // 2px gaps as the rules. Column ratios and row heights are the Figma frame's (718/359/359,
 // 358/478/240/358; 438 and 346px). Lab layout only: the real page grid comes later.
-function HeroLab() {
+// Next up, the This month stat and the Events count come from Sanity.
+async function HeroLab() {
+  const { nextUp, thisMonthCount, upcomingCount } = await getHomeEvents();
+  const indexRows = [
+    { title: "Events", count: String(upcomingCount), href: "#" },
+    ...placeholderIndexRows,
+  ];
+
   return (
     <div className="flex flex-col gap-rule border-y-default border-border-primary bg-border-primary">
       <div className="grid grid-cols-[199fr_189fr] grid-rows-[auto_17.5rem] gap-rule md:grid-cols-[2fr_1fr_1fr] md:grid-rows-[minmax(27.375rem,auto)]">
@@ -40,24 +57,38 @@ function HeroLab() {
           />
           <HeroStat
             label="This month"
-            value="12"
+            value={String(thisMonthCount)}
             caption="events in the guide"
           />
         </div>
       </div>
-      <div className="grid gap-rule md:min-h-[21.625rem] md:grid-cols-[358fr_478fr_240fr_358fr]">
+      {/* grid-cols-1 is minmax(0, 1fr): keeps the column at screen width on mobile so a long
+          Next up title truncates instead of widening the column off-screen. */}
+      <div className="grid grid-cols-1 gap-rule md:min-h-[21.625rem] md:grid-cols-[358fr_478fr_240fr_358fr]">
         <div className="hidden md:block">
           <HeroMedia label="Pattern 02 · placeholder" variant="accent" />
         </div>
         <div className="hidden md:block">
           <HeroMedia label="Image 02 · landscape" note="Field note Nº 1" />
         </div>
-        <HeroNextUp
-          date="Dec 12"
-          title="Interface Week SF"
-          meta="Fort Mason · San Francisco"
-          href="#"
-        />
+        {/* Event pages don't exist yet, so links point to # for now. */}
+        {nextUp?.startDate ? (
+          <HeroNextUp
+            date={shortDate(nextUp.startDate)}
+            title={nextUp.name}
+            meta={joinMeta(nextUp.venueText, areaLabel(nextUp.area))}
+            href="#"
+          />
+        ) : (
+          // Empty state (placeholder copy, Roy to rewrite).
+          <HeroNextUp
+            date="Soon"
+            title="Nothing on the calendar yet"
+            meta="New events are added every week."
+            href="#"
+            linkText="Browse the guide"
+          />
+        )}
         <div className="hidden md:block">
           <HeroIndex rows={indexRows} />
         </div>
@@ -71,6 +102,44 @@ function HeroLab() {
   );
 }
 
+// Stage 11: Box rows filled from Sanity, soonest first; the next event gets the Peach Date box.
+async function ComingUp() {
+  const { upcoming } = await getHomeEvents();
+
+  return (
+    <section className="flex flex-col gap-xxsmall">
+      <h2 className="font-heading text-label uppercase text-text-secondary">
+        Coming up · from Sanity
+      </h2>
+      {upcoming.length === 0 ? (
+        <p className="font-body text-small text-text-secondary">
+          No upcoming events in Sanity. Publish one in the Studio and it appears here.
+        </p>
+      ) : (
+        <div className="flex flex-col [&>*+*]:-mt-xxxtiny">
+          {upcoming.map((event, index) =>
+            event.startDate ? (
+              <BoxRow
+                key={event._id}
+                name={event.name}
+                meta={joinMeta(
+                  timeOfDay(event.startDate),
+                  event.venueText ?? areaLabel(event.area),
+                  costLabel(event.cost),
+                )}
+                href="#"
+                dateTop={monthShort(event.startDate)}
+                dateMain={dayOfMonth(event.startDate)}
+                highlight={index === 0}
+              />
+            ) : null,
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
 // Stage 8–10 pilot: the four Webflow pilot components, converted from DevLink to Tailwind.
 // Compare with the "Components lab" page in Webflow. Replaced by the real home page later.
 export default function ComponentsLab() {
@@ -81,6 +150,8 @@ export default function ComponentsLab() {
         <h1 className="font-heading text-label uppercase text-text-secondary">
           Components lab
         </h1>
+
+        <ComingUp />
 
         <section className="flex flex-col gap-xxsmall">
           <h2 className="font-heading text-label uppercase text-text-secondary">

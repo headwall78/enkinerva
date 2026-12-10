@@ -6,6 +6,10 @@ import type { ReactNode } from "react";
  *
  * Widths (72px mobile, 112px desktop) are fixed values on purpose: only this component uses
  * them (Roy, 2026-12-07, see docs/token-mapping.md).
+ *
+ * Hover (Roy, 2026-12-09): when its Box row is hovered (Theme mode Inverse), every Date box
+ * looks like the highlighted one: Accent/alternate fill (Deep Teal in Inverse) inside a cream
+ * frame, cream text. Needs `group` on the parent row.
  */
 export type DateBoxProps = {
   /** Month (startDate), weekday or kind */
@@ -19,15 +23,15 @@ export type DateBoxProps = {
 export function DateBox({ top, main, highlight = false }: DateBoxProps) {
   return (
     <div
-      className={`flex w-[4.5rem] shrink-0 flex-col items-center justify-center gap-xxxtiny self-stretch border-r-default py-tiny md:w-[7rem] md:py-xxsmall ${highlight ? "border-border-accent-alternate bg-accent-alternate frame-accent-alternate" : "border-border-primary"}`}
+      className={`flex w-[4.5rem] shrink-0 flex-col items-center justify-center gap-xxxtiny self-stretch border-r-default py-tiny md:w-[7rem] md:py-xxsmall ${highlight ? "border-border-accent-alternate bg-accent-alternate frame-accent-alternate" : "border-border-primary group-hover:border-border-accent-alternate group-hover:bg-accent-alternate group-hover:frame-accent-alternate"}`}
     >
       <div
-        className={`font-heading text-label uppercase ${highlight ? "text-background-primary" : "text-accent-primary"}`}
+        className={`font-heading text-label uppercase ${highlight ? "text-background-primary" : "text-accent-primary group-hover:text-background-primary"}`}
       >
         {top}
       </div>
       <div
-        className={`font-heading text-h5 md:text-h4 ${highlight ? "text-background-primary" : "text-text-primary"}`}
+        className={`font-heading text-h5 md:text-h4 ${highlight ? "text-background-primary" : "text-text-primary group-hover:text-background-primary"}`}
       >
         {main}
       </div>

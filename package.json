@@ -7,12 +7,15 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON \"src/**/*.test.mts\"",
     "tokens": "node scripts/build-tokens.mjs",
     "tokens:check": "node scripts/build-tokens.mjs --check",
     "studio": "npm --prefix studio run dev"
   },
   "dependencies": {
     "next": "16.5.1",
+    "next-sanity": "^13.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

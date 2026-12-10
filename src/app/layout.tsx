@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Courier_Prime, IBM_Plex_Mono } from "next/font/google";
+import { SanityLive } from "@/sanity/live";
 import "./globals.css";
 
 // Font Family/heading and Font Family/body. tokens.css reads these variables.
@@ -16,14 +17,18 @@ const courierPrime = Courier_Prime({
 });
 
 export const metadata: Metadata = {
-  title: "cauliflower",
+  title: "enkinerva",
   description: "A field guide for people who design and build for the web in the Bay Area.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${ibmPlexMono.variable} ${courierPrime.variable} antialiased`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Listens for published Sanity changes and refreshes only what they affect. */}
+        <SanityLive includeDrafts={false} />
+      </body>
     </html>
   );
 }
