@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 import { sanityFetch } from "./live";
-import { EVENT_DETAIL_QUERY, EVENT_SLUGS_QUERY } from "./queries";
+import { EVENT_DETAIL_QUERY, EVENT_SLUGS_QUERY, EVENTS_LIST_QUERY } from "./queries";
 
 /**
  * One event for /events/[slug], or null when no published event has that slug.
@@ -34,4 +34,24 @@ export async function getEventSlugs() {
     stega: false,
   });
   return data;
+}
+
+/**
+ * Upcoming events for the list column and the mobile list page, soonest first.
+ * Cached like the rest: a publish clears it, and cacheLife("hours") drops events as they end.
+ */
+export async function getEventsList() {
+  "use cache";
+  cacheLife("hours");
+
+  // Returned with the events: "This week" is counted from the moment the list was fetched,
+  // and a component outside the cache can't read the clock during prerendering.
+  const now = new Date().toISOString();
+  const { data } = await sanityFetch({
+    query: EVENTS_LIST_QUERY,
+    params: { now },
+    perspective: "published",
+    stega: false,
+  });
+  return { events: data, now };
 }

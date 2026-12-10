@@ -136,7 +136,90 @@ export function calendarDay(value: string | null | undefined): string | undefine
   );
 }
 
-/** Joins the parts that exist with " · ", the separator used across the design. */
+/** "December 2026": desktop list column group heading */
+export function monthTitle(iso: string): string {
+  return part(new Date(iso), { month: "long", year: "numeric" });
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** The Bay Area calendar day a moment falls on, as a day count, so days can be compared. */
+function bayDay(date: Date): number {
+  const [year, month, day] = [
+    part(date, { year: "numeric" }),
+    part(date, { month: "numeric" }),
+    part(date, { day: "numeric" }),
+  ].map(Number);
+  return Date.UTC(year, month - 1, day) / DAY_MS;
+}
+
+export type ListGroup<T> = { key: string; title: string; items: T[] };
+
+type Dated = { startDate: string | null };
+
+/**
+ * Desktop list column: one group per month, in date order ("December 2026", "January 2027").
+ * Expects events sorted by startDate.
+ */
+export function groupByMonth<T extends Dated>(events: T[]): ListGroup<T>[] {
+  const groups: ListGroup<T>[] = [];
+  for (const event of events) {
+    if (!event.startDate) continue;
+    const key = monthKey(new Date(event.startDate));
+    const last = groups.at(-1);
+    if (last?.key === key) last.items.push(event);
+    else groups.push({ key, title: monthTitle(event.startDate), items: [event] });
+  }
+  return groups;
+}
+
+/** "Dec 7–13" or "Dec 28 – Jan 3": the Monday-to-Sunday Bay Area week a moment falls in. */
+export function weekRange(now: Date): string {
+  const today = bayDay(now);
+  const monday = today - mondayIndex(today);
+  const fmt = (day: number, options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat("en-US", { timeZone: "UTC", ...options }).format(new Date(day * DAY_MS));
+  const start = fmt(monday, { month: "short", day: "numeric" });
+  const sameMonth = fmt(monday, { month: "short" }) === fmt(monday + 6, { month: "short" });
+  return sameMonth
+    ? `${start}–${fmt(monday + 6, { day: "numeric" })}`
+    : `${start} – ${fmt(monday + 6, { month: "short", day: "numeric" })}`;
+}
+
+/** Days since Monday (Monday 0 … Sunday 6). 1970-01-01, day 0, was a Thursday. */
+function mondayIndex(day: number): number {
+  return (((day + 3) % 7) + 7) % 7;
+}
+
+/**
+ * Mobile list: This week / This month / Later (docs/data-model.md, "How lists are grouped").
+ * Weeks run Monday to Sunday in Bay Area time, so "This week" on a Tuesday is Mon–Sun around it.
+ * An event that started earlier but is still on counts as this week. Empty groups are dropped.
+ */
+export function groupByWhen<T extends Dated>(events: T[], now: Date): ListGroup<T>[] {
+  const today = bayDay(now);
+  const weekEnd = today + (6 - mondayIndex(today));
+  const thisMonth = monthKey(now);
+
+  const groups: ListGroup<T>[] = [
+    { key: "this-week", title: "This week", items: [] },
+    { key: "this-month", title: "This month", items: [] },
+    { key: "later", title: "Later", items: [] },
+  ];
+  for (const event of events) {
+    if (!event.startDate) continue;
+    const start = new Date(event.startDate);
+    if (bayDay(start) <= weekEnd) groups[0].items.push(event);
+    else if (monthKey(start) === thisMonth) groups[1].items.push(event);
+    else groups[2].items.push(event);
+  }
+  return groups.filter((group) => group.items.length > 0);
+}
+
+/**
+ * Joins the parts that exist with " · ", the separator used across the design. A repeated part
+ * is shown once: an online event's venue and area are both "Online".
+ */
 export function joinMeta(...parts: Array<string | null | undefined>): string {
-  return parts.filter(Boolean).join(" · ");
+  return [...new Set(parts.filter(Boolean))].join(" · ");
 }

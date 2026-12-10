@@ -99,6 +99,18 @@
   --breakpoint-lg: 62rem;
 }
 
+/*
+ * Mobile header height, derived from its parts so it follows the tokens: icon button
+ * (xtiny padding twice around a small icon) plus the header's own xtiny padding twice and its
+ * bottom border. Sticky list headings sit just under it.
+ */
+:root {
+  --shell-mobile-header-height: calc(
+    var(--_layout---spacing--xtiny) * 4 + var(--_layout---spacing--small) +
+      var(--_sizes---border-width--default)
+  );
+}
+
 /* Border widths: Figma Border Width/default (2px) and /divider (1px) */
 @utility border-default {
   border-width: var(--_sizes---border-width--default);

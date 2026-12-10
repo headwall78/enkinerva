@@ -9,11 +9,15 @@ import {
   dateRange,
   dayOfMonth,
   formatLabel,
+  groupByMonth,
+  groupByWhen,
   joinMeta,
   monthKey,
   monthShort,
+  monthTitle,
   shortDate,
   timeOfDay,
+  weekRange,
 } from "./format.ts";
 
 // 2026-12-10 03:30 UTC is still the evening of Dec 9 in San Francisco.
@@ -69,4 +73,58 @@ test("angle and format labels", () => {
 test("calendarDay drops the year, for the top bar status", () => {
   assert.equal(calendarDay("2026-12-01"), "Dec 1");
   assert.equal(calendarDay(undefined), undefined);
+});
+
+// Wednesday Dec 9, 2026, 7 pm in San Francisco (03:00 UTC on the 10th).
+const wednesdayEvening = new Date("2026-12-10T03:00:00.000Z");
+
+const listEvents = [
+  { name: "ongoing", startDate: "2026-12-08T17:00:00.000Z" },
+  // Sunday Dec 13, 11 pm in SF, already Monday in UTC: still this week.
+  { name: "sunday-late", startDate: "2026-12-14T07:00:00.000Z" },
+  { name: "monday", startDate: "2026-12-14T18:00:00.000Z" },
+  // Dec 31, 11 pm in SF is Jan 1 in UTC: still this month.
+  { name: "new-years-eve", startDate: "2027-01-01T07:00:00.000Z" },
+  { name: "january", startDate: "2027-01-22T02:30:00.000Z" },
+];
+
+test("mobile list groups: this week runs Monday to Sunday in Bay Area time", () => {
+  const groups = groupByWhen(listEvents, wednesdayEvening);
+  assert.deepEqual(
+    groups.map((group) => [group.title, group.items.map((event) => event.name)]),
+    [
+      ["This week", ["ongoing", "sunday-late"]],
+      ["This month", ["monday", "new-years-eve"]],
+      ["Later", ["january"]],
+    ],
+  );
+});
+
+test("mobile list groups: empty groups are left out", () => {
+  const groups = groupByWhen([listEvents[4]], wednesdayEvening);
+  assert.deepEqual(groups.map((group) => group.title), ["Later"]);
+});
+
+test("desktop list groups: one per Bay Area month, in order", () => {
+  const groups = groupByMonth(listEvents);
+  assert.deepEqual(
+    groups.map((group) => [group.title, group.items.length]),
+    [
+      ["December 2026", 4],
+      ["January 2027", 1],
+    ],
+  );
+  assert.equal(monthTitle("2027-01-22T02:30:00.000Z"), "January 2027");
+});
+
+test("joinMeta shows a repeated part once", () => {
+  assert.equal(joinMeta("Online", "Online"), "Online");
+  assert.equal(joinMeta("Talk", null, "Online", "Design-leaning"), "Talk · Online · Design-leaning");
+});
+
+test("weekRange is the Monday-to-Sunday week in Bay Area time", () => {
+  assert.equal(weekRange(wednesdayEvening), "Dec 7–13");
+  // Sunday Dec 13, 11 pm in SF (Monday in UTC) is still that week.
+  assert.equal(weekRange(new Date("2026-12-14T07:00:00.000Z")), "Dec 7–13");
+  assert.equal(weekRange(new Date("2026-12-30T20:00:00.000Z")), "Dec 28 – Jan 3");
 });

@@ -23,6 +23,26 @@ export const HOME_EVENTS_QUERY = defineQuery(`{
   "upcomingCount": count(*[_type == "event" && coalesce(endDate, startDate) >= $now])
 }`);
 
+/**
+ * The events list (desktop list column, mobile list page): every event that hasn't ended,
+ * soonest first. Summary is fetched for the list's search, which matches name and summary.
+ */
+export const EVENTS_LIST_QUERY = defineQuery(`
+  *[_type == "event" && defined(slug.current) && coalesce(endDate, startDate) >= $now]
+    | order(startDate asc) {
+      _id,
+      name,
+      "slug": slug.current,
+      summary,
+      kind,
+      startDate,
+      venueText,
+      area,
+      angle,
+      cost
+    }
+`);
+
 /** Every event slug, for generateStaticParams (prerenders each event page at build time). */
 export const EVENT_SLUGS_QUERY = defineQuery(`
   *[_type == "event" && defined(slug.current)].slug.current
