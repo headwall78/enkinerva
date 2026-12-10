@@ -1,0 +1,24 @@
+# Files the Vercel CLI must never upload. The CLI does not read .gitignore, so this repeats
+# its private entries. Secrets go to Vercel as environment variables, never as files.
+
+# Secrets
+.env
+.env.*
+
+# Draft, licensed and reference material (see CLAUDE.md)
+drafts/
+relume/
+references/
+.extract-design-system/
+.playwright-mcp/
+
+# The Sanity Studio is deployed separately (npm --prefix studio run deploy)
+studio/
+
+# Local tooling and build output
+.claude/
+.next/
+node_modules/
+*.tsbuildinfo
+.DS_Store
+*.log
