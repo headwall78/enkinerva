@@ -8,6 +8,9 @@ import { DateBox } from "./DateBox";
  * Meta order (what or when · where · cost) is in docs/component-inventory.md.
  * Stack rows with -2px top margin (`-mt-xxxtiny` is 2px) so borders merge into one rule.
  * Hover inverts the row (Theme mode Inverse); every Date box then turns Deep Teal in a cream frame.
+ * The row's own outline turns Border/accent-alternate (cream in Inverse, like the Date box frame) and its background gets the
+ * hatch lines used on Index row hover. `relative hover:z-1` lifts the hovered row above its
+ * neighbours, whose overlapping borders would otherwise cover its top and bottom edges.
  */
 export type BoxRowProps = {
   /** Entry name */
@@ -28,7 +31,7 @@ export function BoxRow({ name, meta, href, dateTop, dateMain, highlight = false 
   return (
     <a
       href={href}
-      className="group flex items-center border-default border-border-primary pr-xxsmall text-text-primary no-underline hover:bg-background-primary hover:theme-inverse md:pr-small"
+      className="group relative flex items-center border-default border-border-primary pr-xxsmall text-text-primary no-underline hover:z-1 hover:border-border-accent-alternate hover:bg-background-primary hover:pattern-hatch hover:theme-inverse md:pr-small"
     >
       <DateBox top={dateTop} main={dateMain} highlight={highlight} />
       <div className="flex min-w-0 flex-1 flex-col gap-xxtiny py-xxsmall pr-xtiny pl-xxsmall md:pl-small">
