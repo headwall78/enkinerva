@@ -4,6 +4,7 @@ import {
   angleLabel,
   areaLabel,
   calendarDate,
+  calendarDay,
   costLabel,
   dateRange,
   dayOfMonth,
@@ -63,4 +64,9 @@ test("angle and format labels", () => {
   assert.equal(angleLabel("design"), "Design-leaning");
   assert.equal(formatLabel("in-person"), "In person");
   assert.equal(formatLabel(undefined), undefined);
+});
+
+test("calendarDay drops the year, for the top bar status", () => {
+  assert.equal(calendarDay("2026-12-01"), "Dec 1");
+  assert.equal(calendarDay(undefined), undefined);
 });

@@ -2,6 +2,7 @@ import { BoxRow } from "@/components/BoxRow";
 import { Card } from "@/components/Card";
 import { Fact, FactsGrid } from "@/components/Fact";
 import { HeroIndex } from "@/components/HeroIndex";
+import { MobileHeader } from "@/components/MobileHeader";
 import { HeroIntro } from "@/components/HeroIntro";
 import { HeroMedia } from "@/components/HeroMedia";
 import { HeroNextUp } from "@/components/HeroNextUp";
@@ -18,6 +19,7 @@ import {
   shortDate,
   timeOfDay,
 } from "@/sanity/format";
+import { EVENTS_HREF, utilities } from "@/lib/nav";
 import { getHomeEvents } from "@/sanity/home";
 
 // Placeholder counts until Groups, Places, Companies and Resources exist in Sanity.
@@ -35,7 +37,7 @@ const placeholderIndexRows = [
 async function HeroLab() {
   const { nextUp, thisMonthCount, upcomingCount } = await getHomeEvents();
   const indexRows = [
-    { title: "Events", count: String(upcomingCount), href: "#" },
+    { title: "Events", count: String(upcomingCount), href: EVENTS_HREF },
     ...placeholderIndexRows,
   ];
 
@@ -109,7 +111,12 @@ async function ComingUp() {
   const { upcoming } = await getHomeEvents();
 
   return (
-    <section className="flex flex-col gap-xxsmall">
+    // id: the Events links (rail, footer, mobile back link) land here until /events exists.
+    // scroll-mt clears the sticky mobile header (58px; xlarge is 32px on mobile, so twice it).
+    <section
+      id="coming-up"
+      className="flex scroll-mt-[calc(var(--_layout---spacing--xlarge)*2)] flex-col gap-xxsmall md:scroll-mt-xlarge"
+    >
       <h2 className="font-heading text-label uppercase text-text-secondary">
         Coming up · from Sanity
       </h2>
@@ -147,6 +154,7 @@ async function ComingUp() {
 export default function ComponentsLab() {
   return (
     <>
+      <MobileHeader actions={utilities} />
       <HeroLab />
       <main className="mx-auto flex max-w-[64rem] flex-col gap-large p-small md:p-large">
         <h1 className="font-heading text-label uppercase text-text-secondary">

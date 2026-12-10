@@ -9,8 +9,10 @@ import { Card } from "@/components/Card";
 import { DetailFooter } from "@/components/DetailFooter";
 import { DetailHeader } from "@/components/DetailHeader";
 import { Fact, FactsGrid } from "@/components/Fact";
+import { MobileHeader } from "@/components/MobileHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Tag } from "@/components/Tag";
+import { EVENTS_HREF } from "@/lib/nav";
 import { getEvent, getEventSlugs } from "@/sanity/event";
 import { dataset, projectId } from "@/sanity/env";
 import {
@@ -68,19 +70,20 @@ const descriptionComponents: PortableTextComponents = {
 // the fallback shows only while a not-yet-prerendered event loads.
 export default function EventPage({ params }: PageProps<"/events/[slug]">) {
   return (
-    <main className="mx-auto flex max-w-(--_sizes---max-width--xlarge) flex-col gap-medium p-large">
-      <Suspense fallback={<EventDetailFallback />}>
-        <EventDetail params={params} />
-      </Suspense>
-    </main>
+    <Suspense fallback={<EventDetailFallback />}>
+      <EventDetail params={params} />
+    </Suspense>
   );
 }
+
+// The page's main column. The mobile header sits above it, full width.
+const mainClasses = "mx-auto flex max-w-(--_sizes---max-width--xlarge) flex-col gap-medium p-large";
 
 // Same shape as the page (header, then the Facts grid) so nothing jumps when it arrives.
 // Eight empty Facts: the hairline tiles double as the loading state.
 function EventDetailFallback() {
   return (
-    <div aria-busy="true" className="flex flex-col gap-medium">
+    <main aria-busy="true" className={mainClasses}>
       <DetailHeader breadcrumb="Events" path="" title={<span className="invisible">Loading</span>} />
       <FactsGrid>
         {["Date", "Where", "Cost", "Angle", "Format", "Organizer", "Area", "Last checked"].map(
@@ -89,7 +92,7 @@ function EventDetailFallback() {
           ),
         )}
       </FactsGrid>
-    </div>
+    </main>
   );
 }
 
@@ -104,115 +107,120 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
   const topics = event.topics ?? [];
   const related = event.related.filter((item) => item.startDate);
 
+  const path = `/events/${event.slug}`;
+
   return (
     <>
-      <DetailHeader
-        breadcrumb={kind ? `Events / ${kind}` : "Events"}
-        path={`/events/${event.slug}`}
-        title={event.name}
-        summary={event.summary}
-      />
-
-      {/* Eight Facts, one per field, always in this order. Organizer has no field yet
-          (it becomes a group or company reference), so it shows the empty tile for now. */}
-      <FactsGrid>
-        <Fact label="Date" value={dateRange(event.startDate, event.endDate)} tone="alternate" />
-        <Fact label="Where" value={event.venueText} />
-        <Fact label="Cost" value={costLabel(event.cost)} />
-        <Fact label="Angle" value={angleLabel(event.angle)} />
-        <Fact label="Format" value={formatLabel(event.format)} />
-        <Fact label="Organizer" />
-        <Fact label="Area" value={areaLabel(event.area)} />
-        <Fact label="Last checked" value={calendarDate(event.lastChecked)} tone="peach" />
-      </FactsGrid>
-
-      {/* Get tickets is the page's one Primary action (decision 0004), shown only when there
-          is a ticket link. Add to calendar is always there and stays Secondary even on its own:
-          Primary is kept for the ticket action. Full width and stacked on mobile (flex-col
-          stretches the buttons), side by side from md. */}
-      <div className="flex flex-col gap-xxsmall md:flex-row">
-        {event.ticketUrl && <Button text="Get tickets" href={event.ticketUrl} />}
-        <Button
-          text="Add to calendar"
-          href={`/events/${event.slug}/calendar.ics`}
-          variant="secondary"
+      <MobileHeader variant="detail" backLabel="Events" backHref={EVENTS_HREF} path={path} />
+      <main className={mainClasses}>
+        <DetailHeader
+          breadcrumb={kind ? `Events / ${kind}` : "Events"}
+          path={path}
+          title={event.name}
+          summary={event.summary}
         />
-      </div>
 
-      {hasImage && event.image && (
-        <div className="relative aspect-video overflow-hidden bg-background-secondary">
-          <Image
-            src={event.image}
-            alt={event.image.alt ?? ""}
-            projectId={projectId}
-            dataset={dataset}
-            fill
-            sizes="(min-width: 64rem) 58rem, 100vw"
-            className="object-cover"
-            placeholder={event.image.asset?.metadata?.lqip ? "blur" : "empty"}
+        {/* Eight Facts, one per field, always in this order. Organizer has no field yet
+            (it becomes a group or company reference), so it shows the empty tile for now. */}
+        <FactsGrid>
+          <Fact label="Date" value={dateRange(event.startDate, event.endDate)} tone="alternate" />
+          <Fact label="Where" value={event.venueText} />
+          <Fact label="Cost" value={costLabel(event.cost)} />
+          <Fact label="Angle" value={angleLabel(event.angle)} />
+          <Fact label="Format" value={formatLabel(event.format)} />
+          <Fact label="Organizer" />
+          <Fact label="Area" value={areaLabel(event.area)} />
+          <Fact label="Last checked" value={calendarDate(event.lastChecked)} tone="peach" />
+        </FactsGrid>
+
+        {/* Get tickets is the page's one Primary action (decision 0004), shown only when there
+            is a ticket link. Add to calendar is always there and stays Secondary even on its own:
+            Primary is kept for the ticket action. Full width and stacked on mobile (flex-col
+            stretches the buttons), side by side from md. */}
+        <div className="flex flex-col gap-xxsmall md:flex-row">
+          {event.ticketUrl && <Button text="Get tickets" href={event.ticketUrl} />}
+          <Button
+            text="Add to calendar"
+            href={`/events/${event.slug}/calendar.ics`}
+            variant="secondary"
           />
         </div>
-      )}
 
-      {hasDescription && event.description && (
-        <section className="flex flex-col gap-small border-t-default border-border-primary pt-small">
-          <SectionHeader title="About this event" />
-          <div className="flex flex-col gap-xxsmall text-text-primary">
-            <PortableText value={event.description} components={descriptionComponents} />
+        {hasImage && event.image && (
+          <div className="relative aspect-video overflow-hidden bg-background-secondary">
+            <Image
+              src={event.image}
+              alt={event.image.alt ?? ""}
+              projectId={projectId}
+              dataset={dataset}
+              fill
+              sizes="(min-width: 64rem) 58rem, 100vw"
+              className="object-cover"
+              placeholder={event.image.asset?.metadata?.lqip ? "blur" : "empty"}
+            />
           </div>
-        </section>
-      )}
+        )}
 
-      {(event.venueText || topics.length > 0) && (
-        <section className="flex flex-col gap-small border-t-default border-border-primary pt-small">
-          <SectionHeader title="Where and who" />
-          <div className="grid grid-cols-1 gap-small md:grid-cols-3">
-            {event.venueText && (
-              <Card
-                eyebrow="Venue / Place"
-                title={event.venueText}
-                meta={areaLabel(event.area)}
-                surface="deep-teal"
-              />
-            )}
-            {topics.length > 0 && (
-              <Card eyebrow="Topics">
-                <div className="flex flex-wrap gap-xtiny">
-                  {topics.map((topic) => (
-                    <Tag key={topic._id} text={topic.name} />
-                  ))}
-                </div>
-              </Card>
-            )}
-          </div>
-        </section>
-      )}
+        {hasDescription && event.description && (
+          <section className="flex flex-col gap-small border-t-default border-border-primary pt-small">
+            <SectionHeader title="About this event" />
+            <div className="flex flex-col gap-xxsmall text-text-primary">
+              <PortableText value={event.description} components={descriptionComponents} />
+            </div>
+          </section>
+        )}
 
-      {related.length > 0 && (
-        <section className="flex flex-col gap-small border-t-default border-border-primary pt-small">
-          <SectionHeader title="More like this" variant="band" />
-          <div className="flex flex-col [&>*+*]:-mt-xxxtiny">
-            {related.map((item) =>
-              item.startDate ? (
-                <BoxRow
-                  key={item._id}
-                  name={item.name}
-                  meta={joinMeta(
-                    kindLabel(item.kind),
-                    item.venueText ?? areaLabel(item.area),
-                    costLabel(item.cost),
-                  )}
-                  href={`/events/${item.slug}`}
-                  dateTop={monthShort(item.startDate)}
-                  dateMain={dayOfMonth(item.startDate)}
+        {(event.venueText || topics.length > 0) && (
+          <section className="flex flex-col gap-small border-t-default border-border-primary pt-small">
+            <SectionHeader title="Where and who" />
+            <div className="grid grid-cols-1 gap-small md:grid-cols-3">
+              {event.venueText && (
+                <Card
+                  eyebrow="Venue / Place"
+                  title={event.venueText}
+                  meta={areaLabel(event.area)}
+                  surface="deep-teal"
                 />
-              ) : null,
-            )}
-          </div>
-        </section>
-      )}
+              )}
+              {topics.length > 0 && (
+                <Card eyebrow="Topics">
+                  <div className="flex flex-wrap gap-xtiny">
+                    {topics.map((topic) => (
+                      <Tag key={topic._id} text={topic.name} />
+                    ))}
+                  </div>
+                </Card>
+              )}
+            </div>
+          </section>
+        )}
 
-      <DetailFooter lastChecked={calendarDate(event.lastChecked)} website={event.website} />
+        {related.length > 0 && (
+          <section className="flex flex-col gap-small border-t-default border-border-primary pt-small">
+            <SectionHeader title="More like this" variant="band" />
+            <div className="flex flex-col [&>*+*]:-mt-xxxtiny">
+              {related.map((item) =>
+                item.startDate ? (
+                  <BoxRow
+                    key={item._id}
+                    name={item.name}
+                    meta={joinMeta(
+                      kindLabel(item.kind),
+                      item.venueText ?? areaLabel(item.area),
+                      costLabel(item.cost),
+                    )}
+                    href={`/events/${item.slug}`}
+                    dateTop={monthShort(item.startDate)}
+                    dateMain={dayOfMonth(item.startDate)}
+                  />
+                ) : null,
+              )}
+            </div>
+          </section>
+        )}
+
+        <DetailFooter lastChecked={calendarDate(event.lastChecked)} website={event.website} />
+      </main>
     </>
   );
 }

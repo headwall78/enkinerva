@@ -128,6 +128,14 @@ export function calendarDate(value: string | null | undefined): string | undefin
   }).format(new Date(value));
 }
 
+/** "Dec 1": a Sanity `date` field without the year (top bar status). UTC, as calendarDate. */
+export function calendarDay(value: string | null | undefined): string | undefined {
+  if (!value) return undefined;
+  return new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric" }).format(
+    new Date(value),
+  );
+}
+
 /** Joins the parts that exist with " · ", the separator used across the design. */
 export function joinMeta(...parts: Array<string | null | undefined>): string {
   return parts.filter(Boolean).join(" · ");

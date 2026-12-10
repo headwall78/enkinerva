@@ -67,3 +67,8 @@ export const EVENT_DETAIL_QUERY = defineQuery(`
     }
   }
 `);
+
+/** The most recent lastChecked across every content type: the top bar's "last checked". */
+export const SITE_LAST_CHECKED_QUERY = defineQuery(`
+  *[defined(lastChecked)] | order(lastChecked desc)[0].lastChecked
+`);

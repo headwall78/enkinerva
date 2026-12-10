@@ -59,6 +59,10 @@
   --text-label--line-height: var(--line-height--medium);
   --text-label--letter-spacing: var(--letter-spacing--wider);
   --text-label--font-weight: var(--font-weight--medium);
+  --text-label-small: var(--_typography---font-size--label-small);
+  --text-label-small--line-height: var(--line-height--medium);
+  --text-label-small--letter-spacing: var(--letter-spacing--wider);
+  --text-label-small--font-weight: var(--font-weight--medium);
   --text-small: var(--_typography---font-size--small);
   --text-small--line-height: var(--line-height--xxlarge);
   --text-small--font-weight: var(--font-weight--normal);
@@ -104,6 +108,9 @@
 }
 @utility border-y-default {
   border-block-width: var(--_sizes---border-width--default);
+}
+@utility border-b-default {
+  border-bottom-width: var(--_sizes---border-width--default);
 }
 @utility border-t-default {
   border-top-width: var(--_sizes---border-width--default);
@@ -185,6 +192,47 @@
     );
 }
 
+@utility pattern-top-bar {
+  /* Top bar and mobile header: "/" lines, 12px apart, 1px, Border/primary at 35% */
+  --pattern-period: calc(0.75rem * 0.7071);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--_theme---border--primary) 35%, transparent) 0
+      var(--_sizes---border-width--divider),
+    transparent var(--_sizes---border-width--divider) var(--pattern-period)
+  );
+}
+@utility pattern-rail {
+  /* Rail pattern panel: "\" lines, 12px apart, 1px, Accent/primary at 77% */
+  --pattern-period: calc(0.75rem * 0.7071);
+  background-image: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--_theme---accent--primary) 77%, transparent) 0
+      var(--_sizes---border-width--divider),
+    transparent var(--_sizes---border-width--divider) var(--pattern-period)
+  );
+}
+@utility pattern-poster {
+  /* Footer poster: "\" lines, 6px apart, 1px, Accent/primary at 35% */
+  --pattern-period: calc(0.375rem * 0.7071);
+  background-image: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--_theme---accent--primary) 35%, transparent) 0
+      var(--_sizes---border-width--divider),
+    transparent var(--_sizes---border-width--divider) var(--pattern-period)
+  );
+}
+@utility pattern-peach-fine {
+  /* Accent tile, Peach fine (footer): "/" lines, 8px apart, 1px, Background/primary at 80% */
+  --pattern-period: calc(0.5rem * 0.7071);
+  background-color: var(--_theme---accent--alternate);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--_theme---background--primary) 80%, transparent) 0
+      var(--_sizes---border-width--divider),
+    transparent var(--_sizes---border-width--divider) var(--pattern-period)
+  );
+}
 @utility pattern-band {
   /* Section header, Style=Band (Peach bold): "\" lines, 14px apart, 3px, Background/primary.
      3px has no token of its own: it is the two border widths together (2px + 1px). */

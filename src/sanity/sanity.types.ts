@@ -407,12 +407,18 @@ export type EVENT_DETAIL_QUERY_RESULT = {
   }>;
 } | null;
 
+// Source: ../src/sanity/queries.ts
+// Variable: SITE_LAST_CHECKED_QUERY
+// Query: *[defined(lastChecked)] | order(lastChecked desc)[0].lastChecked
+export type SITE_LAST_CHECKED_QUERY_RESULT = string | null;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
     '{\n  "events": *[_type == "event" && defined(slug.current) && coalesce(endDate, startDate) >= $since]\n    | order(startDate asc) {\n      _id,\n      name,\n      "slug": slug.current,\n      startDate,\n      endDate,\n      venueText,\n      area,\n      cost,\n      kind\n    },\n  "upcomingCount": count(*[_type == "event" && coalesce(endDate, startDate) >= $now])\n}': HOME_EVENTS_QUERY_RESULT;
     '\n  *[_type == "event" && defined(slug.current)].slug.current\n': EVENT_SLUGS_QUERY_RESULT;
     '\n  *[_type == "event" && slug.current == $slug][0] {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    startDate,\n    endDate,\n    venueText,\n    area,\n    cost,\n    angle,\n    format,\n    ticketUrl,\n    website,\n    lastChecked,\n    description,\n    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },\n    "topics": topics[]->{ _id, name, "slug": slug.current },\n    "related": *[\n      _type == "event" && _id != ^._id && defined(slug.current)\n      && coalesce(endDate, startDate) >= $now\n    ] | order(count((topics[]._ref)[@ in ^.^.topics[]._ref]) desc, startDate asc) [0...3] {\n      _id,\n      name,\n      "slug": slug.current,\n      startDate,\n      venueText,\n      area,\n      cost,\n      kind\n    }\n  }\n': EVENT_DETAIL_QUERY_RESULT;
+    "\n  *[defined(lastChecked)] | order(lastChecked desc)[0].lastChecked\n": SITE_LAST_CHECKED_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

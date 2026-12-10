@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { Courier_Prime, IBM_Plex_Mono } from "next/font/google";
+import { SiteFooter } from "@/components/SiteFooter";
+import { TopBar } from "@/components/TopBar";
+import { sections, sitePages } from "@/lib/nav";
 import { SanityLive } from "@/sanity/live";
+import { calendarDay } from "@/sanity/format";
+import { getSiteLastChecked } from "@/sanity/site";
 import "./globals.css";
 
 // Font Family/heading and Font Family/body. tokens.css reads these variables.
@@ -21,11 +26,20 @@ export const metadata: Metadata = {
   description: "A field guide for people who design and build for the web in the Bay Area.",
 };
 
+// Top bar on every page (desktop). Its status is the site-level last checked date, cached.
+async function SiteTopBar() {
+  const lastChecked = await getSiteLastChecked();
+  return <TopBar lastChecked={calendarDay(lastChecked)} />;
+}
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${ibmPlexMono.variable} ${courierPrime.variable} antialiased`}>
-      <body>
+      {/* id="top": the footer's Back to top link. */}
+      <body id="top">
+        <SiteTopBar />
         {children}
+        <SiteFooter sections={sections} sitePages={sitePages} />
         {/* Listens for published Sanity changes and refreshes only what they affect. */}
         <SanityLive includeDrafts={false} />
       </body>
