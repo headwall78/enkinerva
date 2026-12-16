@@ -46,3 +46,37 @@ The design system lives in Figma: variables, text styles, and Roy's components o
 ## Open
 
 - **Explorer data source:** how the explorer gets the full event list inside Webflow. Either the Sanity public API early, or sample JSON for now.
+
+## Amendment, 2026-12-15: Figma straight to code; Webflow stays a pilot and the token source
+
+*Decided by Roy. The original decision above is kept as the record of the plan.*
+
+### What the pilot found (2026-12-06 to 12-07)
+
+Tag, Date box, Box row and Hero next up went through the full round trip (Webflow → DevLink → Tailwind), and the rest of the hero was built in Webflow and code side by side. The round trip worked, but it showed where Webflow and DevLink get in the way of this site:
+
+- **DevLink exports only each variable's default value,** not its Webflow modes, so mobile type and spacing were missing.
+- **DevLink exported six stale line heights** (Webflow's top-level value disagrees with its per-mode value).
+- **A variant on a parent component doesn't reach a nested component** (Box row's highlight never reached its Date box).
+- **Webflow's API mangles `var()` inside background images,** so the line patterns could only be built in code.
+- **Webflow can't restyle a child when its parent is hovered,** which the row hover design needs.
+
+### Decision
+
+1. **Components and pages are built from Figma straight into Next.js and Tailwind.** Since 2026-12-09 (event pages, navigation, events list), no Webflow step comes first.
+2. **Webflow stays as the pilot and the token source.** Its variables hold the complete set, including line height, letter spacing and font weight, which Figma can't hold as variables. `tokens/tokens.json` is still read from Webflow's per-mode values and checked against Figma (decision 0006).
+3. **The Webflow components lab is not kept in step with the code.** It stays as it was at the end of the pilot, as the record of the experiment.
+
+### Why
+
+- The pilot's problems are structural (modes, nested variants, patterns, parent hover), not one-off bugs, so a Webflow-first build would keep paying for them on every component.
+- Building from Figma to code kept one source for structure (Figma) and one for behaviour and data (code), with nothing to sync between them.
+- What the pilot taught is already in the code: tokens generated with every mode (decision 0006), highlights passed down as props, and patterns as CSS utilities.
+
+### Trade-off
+
+There is no live Webflow version of the site. The Webflow skills shown are the token setup, Client-First components with variants and props, and the DevLink round trip, not a finished Webflow site.
+
+### What changes above
+
+Point 1 ("Build in Webflow first") and the "Webflow wins on visual detail and behaviour" row no longer apply: Figma wins on visual detail, and code on behaviour. Points 2 and 6 still describe how the pilot components were built. Point 7 (sharing interactive pieces with Webflow as code components) is on hold, since no Webflow version of the site is being built.

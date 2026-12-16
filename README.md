@@ -2,9 +2,9 @@
 
 **A Bay Area field guide for people who design and build for the web:** events, groups, places and companies, checked by hand every week.
 
-I designed it in Figma, built its components in Webflow, and shipped it as a Next.js site with Sanity for content and Vercel for hosting. One design system runs through all of them, using the same names in each tool.
+I designed it in Figma and built it as a Next.js site, with Sanity for content and Vercel for hosting. I first tried a Webflow-first route with DevLink on a pilot, learned where it breaks, and changed course; Webflow still holds the design tokens. One design system runs through every tool, with the same names in each.
 
-**[Live site](https://enkinerva.vercel.app)** · **[Figma file](https://www.figma.com/design/VQNFeSqzJuB0PZBmsSimPX/Enkinerva)** · **[Design decisions](docs/decisions/)**
+**[Live site](https://enkinerva.vercel.app)** (Next.js on Vercel) · **[Figma file](https://www.figma.com/design/VQNFeSqzJuB0PZBmsSimPX/Enkinerva)** · **[Design decisions](docs/decisions/)**
 
 ![enkinerva home page on desktop: a grid of cells with heavy rules, navy and cream, with a red call to action](docs/images/home-desktop.png)
 
@@ -14,7 +14,7 @@ I designed it in Figma, built its components in Webflow, and shipped it as a Nex
 
 | | |
 |---|---|
-| **What** | A content site with a design system behind it: Figma → Webflow → Next.js, Sanity, Vercel |
+| **What** | A content site with a design system behind it: Figma → Next.js, with Webflow for tokens, Sanity for content, Vercel for hosting |
 | **My role** | Product idea, creative direction and every visual decision; directing and reviewing an AI-assisted build |
 | **Stack** | Figma · Webflow (Client-First) · Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · Sanity · Vercel |
 | **Live now** | Home page, events list, event pages with "Add to calendar", desktop and mobile layouts |
@@ -26,8 +26,8 @@ I designed it in Figma, built its components in Webflow, and shipped it as a Nex
 |---|---|
 | **Building pages that match Figma** | Compare the [event page](https://enkinerva.vercel.app/events/design-systems-day) with its frame in the Figma file: spacing, type and colour come from the same variables, desktop and mobile |
 | **Design systems and tokens** | [`tokens/tokens.json`](tokens/tokens.json) and the generator that turns it into CSS ([decision 0006](docs/decisions/0006-token-generator.md)) |
-| **Webflow** | Client-First names, Webflow variables that match Figma one for one, and states built as component variants ([decision 0005](docs/decisions/0005-webflow-devlink-build.md)) |
-| **CMS and content modelling** | The [content model](docs/data-model.md), the [Sanity schema](studio/schemaTypes/), and fields named so the Webflow CMS can move to Sanity without a redesign ([decision 0001](docs/decisions/0001-content-model.md)) |
+| **Webflow** | Client-First names, Webflow variables that match Figma one for one, and a component pilot (variants, props, DevLink export) that changed the build plan ([decision 0005](docs/decisions/0005-webflow-devlink-build.md)) |
+| **CMS and content modelling** | [Editing content](#editing-content) below, the [content model](docs/data-model.md), the [Sanity schema](studio/schemaTypes/), and one collection per content type with shared topics ([decision 0001](docs/decisions/0001-content-model.md)) |
 | **Working with AI tools** | The project brief Claude Code works from ([`CLAUDE.md`](CLAUDE.md)): Claude works in Figma, Webflow, Sanity and Vercel through MCP servers, with stages I approve one at a time |
 | **QA and launch habits** | Type checks, linting, unit tests and a token-drift check before every commit; each page checked in the browser at desktop and mobile sizes |
 | **Writing things down** | [Decision records](docs/decisions/), the [brief](docs/brief.md) and [scope](docs/scope.md), and a [process log](docs/process-log.md) of what changed and why |
@@ -36,16 +36,28 @@ I designed it in Figma, built its components in Webflow, and shipped it as a Nex
 
 ```mermaid
 flowchart LR
-  F[Figma<br/>variables, components, screens] --> W[Webflow<br/>matching variables and components]
-  W -->|DevLink export, once| N[Next.js + Tailwind v4]
-  W -->|tokens.json| N
+  F[Figma<br/>variables, components, screens] -->|components and pages| N[Next.js + Tailwind v4]
+  F -->|variables| W[Webflow<br/>variables, plus the component pilot]
+  W -->|tokens.json, every mode| N
   S[Sanity<br/>content and schema] --> N
   N --> V[Vercel<br/>deploys on every push]
 ```
 
 - **Figma is where design decisions are made.** Variables are layered: raw palette, then roles (`Background/primary`, `Text/secondary`), then component values (`Button Primary/*`). Designers pick roles, never raw colours.
 - **The names match everywhere.** A Figma variable's code syntax is the CSS variable Webflow generates (`var(--_theme---background--primary)`), and Tailwind reads the same variables. A colour change is one edit in each tool, with no translating between naming schemes.
-- **Webflow builds the components first,** because that's where marketing teams work. DevLink exported them once as a starting point; the code was then converted to Tailwind and is now the source of truth.
+- **Components go straight from Figma to code.** Each page is built from its Figma frame in React and Tailwind, at desktop and mobile sizes.
+- **Webflow holds the full set of tokens.** Its variables include line height, letter spacing and font weight, which Figma can't store as variables, plus a value for each breakpoint. `tokens.json` is read from them and checked against Figma.
+
+### Why not Webflow first?
+
+The original plan was to build components in Webflow, export them once with DevLink, and convert the result to Tailwind. A pilot of four components did the full round trip and showed where that route breaks for this site:
+
+- DevLink exported only each variable's default value, so mobile type and spacing were missing, and it exported six stale line heights.
+- A variant on a parent component didn't reach the component nested inside it.
+- Webflow's API mangled `var()` in background images, so the line patterns could only live in code.
+- Webflow can't restyle a child when its parent is hovered, which the row hover design needs.
+
+Those are structural limits, not one-off bugs, so I switched to building from Figma into code and kept Webflow for what it does well here: holding the tokens. The pilot's lessons are in the code: tokens generated for every breakpoint, highlights passed down as props, patterns as CSS utilities. The full reasoning is in the [amendment to decision 0005](docs/decisions/0005-webflow-devlink-build.md#amendment-2026-12-15-figma-straight-to-code-webflow-stays-a-pilot-and-the-token-source).
 - **Sanity holds the content.** Publishing an event in the Studio updates the live site in seconds, without a rebuild.
 
 ## Design
@@ -61,6 +73,18 @@ flowchart LR
 - **Around 30 components** in Figma, built from variables with their states as variants, plus a style guide made of panels bound to the same variables, so it can't drift from the design.
 
 <br clear="right">
+
+## Editing content
+
+![An event open in Sanity Studio: name, slug, summary, kind, start and end dates, venue](docs/images/sanity-studio-event.png)
+
+Content lives in Sanity, a headless CMS. Editors fill in structured fields and the site decides how they look.
+
+- **One document type per kind of content** (Event and Topic so far; Group, Place, Company and Resource are modelled in the [data model](docs/data-model.md)), with references between them, so a topic is written once and linked from every event that has it.
+- **Fields written for editors:** each one says what it does on the site ("Lists sort by this", "The event drops off the list once this has passed"), and the form is split into Content, Details and Internal tabs. Internal fields such as source notes never reach the site.
+- **Publish and it's live:** the site listens for published changes and refreshes the affected pages in seconds, with no rebuild or deploy.
+- **Typed from the queries:** TypeGen reads the site's GROQ queries and writes TypeScript types, so the pages and the schema can't silently drift apart.
+- **The schema is code** in [`studio/schemaTypes/`](studio/schemaTypes/), reviewed and versioned with the site.
 
 ## Engineering
 
@@ -82,7 +106,7 @@ Each structural choice has a short record: the context, what was decided, why, a
 | [0002](docs/decisions/0002-search-per-collection.md) | Search and filter per collection, with a light site-wide search |
 | [0003](docs/decisions/0003-token-structure.md) | Token structure: raw palette, then roles, with explicit scopes |
 | [0004](docs/decisions/0004-color-usage.md) | How colour is used: a balance rule, and red means action |
-| [0005](docs/decisions/0005-webflow-devlink-build.md) | Webflow first, DevLink as a one-time scaffold, and which source wins |
+| [0005](docs/decisions/0005-webflow-devlink-build.md) | Webflow first with DevLink, then, after the pilot, Figma straight to code |
 | [0006](docs/decisions/0006-token-generator.md) | Code tokens from one JSON file and a small generator |
 | [0007](docs/decisions/0007-standalone-studio.md) | Sanity Studio as its own app in the same repo |
 
@@ -100,7 +124,7 @@ That way of working is the point: deciding what good looks like, writing it down
 
 - **Live:** home page, events list (grouped by month on desktop, by week on mobile, with search and kind filters), event pages, Add to calendar.
 - **Placeholders:** the hero images and patterns marked "placeholder", and the test events currently in the CMS.
-- **Next:** Groups, Places, Companies and Resources collections; filters; bringing the Webflow build up to date with the code; real photography.
+- **Next:** Groups, Places, Companies and Resources collections; filters; real photography.
 
 ## Run it locally
 

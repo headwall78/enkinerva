@@ -104,5 +104,6 @@ Rive is on the Free plan: no Listeners (pointer input comes from the page throug
 | `enkinerva-sitemap` (portfolio graphic, 1920×1280) | Figma, rebuilt from Sitemap v2 in FigJam | Figma page "Portfolio (enkinerva)" | final | Roy's own | Upwork profile, case study |
 | `enkinerva-user-flows` (portfolio graphic, 1920×1280; flows 1, 4 and 5 from FigJam) | Figma, rebuilt from the FigJam flows | Figma page "Portfolio (enkinerva)" | final | Roy's own | Upwork profile, case study |
 | `home-desktop`, `events-desktop`, `home-mobile` (README screenshots, 2026-12-15) | Playwright screenshots of enkinerva.vercel.app | `docs/images/` | final | Roy's own site; hero image cells are placeholders, events are test content | README |
+| `sanity-studio-event` (README screenshot, 2026-12-15) | Playwright screenshot of enkinerva.sanity.studio, cropped to the editor | `docs/images/` | final | Roy's own content and schema, shown in Sanity's Studio UI | README |
 
 Record the tool, the plan, and for Draw Things the model (e.g. FLUX.1 [dev] is non-commercial; FLUX.1 [schnell] and SDXL are permissive).

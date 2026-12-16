@@ -26,8 +26,8 @@ Global rules in `~/.claude/CLAUDE.md` still apply (explain the why, explain git/
 6. Sitemap and user flows (FigJam)
 7. Wireframes from Relume sections
 7b. Used-components pass: list the Kit components the wireframe actually uses; bind inner spacing to tokens, add Roy's variants and note content fields **only in those**
-8. Webflow build (Client First)
-9. DevLink export to React
+8. Webflow build (Client First): done as a pilot only (decision 0005 amendment, 2026-12-15)
+9. DevLink export to React: done for the pilot; components are now built from Figma straight into code
 10. Next.js app with Tailwind v4
 11. Sanity (standalone Studio in `studio/`)
 12. Deploy to Vercel
@@ -69,6 +69,7 @@ Primitives (raw palette, type scale, spacing) → semantic (`Text/primary`, `Bac
 
 ## Webflow
 
+- **Role since 2026-12-15 (decision 0005 amendment):** Webflow is the pilot and the token source. Components and pages are built from Figma straight into Next.js; the Webflow components lab is not kept in step with the code. Webflow variables still feed `tokens/tokens.json`.
 - Use the `webflow-mcp` connection (see global notes for site IDs).
 - Client First naming. Mirror the tokens as Webflow variables.
 - Build recurring UI as real **Webflow Components**: DevLink only exports Components.
