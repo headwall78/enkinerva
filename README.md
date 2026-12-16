@@ -1,0 +1,141 @@
+# enkinerva
+
+**A Bay Area field guide for people who design and build for the web:** events, groups, places and companies, checked by hand every week.
+
+I designed it in Figma, built its components in Webflow, and shipped it as a Next.js site with Sanity for content and Vercel for hosting. One design system runs through all of them, using the same names in each tool.
+
+**[Live site](https://enkinerva.vercel.app)** · **[Figma file](https://www.figma.com/design/VQNFeSqzJuB0PZBmsSimPX/Enkinerva)** · **[Design decisions](docs/decisions/)**
+
+![enkinerva home page on desktop: a grid of cells with heavy rules, navy and cream, with a red call to action](docs/images/home-desktop.png)
+
+---
+
+## At a glance
+
+| | |
+|---|---|
+| **What** | A content site with a design system behind it: Figma → Webflow → Next.js, Sanity, Vercel |
+| **My role** | Product idea, creative direction and every visual decision; directing and reviewing an AI-assisted build |
+| **Stack** | Figma · Webflow (Client-First) · Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · Sanity · Vercel |
+| **Live now** | Home page, events list, event pages with "Add to calendar", desktop and mobile layouts |
+| **Built** | December 2026, and ongoing |
+
+## What to look at
+
+| If you hire for… | Look here |
+|---|---|
+| **Building pages that match Figma** | Compare the [event page](https://enkinerva.vercel.app/events/design-systems-day) with its frame in the Figma file: spacing, type and colour come from the same variables, desktop and mobile |
+| **Design systems and tokens** | [`tokens/tokens.json`](tokens/tokens.json) and the generator that turns it into CSS ([decision 0006](docs/decisions/0006-token-generator.md)) |
+| **Webflow** | Client-First names, Webflow variables that match Figma one for one, and states built as component variants ([decision 0005](docs/decisions/0005-webflow-devlink-build.md)) |
+| **CMS and content modelling** | The [content model](docs/data-model.md), the [Sanity schema](studio/schemaTypes/), and fields named so the Webflow CMS can move to Sanity without a redesign ([decision 0001](docs/decisions/0001-content-model.md)) |
+| **Working with AI tools** | The project brief Claude Code works from ([`CLAUDE.md`](CLAUDE.md)): Claude works in Figma, Webflow, Sanity and Vercel through MCP servers, with stages I approve one at a time |
+| **QA and launch habits** | Type checks, linting, unit tests and a token-drift check before every commit; each page checked in the browser at desktop and mobile sizes |
+| **Writing things down** | [Decision records](docs/decisions/), the [brief](docs/brief.md) and [scope](docs/scope.md), and a [process log](docs/process-log.md) of what changed and why |
+
+## How the pieces connect
+
+```mermaid
+flowchart LR
+  F[Figma<br/>variables, components, screens] --> W[Webflow<br/>matching variables and components]
+  W -->|DevLink export, once| N[Next.js + Tailwind v4]
+  W -->|tokens.json| N
+  S[Sanity<br/>content and schema] --> N
+  N --> V[Vercel<br/>deploys on every push]
+```
+
+- **Figma is where design decisions are made.** Variables are layered: raw palette, then roles (`Background/primary`, `Text/secondary`), then component values (`Button Primary/*`). Designers pick roles, never raw colours.
+- **The names match everywhere.** A Figma variable's code syntax is the CSS variable Webflow generates (`var(--_theme---background--primary)`), and Tailwind reads the same variables. A colour change is one edit in each tool, with no translating between naming schemes.
+- **Webflow builds the components first,** because that's where marketing teams work. DevLink exported them once as a starting point; the code was then converted to Tailwind and is now the source of truth.
+- **Sanity holds the content.** Publishing an event in the Studio updates the live site in seconds, without a rebuild.
+
+## Design
+
+![Events list and an event page on desktop](docs/images/events-desktop.png)
+
+<img src="docs/images/home-mobile.png" alt="Home page on a phone" width="300" align="right">
+
+- **One lead reference, broken into traits.** The layout is a visible grid of cells with heavy rules; hover inverts a whole cell rather than underlining text; colour signals something rather than decorating.
+- **Type with a job.** IBM Plex Mono for headings and interface labels, Courier Prime for reading. Both are open source and licensed for the web, and monospace suits a field guide that reads like a logbook.
+- **Colour with rules.** Navy and cream carry about 70% of any screen, supporting surfaces 20%, loud accents 10%. Red means action and nothing else, so the main button is always easy to find ([decision 0004](docs/decisions/0004-color-usage.md)). Every text pairing's contrast ratio is recorded.
+- **Two theme modes**, Dark and Inverse. Inverse powers the hover states, so one set of components covers both.
+- **Around 30 components** in Figma, built from variables with their states as variants, plus a style guide made of panels bound to the same variables, so it can't drift from the design.
+
+<br clear="right">
+
+## Engineering
+
+- **Token pipeline:** `npm run tokens` generates `src/styles/tokens.css` (desktop, tablet and mobile values, and the Inverse mode) from one JSON file, with no dependencies. `npm run tokens:check` fails if anyone edits the CSS by hand.
+- **Next.js 16 with Cache Components:** pages are prerendered and cached. Only the parts that depend on the current URL wait for it, and Sanity's live API refreshes cached content when an editor publishes.
+- **Typed content:** Sanity TypeGen writes TypeScript types from the GROQ queries themselves, so a schema change that breaks a page fails the type check.
+- **Time zones handled deliberately:** events are grouped by week and month in Bay Area time, wherever the visitor is, with unit tests for edge cases such as Sunday 11pm and New Year's Eve.
+- **Add to calendar:** each event has a standards-compliant `.ics` file (RFC 5545), prerendered with its page.
+- **Accessibility built in:** semantic landmarks, `aria-current` and `aria-expanded` on navigation and collapsible groups, visible labels on the navigation icons, contrast ratios checked and recorded for both modes, and iPhone safe areas respected on mobile.
+- **SEO basics:** a title and description on every page, event metadata pulled from the CMS, and clean URLs (`/events/<slug>`).
+
+## Decisions, written down
+
+Each structural choice has a short record: the context, what was decided, why, and the trade-off.
+
+| # | Decision |
+|---|---|
+| [0001](docs/decisions/0001-content-model.md) | One collection per content type, with shared topics |
+| [0002](docs/decisions/0002-search-per-collection.md) | Search and filter per collection, with a light site-wide search |
+| [0003](docs/decisions/0003-token-structure.md) | Token structure: raw palette, then roles, with explicit scopes |
+| [0004](docs/decisions/0004-color-usage.md) | How colour is used: a balance rule, and red means action |
+| [0005](docs/decisions/0005-webflow-devlink-build.md) | Webflow first, DevLink as a one-time scaffold, and which source wins |
+| [0006](docs/decisions/0006-token-generator.md) | Code tokens from one JSON file and a small generator |
+| [0007](docs/decisions/0007-standalone-studio.md) | Sanity Studio as its own app in the same repo |
+
+## How this was built
+
+<!-- DRAFT for Roy: Roy decides the final wording. Everything below must be something Roy would say if asked directly. -->
+
+**Design.** The idea, creative direction, colours, fonts, patterns and the detailing are mine. Figma drafts started as rough skeletons; the look came through many rounds of my edits (hover inversion, rule weights, where the patterns go, which colours sit together). I built the token system and component structure with Claude's help, to my direction.
+
+**Build.** The Webflow, Next.js, Sanity and Vercel work was substantially AI-assisted, using Claude Code connected to Figma, Webflow, Sanity and Vercel through MCP servers. I directed it with a written brief ([`CLAUDE.md`](CLAUDE.md)), gated stages and decision records. I reviewed each stage in the browser and in Figma before approving the next. Nothing counts as done until type checks, linting, tests and the build pass and both screen sizes have been checked.
+
+That way of working is the point: deciding what good looks like, writing it down clearly enough for a tool to follow, and checking the result closely.
+
+## Status and next steps
+
+- **Live:** home page, events list (grouped by month on desktop, by week on mobile, with search and kind filters), event pages, Add to calendar.
+- **Placeholders:** the hero images and patterns marked "placeholder", and the test events currently in the CMS.
+- **Next:** Groups, Places, Companies and Resources collections; filters; bringing the Webflow build up to date with the code; real photography.
+
+## Run it locally
+
+Needs Node 24 (see `.nvmrc`) and access to the Sanity project.
+
+```bash
+npm install
+# create .env.local with the values below
+npm run dev                  # http://localhost:3000
+npm run studio               # Sanity Studio on http://localhost:3333
+```
+
+| Variable | What it is |
+|---|---|
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Sanity project ID (public) |
+| `NEXT_PUBLIC_SANITY_DATASET` | Dataset name, `production` |
+| `SANITY_API_READ_TOKEN` | Server-only read token, for live content updates |
+
+| Script | Does |
+|---|---|
+| `npm run typecheck` | TypeScript, no output files |
+| `npm run lint` | ESLint |
+| `npm test` | Unit tests (Node's built-in test runner) |
+| `npm run tokens` / `tokens:check` | Generate `tokens.css` / fail if it was hand-edited |
+| `npm run build` | Production build |
+
+## Repo map
+
+```
+src/app/          Pages and routes (App Router)
+src/components/   UI components, styled only with tokens
+src/sanity/       Queries, data fetching, date formatting and their tests
+src/styles/       tokens.css (generated, never edited by hand)
+tokens/           tokens.json, the code-side record of the design variables
+scripts/          The token generator
+studio/           Sanity Studio and the content schema
+docs/             Brief, scope, content model, decisions, process log
+```
