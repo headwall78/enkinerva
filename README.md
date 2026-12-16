@@ -4,7 +4,7 @@
 
 I designed it in Figma and built it as a Next.js site, with Sanity for content and Vercel for hosting. I first tried a Webflow-first route with DevLink on a pilot, learned where it breaks, and changed course; Webflow still holds the design tokens. One design system runs through every tool, with the same names in each.
 
-**[Live site](https://enkinerva.vercel.app)** (Next.js on Vercel) · **[Figma file](https://www.figma.com/design/VQNFeSqzJuB0PZBmsSimPX/Enkinerva)** · **[Design decisions](docs/decisions/)**
+**[Live site](https://enkinerva.vercel.app)** (development in progress in Next.js on Vercel) · **[Figma file](https://www.figma.com/design/VQNFeSqzJuB0PZBmsSimPX/Enkinerva)** · **[Design decisions](docs/decisions/)**
 
 ![enkinerva home page on desktop: a grid of cells with heavy rules, navy and cream, with a red call to action](docs/images/home-desktop.png)
 
