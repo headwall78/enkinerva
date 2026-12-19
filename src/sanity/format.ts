@@ -48,6 +48,14 @@ export function areaLabel(value: string | null | undefined): string | undefined 
   return value ? (areaLabels[value] ?? value) : undefined;
 }
 
+/**
+ * A secondary line that adds nothing when it repeats the main one: the venue card's area is
+ * left out when it matches the venue, as with an online event ("Online" and "Online").
+ */
+export function unlessSame(value: string | undefined, main: string | null | undefined) {
+  return value && value !== main ? value : undefined;
+}
+
 export function costLabel(value: string | null | undefined): string | undefined {
   return value ? (costLabels[value] ?? value) : undefined;
 }

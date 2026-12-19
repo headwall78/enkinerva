@@ -15,11 +15,14 @@ export const sections: NavItem[] = [
   { id: "resources", label: "Resources", href: null, icon: "book-open" },
 ];
 
-/** Rail bottom: Search, then About under it. */
-export const utilities: NavItem[] = [
-  { id: "search", label: "Search", href: null, icon: "search" },
-  { id: "about", label: "About", href: null, icon: "info" },
-];
+/** Search: in the desktop top bar and the mobile header (not built yet). */
+export const searchItem: NavItem = { id: "search", label: "Search", href: null, icon: "search" };
+
+/** About: at the bottom of the desktop rail, and in the mobile header. */
+export const aboutItem: NavItem = { id: "about", label: "About", href: null, icon: "info" };
+
+/** Mobile header actions: Search, then About. */
+export const utilities: NavItem[] = [searchItem, aboutItem];
 
 /** Footer's second column. */
 export const sitePages: NavItem[] = [

@@ -10,9 +10,11 @@ import { Icon } from "./Icon";
  * top (two border widths). No hover: it's a touch control. Sections without a page yet are
  * dimmed and not links, with "coming soon" for screen readers (the rail's Soon rule).
  *
- * Sticky to the bottom of the page content rather than fixed, so it stops above the footer
- * instead of covering it. The bottom padding is the Figma 24px or the iPhone home indicator's
- * safe area, whichever is larger (needs viewport-fit=cover to report a value).
+ * Fixed to the bottom of the screen (Roy, 2026-12-19; it was sticky, which left it floating
+ * above the footer on short lists). data-mobile-tab-bar pads the body by the bar's height
+ * (globals.css), so the footer's last line still scrolls clear of it. The bottom padding is the
+ * Figma 24px or the iPhone home indicator's safe area, whichever is larger (needs
+ * viewport-fit=cover to report a value).
  */
 export type MobileTabBarProps = {
   sections: NavItem[];
@@ -24,7 +26,8 @@ export function MobileTabBar({ sections, selected }: MobileTabBarProps) {
   return (
     <nav
       aria-label="Sections"
-      className="sticky bottom-0 z-10 border-t-default border-border-primary bg-background-primary pb-[max(var(--_layout---spacing--small),env(safe-area-inset-bottom))] md:hidden"
+      data-mobile-tab-bar=""
+      className="fixed inset-x-0 bottom-0 z-10 border-t-default border-border-primary bg-background-primary pb-[max(var(--_layout---spacing--small),env(safe-area-inset-bottom))] md:hidden"
     >
       <ul className="flex">
         {sections.map((item) => {

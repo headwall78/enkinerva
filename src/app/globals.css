@@ -111,6 +111,56 @@
   );
 }
 
+/*
+ * Desktop shell (md and up): the top bar stays at the top of the window, and the rail and list
+ * column stick just under it, each one window tall minus the top bar. Only the page beside them
+ * scrolls the window, so the rail and list keep their place until the page's end, then scroll
+ * away with it to show the footer. Anchor links stop below the top bar, not under it.
+ */
+:root {
+  --shell-pane-height: calc(100dvh - var(--_sizes---shell--top-bar-height));
+}
+@media (width >= 48rem) {
+  html {
+    scroll-padding-top: var(--_sizes---shell--top-bar-height);
+  }
+}
+
+/*
+ * Rail pattern panel: hides the vertical wordmark when the panel is too short to show all of
+ * it (short laptop windows), instead of cropping it. 13rem is the wordmark tab's height
+ * (nine letters of H4 plus xxsmall padding) with a little room to spare.
+ */
+.rail-panel {
+  container-type: size;
+}
+@container (height < 13rem) {
+  .rail-wordmark {
+    display: none;
+  }
+}
+
+/*
+ * Mobile tab bar height, from its parts: top border, xtiny padding above and below the
+ * icon (size-small, the small spacing step) + xxtiny gap + label (label-small at line height
+ * medium), and the bottom
+ * padding (small, or the iPhone home indicator's safe area if larger). Pages that show the
+ * fixed tab bar pad the body by this much, so it never covers the end of the footer.
+ */
+:root {
+  --shell-mobile-tab-bar-height: calc(
+    var(--_sizes---border-width--default) + var(--_layout---spacing--xtiny) * 2 +
+      var(--_layout---spacing--small) + var(--_layout---spacing--xxtiny) +
+      var(--_typography---font-size--label-small) * var(--line-height--medium) +
+      max(var(--_layout---spacing--small), env(safe-area-inset-bottom))
+  );
+}
+@media (width < 48rem) {
+  body:has([data-mobile-tab-bar]) {
+    padding-bottom: var(--shell-mobile-tab-bar-height);
+  }
+}
+
 /* Border widths: Figma Border Width/default (2px) and /divider (1px) */
 @utility border-default {
   border-width: var(--_sizes---border-width--default);

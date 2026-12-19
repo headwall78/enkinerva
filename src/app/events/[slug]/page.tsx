@@ -18,6 +18,7 @@ import { dataset, projectId } from "@/sanity/env";
 import {
   angleLabel,
   areaLabel,
+  unlessSame,
   calendarDate,
   costLabel,
   dateRange,
@@ -178,7 +179,7 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
                 <Card
                   eyebrow="Venue / Place"
                   title={event.venueText}
-                  meta={areaLabel(event.area)}
+                  meta={unlessSame(areaLabel(event.area), event.venueText)}
                   surface="deep-teal"
                 />
               )}

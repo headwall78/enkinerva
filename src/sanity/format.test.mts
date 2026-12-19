@@ -17,6 +17,7 @@ import {
   monthTitle,
   shortDate,
   timeOfDay,
+  unlessSame,
   weekRange,
 } from "./format.ts";
 
@@ -127,4 +128,11 @@ test("weekRange is the Monday-to-Sunday week in Bay Area time", () => {
   // Sunday Dec 13, 11 pm in SF (Monday in UTC) is still that week.
   assert.equal(weekRange(new Date("2026-12-14T07:00:00.000Z")), "Dec 7–13");
   assert.equal(weekRange(new Date("2026-12-30T20:00:00.000Z")), "Dec 28 – Jan 3");
+});
+
+test("unlessSame drops a line that only repeats the main one", () => {
+  assert.equal(unlessSame(areaLabel("online"), "Online"), undefined);
+  assert.equal(unlessSame(areaLabel("sf"), "Fort Mason"), "San Francisco");
+  assert.equal(unlessSame(undefined, "Fort Mason"), undefined);
+  assert.equal(unlessSame("San Francisco", null), "San Francisco");
 });

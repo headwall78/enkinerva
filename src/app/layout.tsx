@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Courier_Prime, IBM_Plex_Mono } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TopBar } from "@/components/TopBar";
-import { sections, sitePages } from "@/lib/nav";
+import { searchItem, sections, sitePages } from "@/lib/nav";
 import { SanityLive } from "@/sanity/live";
 import { calendarDay } from "@/sanity/format";
 import { getSiteLastChecked } from "@/sanity/site";
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 // Top bar on every page (desktop). Its status is the site-level last checked date, cached.
 async function SiteTopBar() {
   const lastChecked = await getSiteLastChecked();
-  return <TopBar lastChecked={calendarDay(lastChecked)} />;
+  return <TopBar lastChecked={calendarDay(lastChecked)} search={searchItem} />;
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

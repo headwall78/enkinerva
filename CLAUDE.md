@@ -1,6 +1,6 @@
 # Project: Figma → Webflow → DevLink/React → Vercel + Sanity
 
-Name: **enkinerva** (lowercase; Enki + Minerva). GitHub repo `headwall78/enkinerva` (private, renamed from `cauliflower` on 2026-12-09); the local folder stays `figma-to-vercel`. Some older names still say cauliflower (Figma page "Components (cauliflower)", the Sanity project name). Roy's portfolio project for design engineer / frontend web designer roles. The repo will be shown to interviewers, so the process and the reasoning matter as much as the output.
+Name: **enkinerva** (lowercase; Enki + Minerva). GitHub repo `headwall78/enkinerva` (public since 2026-12-15; renamed from `cauliflower` on 2026-12-09); the local folder stays `figma-to-vercel`. Some older names still say cauliflower (Figma page "Components (cauliflower)", the Sanity project name). Roy's portfolio project for design engineer / frontend web designer roles. The repo will be shown to interviewers, so the process and the reasoning matter as much as the output.
 
 Global rules in `~/.claude/CLAUDE.md` still apply (explain the why, explain git/terminal concepts the first time, commit only when asked, consult `roy-design-taste` before visual decisions). This file adds project-specific rules.
 
@@ -153,6 +153,6 @@ Commit only when Roy asks. Suggest a commit after: tokens done, styles done, eac
 ## Open items
 
 - Fonts, colors and other decisions for stage 1
-- Relume license check
+- Relume license check: read 2026-12-19 (relume.ai/legal/licensing-agreement, dated Aug 2022). Finished sites are allowed; redistributing Relume items "no matter how modified", or making editable source files available to others, is not. The public Figma Community file "Enkinerva" contains the Kit's Button set and Kit-derived variables: Roy to decide (unpublish, or rebuild those parts as his own). Nothing from the Kit is in this repo.
 - Whether the Figma → token file sync round trip works
 - How the README describes the AI-assisted process (Roy's call)

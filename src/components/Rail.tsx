@@ -6,9 +6,13 @@ import { Icon } from "./Icon";
  * Rail: desktop navigation down the left of collection and detail pages.
  * Figma: Components (cauliflower) > Rail (10326:6768) and Rail item (10319:6725).
  *
- * Sections at the top, Search and About at the bottom, and the pattern panel with the
- * vertical wordmark filling the height between them. It stretches with the page, like the
- * Figma frames, so Search and About sit at the end of the content.
+ * Sections at the top, About at the bottom, and the pattern panel with the vertical wordmark
+ * filling the height between them. Search moved to the top bar (Roy, 2026-12-19).
+ *
+ * Scrolling: the rail is one screen tall (the window minus the top bar) and sticks under the
+ * top bar while the page scrolls, so About is always in view. When the page reaches its end,
+ * the rail scrolls away with it and the footer comes up. The column itself still runs the
+ * full height of the page, so its right border never stops short.
  *
  * Rail item states:
  * - selected (current collection): Foreground fill and the 6px green bar; aria-current="true"
@@ -62,27 +66,32 @@ export function Rail({ sections, utilities, selected }: RailProps) {
   return (
     <nav
       aria-label="Sections"
-      className="hidden w-(--_sizes---shell--rail-width) shrink-0 flex-col border-r-default border-border-primary bg-background-primary md:flex"
+      className="hidden w-(--_sizes---shell--rail-width) shrink-0 border-r-default border-border-primary bg-background-primary md:block"
     >
-      <ul className="flex flex-col">
-        {sections.map((item) => (
-          <RailItem key={item.id} item={item} selected={item.id === selected} />
-        ))}
-      </ul>
-      {/* Pattern panel: fills the leftover height; the wordmark sits on a solid tab. */}
-      <div
-        aria-hidden="true"
-        className="flex min-h-xlarge flex-1 items-center justify-center overflow-hidden pattern-rail"
-      >
-        <span className="bg-background-primary px-xtiny py-xxsmall font-heading text-h4 text-text-primary [writing-mode:vertical-rl]">
-          enkinerva
-        </span>
+      {/* overflow-y-auto only matters on very short windows, where the items outgrow the rail. */}
+      <div className="sticky top-(--_sizes---shell--top-bar-height) flex h-(--shell-pane-height) flex-col overflow-y-auto">
+        <ul className="flex flex-col">
+          {sections.map((item) => (
+            <RailItem key={item.id} item={item} selected={item.id === selected} />
+          ))}
+        </ul>
+        {/* Pattern panel: fills the leftover height; the wordmark sits on a solid tab. On short
+            windows the panel is shorter than the wordmark, so only the lines show (globals.css,
+            rail-panel), rather than a cropped word. */}
+        <div
+          aria-hidden="true"
+          className="rail-panel flex min-h-xlarge flex-1 items-center justify-center overflow-hidden pattern-rail"
+        >
+          <span className="rail-wordmark bg-background-primary px-xtiny py-xxsmall font-heading text-h4 text-text-primary [writing-mode:vertical-rl]">
+            enkinerva
+          </span>
+        </div>
+        <ul className="flex flex-col border-t-default border-border-primary">
+          {utilities.map((item) => (
+            <RailItem key={item.id} item={item} selected={item.id === selected} />
+          ))}
+        </ul>
       </div>
-      <ul className="flex flex-col border-t-default border-border-primary">
-        {utilities.map((item) => (
-          <RailItem key={item.id} item={item} selected={item.id === selected} />
-        ))}
-      </ul>
     </nav>
   );
 }

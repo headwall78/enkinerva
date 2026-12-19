@@ -38,7 +38,7 @@ Later: **Picks** (a short, opinionated weekly list or newsletter).
 
 | Page | Purpose |
 |---|---|
-| Home: explorer | Like an IDE: a narrow **icon rail** of categories (Events, Groups, Places, Companies, Resources, then Search and About), a **list column** with collapsible headings where grouping helps (each collection groups its own way: see "How lists are grouped" in data-model.md), and a **detail panel** showing the selected entry. With nothing selected, the detail panel shows "This week": upcoming events and featured entries. Selecting an entry updates the URL to that entry's own page. For browsing. |
+| Home: explorer | Like an IDE: a narrow **icon rail** of categories (Events, Groups, Places, Companies, Resources, then About; Search moved to the top bar on 2026-12-19), a **list column** with collapsible headings where grouping helps (each collection groups its own way: see "How lists are grouped" in data-model.md), and a **detail panel** showing the selected entry. With nothing selected, the detail panel shows "This week": upcoming events and featured entries. Selecting an entry updates the URL to that entry's own page. For browsing. |
 | Search (per collection) | Each collection is searched on its own (decision 0002): a quick search box and a Filters button at the top of the explorer's list column, with filters that fit that collection. An optional advanced page per collection (filter sidebar, list/table toggle, result count) is decided during design. For finding. |
 | Site-wide search | The rail's search icon: Webflow's built-in site search in version 1, a grouped custom search in the Next.js version |
 | Topic pages | `/topics/<slug>`: everything with that topic, grouped by collection |
@@ -58,7 +58,7 @@ Later: **Picks** (a short, opinionated weekly list or newsletter).
 
 | Width | Layout |
 |---|---|
-| Desktop (992px and up; the full three-part layout is designed for 1200px+) | Rail, list column, detail panel. Panels scroll on their own; the page does not. |
+| Desktop (992px and up; the full three-part layout is designed for 1200px+) | Rail, list column, detail panel. The top bar stays put; the rail and list column stick under it at one window's height, and the list scrolls on its own. The detail panel scrolls the page, so at its end the rail and list move up with it and the footer appears (changed 2026-12-19, Roy: originally "panels scroll on their own; the page does not"). Search is in the top bar; the rail ends with About. |
 | Tablet (≤991px) | Rail and list; the detail opens as a sheet sliding over the right side, with a close button |
 | Mobile (≤767px, tightened at ≤478px) | Bottom tab bar with 5 tabs: Events, Groups, Places, Companies, Resources (icon plus a one-word label; 5 is the most phone guidelines recommend). The logo in the header opens "This week", the mobile home screen. Search and About move to the header. The list fills the screen, with subcategory chips that scroll sideways and headings that stay put while scrolling. Tapping an entry slides in a full-screen detail with a back arrow; the URL changes, so the phone's back gesture works, and going back keeps the list's scroll position. The page scrolls normally. The tab bar respects the iPhone safe area (`env(safe-area-inset-bottom)`). |
 
