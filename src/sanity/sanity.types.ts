@@ -521,7 +521,7 @@ export type SITE_LAST_CHECKED_QUERY_RESULT = string | null;
 
 // Source: ../src/sanity/queries.ts
 // Variable: GROUPS_LIST_QUERY
-// Query: *[_type == "group" && defined(slug.current)] | order(name asc) {    _id,    name,    "slug": slug.current,    summary,    kind,    frequency,    usualPlaceText,    area,    angle,    calendarFeedUrl  }
+// Query: *[_type == "group" && defined(slug.current)] | order(name asc) {    _id,    name,    "slug": slug.current,    summary,    kind,    frequency,    usualPlaceText,    area,    angle,    cost,    calendarFeedUrl  }
 export type GROUPS_LIST_QUERY_RESULT = Array<{
   _id: string;
   name: string | null;
@@ -553,6 +553,7 @@ export type GROUPS_LIST_QUERY_RESULT = Array<{
     | "south-bay"
     | null;
   angle: "both" | "build" | "design" | null;
+  cost: "free" | "mixed" | "paid" | null;
   calendarFeedUrl: string | null;
 }>;
 
@@ -684,7 +685,7 @@ declare global {
     '\n  *[_type == "event" && defined(slug.current)].slug.current\n': EVENT_SLUGS_QUERY_RESULT;
     '\n  *[_type == "event" && slug.current == $slug][0] {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    startDate,\n    endDate,\n    venueText,\n    area,\n    cost,\n    angle,\n    format,\n    ticketUrl,\n    website,\n    lastChecked,\n    description,\n    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },\n    "topics": topics[]->{ _id, name, "slug": slug.current },\n    "organizer": organizer->{ name, "slug": slug.current },\n    "related": *[\n      _type == "event" && _id != ^._id && defined(slug.current)\n      && coalesce(endDate, startDate) >= $now\n    ] | order(count((topics[]._ref)[@ in ^.^.topics[]._ref]) desc, startDate asc) [0...3] {\n      _id,\n      name,\n      "slug": slug.current,\n      startDate,\n      venueText,\n      area,\n      cost,\n      kind\n    }\n  }\n': EVENT_DETAIL_QUERY_RESULT;
     "\n  *[defined(lastChecked)] | order(lastChecked desc)[0].lastChecked\n": SITE_LAST_CHECKED_QUERY_RESULT;
-    '\n  *[_type == "group" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    frequency,\n    usualPlaceText,\n    area,\n    angle,\n    calendarFeedUrl\n  }\n': GROUPS_LIST_QUERY_RESULT;
+    '\n  *[_type == "group" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    frequency,\n    usualPlaceText,\n    area,\n    angle,\n    cost,\n    calendarFeedUrl\n  }\n': GROUPS_LIST_QUERY_RESULT;
     '\n  *[_type == "group" && slug.current == $slug][0] {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    frequency,\n    usualPlaceText,\n    area,\n    angle,\n    cost,\n    format,\n    joinUrl,\n    calendarFeedUrl,\n    website,\n    lastChecked,\n    description,\n    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },\n    "topics": topics[]->{ _id, name, "slug": slug.current },\n    "upcoming": *[\n      _type == "event" && organizer._ref == ^._id && defined(slug.current)\n      && coalesce(endDate, startDate) >= $now\n    ] | order(startDate asc) [0] { _id, name, "slug": slug.current, startDate, endDate },\n    "related": *[_type == "group" && _id != ^._id && defined(slug.current)]\n      | order(count((topics[]._ref)[@ in ^.^.topics[]._ref]) desc, select(kind == ^.kind => 1, 0) desc, name asc)\n      [0...3] { _id, name, "slug": slug.current, kind, frequency, usualPlaceText, area, cost }\n  }\n': GROUP_DETAIL_QUERY_RESULT;
     '\n  *[_type == "group" && defined(slug.current)].slug.current\n': GROUP_SLUGS_QUERY_RESULT;
   }

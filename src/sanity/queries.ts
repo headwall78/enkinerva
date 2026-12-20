@@ -109,6 +109,7 @@ export const GROUPS_LIST_QUERY = defineQuery(`
     usualPlaceText,
     area,
     angle,
+    cost,
     calendarFeedUrl
   }
 `);

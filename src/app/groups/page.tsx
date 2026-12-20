@@ -27,7 +27,7 @@ export default async function GroupsPage() {
         <MobileTabBar sections={sections} selected="groups" />
       </div>
 
-      <ThisWeekPanel events={events} now={now} path="/groups" />
+      <ThisWeekPanel events={events} now={now} path="/groups" groups={groups} />
     </>
   );
 }

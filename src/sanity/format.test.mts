@@ -17,6 +17,7 @@ import {
   groupByWhen,
   joinMeta,
   meetupDate,
+  meetingThisWeek,
   monthKey,
   monthShort,
   monthTitle,
@@ -183,4 +184,31 @@ test("meetupDate shows a timed meetup in Bay Area time and an all-day one as its
   // An all-day date must not slip to the day before in SF.
   assert.deepEqual(meetupDate({ start: "2027-01-08", allDay: true }), { top: "Jan", main: "08" });
   assert.deepEqual(meetupDate(null), { top: "—", main: "—" });
+});
+
+test("meetingThisWeek keeps groups whose next meetup is in this Bay Area week, soonest first", () => {
+  const g = (name: string, start?: string, allDay = false) => ({ name, next: start ? { start, allDay } : null });
+  const now = new Date("2026-12-22T20:00:00Z"); // Tue Dec 22, noon in SF; week is Dec 21-27
+  const result = meetingThisWeek(
+    [
+      g("Sunday night", "2026-12-28T06:00:00.000Z"), // 10pm Sun Dec 27 in SF: still this week
+      g("Wednesday", "2026-12-24T03:00:00.000Z"), // 7pm Wed Dec 23
+      g("Next Monday", "2026-12-28T18:00:00.000Z"), // Mon Dec 28
+      g("No feed"),
+      g("All-day Saturday", "2026-12-26", true),
+    ],
+    now,
+  );
+  assert.deepEqual(
+    result.map((group) => group.name),
+    ["Wednesday", "All-day Saturday", "Sunday night"],
+  );
+});
+
+test("meetupDate can show the weekday, for This week rows", () => {
+  assert.deepEqual(meetupDate({ start: "2026-12-24T03:00:00.000Z", allDay: false }, "weekday"), {
+    top: "Wed",
+    main: "23",
+  });
+  assert.deepEqual(meetupDate({ start: "2026-12-26", allDay: true }, "weekday"), { top: "Sat", main: "26" });
 });

@@ -269,7 +269,10 @@ type Kinded = { name: string | null; kind: string | null; next: { start: string;
 
 /** When a next meetup starts, for sorting: all-day dates count from the start of their day. */
 function meetupTime(next: Kinded["next"]): number {
-  return next ? Date.parse(next.start) : Number.POSITIVE_INFINITY;
+  if (!next) return Number.POSITIVE_INFINITY;
+  // An all-day date starts at midnight in San Francisco (08:00 UTC in winter; an hour off in
+  // summer, which never changes the order of two different days).
+  return next.allDay ? Date.parse(`${next.start}T08:00:00Z`) : Date.parse(next.start);
 }
 
 /**
@@ -297,10 +300,35 @@ export function groupByKind<T extends Kinded>(groups: T[]): ListGroup<T>[] {
  * an all-day one ("2027-01-08") is a calendar date, read as is so it can't slip a day.
  * No meetup: "—" / "—", as for an event without a date.
  */
-export function meetupDate(next: { start: string; allDay: boolean } | null | undefined) {
+export function meetupDate(
+  next: { start: string; allDay: boolean } | null | undefined,
+  top: "month" | "weekday" = "month",
+) {
   if (!next) return { top: "—", main: "—" };
-  if (!next.allDay) return { top: monthShort(next.start), main: dayOfMonth(next.start) };
+  const topOptions: Intl.DateTimeFormatOptions = top === "month" ? { month: "short" } : { weekday: "short" };
+  if (!next.allDay) return { top: part(new Date(next.start), topOptions), main: dayOfMonth(next.start) };
   const utc = (options: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat("en-US", { timeZone: "UTC", ...options }).format(new Date(next.start));
-  return { top: utc({ month: "short" }), main: utc({ day: "2-digit" }) };
+  return { top: utc(topOptions), main: utc({ day: "2-digit" }) };
+}
+
+/** The Bay Area day number of a next meetup; an all-day date is its own calendar day. */
+function meetupDay(next: { start: string; allDay: boolean }): number {
+  return next.allDay ? Date.parse(next.start) / DAY_MS : bayDay(new Date(next.start));
+}
+
+/**
+ * Groups whose next meetup falls in this Monday-to-Sunday Bay Area week, soonest first: the
+ * "Groups meeting" section of This week (Design > "This week / Desktop", 10338:8136).
+ * Meetups already over are never here: the feed reader only returns ones that haven't ended.
+ */
+export function meetingThisWeek<T extends { next: { start: string; allDay: boolean } | null }>(
+  groups: T[],
+  now: Date,
+): T[] {
+  const today = bayDay(now);
+  const weekEnd = today + (6 - mondayIndex(today));
+  return groups
+    .filter((group) => group.next && meetupDay(group.next) <= weekEnd)
+    .sort((a, b) => meetupTime(a.next as Kinded["next"]) - meetupTime(b.next as Kinded["next"]));
 }
