@@ -12,6 +12,7 @@ import {
   frequencyLabel,
   groupByKind,
   groupKindLabel,
+  groupKindShort,
   groupByMonth,
   groupByWhen,
   joinMeta,
@@ -147,6 +148,9 @@ test("group kind and frequency labels", () => {
   assert.equal(frequencyLabel("every-other-week"), "Every other week");
   assert.equal(frequencyLabel("always-on"), "Always on");
   assert.equal(frequencyLabel(null), undefined);
+  // Short labels fit the Date box in "More like this".
+  assert.equal(groupKindShort("online-community"), "Online");
+  assert.equal(groupKindShort("talk-series"), "Talks");
 });
 
 test("groups are grouped by kind in a fixed order, soonest meetup first, undated last", () => {

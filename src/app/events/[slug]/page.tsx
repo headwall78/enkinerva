@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { PortableText, type PortableTextComponents } from "next-sanity";
+import { PortableText } from "next-sanity";
 import { Image } from "next-sanity/image";
 import { BoxRow } from "@/components/BoxRow";
 import { Button } from "@/components/Button";
@@ -28,6 +28,7 @@ import {
   kindLabel,
   monthShort,
 } from "@/sanity/format";
+import { descriptionComponents } from "../../_components/description";
 
 // Event detail page. Figma: Design > 02 Events > "Events / Detail / Desktop" (10334:6867),
 // the Detail panel (10334:7058), and "Events / Detail / Mobile" (10340:8314). The left rail and
@@ -51,19 +52,6 @@ export async function generateMetadata({ params }: PageProps<"/events/[slug]">):
   };
 }
 
-// Description paragraphs: Text/Large at the same 60ch measure as the header summary.
-const descriptionComponents: PortableTextComponents = {
-  block: {
-    normal: ({ children }) => <p className="max-w-[60ch] font-body text-large">{children}</p>,
-  },
-  marks: {
-    link: ({ children, value }) => (
-      <a href={value?.href} className="underline" rel="noopener noreferrer">
-        {children}
-      </a>
-    ),
-  },
-};
 
 // The page is a shell shared by every event: with Partial Prefetching, one prefetch of it
 // serves every link to /events/*. Reading the slug ties output to one URL, so that happens
@@ -121,15 +109,15 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
           summary={event.summary}
         />
 
-        {/* Eight Facts, one per field, always in this order. Organizer has no field yet
-            (it becomes a group or company reference), so it shows the empty tile for now. */}
+        {/* Eight Facts, one per field, always in this order. Organizer is the group that runs
+            it (Company joins when it exists); empty shows the hairline tile. */}
         <FactsGrid>
           <Fact label="Date" value={dateRange(event.startDate, event.endDate)} tone="alternate" />
           <Fact label="Where" value={event.venueText} />
           <Fact label="Cost" value={costLabel(event.cost)} />
           <Fact label="Angle" value={angleLabel(event.angle)} />
           <Fact label="Format" value={formatLabel(event.format)} />
-          <Fact label="Organizer" />
+          <Fact label="Organizer" value={event.organizer?.name} />
           <Fact label="Area" value={areaLabel(event.area)} />
           <Fact label="Last checked" value={calendarDate(event.lastChecked)} tone="peach" />
         </FactsGrid>

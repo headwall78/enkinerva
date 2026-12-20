@@ -72,6 +72,7 @@ export const EVENT_DETAIL_QUERY = defineQuery(`
     description,
     image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },
     "topics": topics[]->{ _id, name, "slug": slug.current },
+    "organizer": organizer->{ name, "slug": slug.current },
     "related": *[
       _type == "event" && _id != ^._id && defined(slug.current)
       && coalesce(endDate, startDate) >= $now
@@ -110,4 +111,45 @@ export const GROUPS_LIST_QUERY = defineQuery(`
     angle,
     calendarFeedUrl
   }
+`);
+
+/**
+ * One group for /groups/[slug]. `upcoming` is the next event it organizes (the "Upcoming / Event"
+ * card); `related` ranks other groups by shared topics, then same kind, then A–Z ("More like
+ * this"). Inside order(), a plain comparison reaches the group with ^; the topic count needs ^.^
+ * because it sits inside one more filter.
+ */
+export const GROUP_DETAIL_QUERY = defineQuery(`
+  *[_type == "group" && slug.current == $slug][0] {
+    _id,
+    name,
+    "slug": slug.current,
+    summary,
+    kind,
+    frequency,
+    usualPlaceText,
+    area,
+    angle,
+    cost,
+    format,
+    joinUrl,
+    calendarFeedUrl,
+    website,
+    lastChecked,
+    description,
+    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },
+    "topics": topics[]->{ _id, name, "slug": slug.current },
+    "upcoming": *[
+      _type == "event" && organizer._ref == ^._id && defined(slug.current)
+      && coalesce(endDate, startDate) >= $now
+    ] | order(startDate asc) [0] { _id, name, "slug": slug.current, startDate, endDate },
+    "related": *[_type == "group" && _id != ^._id && defined(slug.current)]
+      | order(count((topics[]._ref)[@ in ^.^.topics[]._ref]) desc, select(kind == ^.kind => 1, 0) desc, name asc)
+      [0...3] { _id, name, "slug": slug.current, kind, frequency, usualPlaceText, area, cost }
+  }
+`);
+
+/** Every group slug, for generateStaticParams. */
+export const GROUP_SLUGS_QUERY = defineQuery(`
+  *[_type == "group" && defined(slug.current)].slug.current
 `);

@@ -1,7 +1,7 @@
 import { cacheLife } from "next/cache";
 import { nextMeetup, type Meetup } from "@/lib/next-meetup";
 import { sanityFetch } from "./live";
-import { GROUPS_LIST_QUERY } from "./queries";
+import { GROUP_DETAIL_QUERY, GROUP_SLUGS_QUERY, GROUPS_LIST_QUERY } from "./queries";
 import type { GROUPS_LIST_QUERY_RESULT } from "./sanity.types";
 
 /** A group in the list, with its next meetup read from its calendar feed (null if none). */
@@ -52,4 +52,32 @@ export async function getGroupsList(): Promise<{ groups: GroupListItem[]; now: s
     })),
   );
   return { groups, now };
+}
+
+/**
+ * One group for /groups/[slug], or null when no published group has that slug. Cached like the
+ * event page: a publish clears it, and cacheLife("hours") moves its upcoming event on.
+ */
+export async function getGroup(slug: string) {
+  "use cache";
+  cacheLife("hours");
+
+  const { data } = await sanityFetch({
+    query: GROUP_DETAIL_QUERY,
+    params: { slug, now: new Date().toISOString() },
+    perspective: "published",
+    stega: false,
+  });
+  return data;
+}
+
+/** Slugs to prerender at build time. "use cache" for the same reason as getEventSlugs. */
+export async function getGroupSlugs() {
+  "use cache";
+  const { data } = await sanityFetch({
+    query: GROUP_SLUGS_QUERY,
+    perspective: "published",
+    stega: false,
+  });
+  return data;
 }

@@ -57,12 +57,13 @@ export function unlessSame(value: string | undefined, main: string | null | unde
 }
 
 // Group values (studio/schemaTypes/documents/group.ts). Kept here so format.ts stays import-free.
-const groupKinds: Array<[value: string, label: string, heading: string]> = [
-  ["meetup", "Meetup", "Meetups"],
-  ["talk-series", "Talk series", "Talk series"],
-  ["workshop-series", "Workshop series", "Workshop series"],
-  ["online-community", "Online community", "Communities"],
-  ["conference", "Conference", "Conferences"],
+// [value, label, list heading, short label for a Date box (Figma "More like this")]
+const groupKinds: Array<[value: string, label: string, heading: string, short: string]> = [
+  ["meetup", "Meetup", "Meetups", "Meetup"],
+  ["talk-series", "Talk series", "Talk series", "Talks"],
+  ["workshop-series", "Workshop series", "Workshop series", "Workshops"],
+  ["online-community", "Online community", "Communities", "Online"],
+  ["conference", "Conference", "Conferences", "Conference"],
 ];
 
 const frequencyLabels: Record<string, string> = {
@@ -77,6 +78,11 @@ const frequencyLabels: Record<string, string> = {
 
 export function groupKindLabel(value: string | null | undefined): string | undefined {
   return value ? (groupKinds.find(([kind]) => kind === value)?.[1] ?? value) : undefined;
+}
+
+/** One word for the kind, to fit a Date box: "Talks", "Online". */
+export function groupKindShort(value: string | null | undefined): string | undefined {
+  return value ? (groupKinds.find(([kind]) => kind === value)?.[3] ?? value) : undefined;
 }
 
 export function frequencyLabel(value: string | null | undefined): string | undefined {
