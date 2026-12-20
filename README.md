@@ -80,7 +80,7 @@ Those are structural limits, not one-off bugs, so I switched to building from Fi
 
 Content lives in Sanity, a headless CMS. Editors fill in structured fields and the site decides how they look.
 
-- **One document type per kind of content** (Event and Topic so far; Group, Place, Company and Resource are modelled in the [data model](docs/data-model.md)), with references between them, so a topic is written once and linked from every event that has it.
+- **One document type per kind of content** (Event, Group and Topic so far; Place, Company and Resource are modelled in the [data model](docs/data-model.md)), with references between them: a topic is written once and linked from every entry that has it, and an event names the group that organizes it.
 - **Fields written for editors:** each one says what it does on the site ("Lists sort by this", "The event drops off the list once this has passed"), and the form is split into Content, Details and Internal tabs. Internal fields such as source notes never reach the site.
 - **Publish and it's live:** the site listens for published changes and refreshes the affected pages in seconds, with no rebuild or deploy.
 - **Typed from the queries:** TypeGen reads the site's GROQ queries and writes TypeScript types, so the pages and the schema can't silently drift apart.
@@ -93,6 +93,7 @@ Content lives in Sanity, a headless CMS. Editors fill in structured fields and t
 - **Typed content:** Sanity TypeGen writes TypeScript types from the GROQ queries themselves, so a schema change that breaks a page fails the type check.
 - **Time zones handled deliberately:** events are grouped by week and month in Bay Area time, wherever the visitor is, with unit tests for edge cases such as Sunday 11pm and New Year's Eve.
 - **Add to calendar:** each event has a standards-compliant `.ics` file (RFC 5545), prerendered with its page.
+- **Next meetups from real calendars:** each group's public calendar feed is read on the server with ical.js, which handles repeating rules, skipped, moved and cancelled dates. The result is cached hourly, so visitors get the date in the first paint and a broken feed only hides one date ([decision 0008](docs/decisions/0008-calendar-feeds.md)). Tested with sample feeds, written before the code.
 - **Accessibility built in:** semantic landmarks, `aria-current` and `aria-expanded` on navigation and collapsible groups, visible labels on the navigation icons, contrast ratios checked and recorded for both modes, and iPhone safe areas respected on mobile.
 - **SEO basics:** a title and description on every page, event metadata pulled from the CMS, and clean URLs (`/events/<slug>`).
 
@@ -109,6 +110,7 @@ Each structural choice has a short record: the context, what was decided, why, a
 | [0005](docs/decisions/0005-webflow-devlink-build.md) | Webflow first with DevLink, then, after the pilot, Figma straight to code |
 | [0006](docs/decisions/0006-token-generator.md) | Code tokens from one JSON file and a small generator |
 | [0007](docs/decisions/0007-standalone-studio.md) | Sanity Studio as its own app in the same repo |
+| [0008](docs/decisions/0008-calendar-feeds.md) | A group's next meetup comes from its public calendar feed |
 
 ## How this was built
 
@@ -122,9 +124,9 @@ That way of working is the point: deciding what good looks like, writing it down
 
 ## Status and next steps
 
-- **Live:** home page, events list (grouped by month on desktop, by week on mobile, with search and kind filters), event pages, Add to calendar.
+- **Live:** home page; events list (grouped by month on desktop, by week on mobile, with search and kind filters), event pages and Add to calendar; groups list (grouped by kind, with search), group pages, and each group's next meetup read from its own calendar feed; a This week panel with what's on and who's meeting.
 - **Placeholders:** the hero images and patterns marked "placeholder", and the test events currently in the CMS.
-- **Next:** Groups, Places, Companies and Resources collections; filters; real photography.
+- **Next:** Places, Companies and Resources collections; site-wide search; filters; real photography.
 
 ## Run it locally
 

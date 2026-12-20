@@ -59,14 +59,17 @@ Recurring meetups, talk series and communities.
 
 | Field | Webflow type | Sanity type | Notes |
 |---|---|---|---|
-| `kind` | Option: Meetup, Talk series, Workshop series, Online community, Conference | `string` list | Subcategory in the explorer tree |
-| `angle` | Option: Design-leaning, Build-leaning, Both | `string` list | Same as Event |
-| `frequency` | Option: Weekly, Monthly, Quarterly, Yearly, Irregular, Always on | `string` list | |
-| `cost` | Option: Free, Paid, Mixed | `string` list | |
-| `format` | Option: In person, Online, Hybrid | `string` list | |
-| `calendarFeedUrl` | Link | `url` | Public iCal/ICS feed for the Next meetup widget. Empty if none. |
-| `joinUrl` | Link | `url` | Slack/Discord invite, Luma or Meetup page |
-| `usualPlace` | Reference → Place | `reference` → `place` | Optional: where it usually meets |
+| `kind` | Option: Meetup, Talk series, Workshop series, Online community, Conference | `string` list | Required. The list column is grouped by it |
+| `angle` | Option: Design-leaning, Build-leaning, Both | `string` list | Same as Event (shared field) |
+| `frequency` | Option: Weekly, Every other week, Monthly, Quarterly, Yearly, Irregular, Always on | `string` list | "Every other week" added 2026-12-19 (Roy's Figma uses it) |
+| `cost` | Option: Free, Paid, Mixed | `string` list | Shared field |
+| `format` | Option: In person, Online, Hybrid | `string` list | Shared field |
+| `calendarFeedUrl` | Link | `url` (http, https, webcal) | Public `.ics` feed. The site reads the next meetup from it hourly, and "Subscribe to calendar" links to it (decision 0008). Empty if none |
+| `joinUrl` | Link | `url` | Slack/Discord invite, Luma or Meetup page: the "Join the group" button |
+| `usualPlaceText` | Plain text | `string` | Built 2026-12-19, titled "Usually meets". Stands in for `usualPlace` until Places exist, as `venueText` does on Event |
+| `usualPlace` | Reference → Place | `reference` → `place` | Not built yet: added with Places |
+
+**Built in Sanity on 2026-12-19** (`studio/schemaTypes/documents/group.ts`). Event gained `organizer`, a reference to a Group (Company joins it later): one field in Sanity instead of Webflow's two.
 
 ## Place
 
@@ -128,7 +131,7 @@ Each collection is grouped the way its readers think about it, not all the same 
 | Collection | Grouped by |
 |---|---|
 | Event | Time: This week, This month, Later (fallback: sorted by date with the month on each row) |
-| Group | `kind` |
+| Group | `kind`, always shown as headings, as in Roy's Figma (2026-12-19); within a kind, soonest next meetup first |
 | Place | `area` |
 | Company | None (A–Z) |
 | Resource | `kind` |
