@@ -56,6 +56,33 @@ export function unlessSame(value: string | undefined, main: string | null | unde
   return value && value !== main ? value : undefined;
 }
 
+// Group values (studio/schemaTypes/documents/group.ts). Kept here so format.ts stays import-free.
+const groupKinds: Array<[value: string, label: string, heading: string]> = [
+  ["meetup", "Meetup", "Meetups"],
+  ["talk-series", "Talk series", "Talk series"],
+  ["workshop-series", "Workshop series", "Workshop series"],
+  ["online-community", "Online community", "Communities"],
+  ["conference", "Conference", "Conferences"],
+];
+
+const frequencyLabels: Record<string, string> = {
+  weekly: "Weekly",
+  "every-other-week": "Every other week",
+  monthly: "Monthly",
+  quarterly: "Quarterly",
+  yearly: "Yearly",
+  irregular: "Irregular",
+  "always-on": "Always on",
+};
+
+export function groupKindLabel(value: string | null | undefined): string | undefined {
+  return value ? (groupKinds.find(([kind]) => kind === value)?.[1] ?? value) : undefined;
+}
+
+export function frequencyLabel(value: string | null | undefined): string | undefined {
+  return value ? (frequencyLabels[value] ?? value) : undefined;
+}
+
 export function costLabel(value: string | null | undefined): string | undefined {
   return value ? (costLabels[value] ?? value) : undefined;
 }
@@ -230,4 +257,44 @@ export function groupByWhen<T extends Dated>(events: T[], now: Date): ListGroup<
  */
 export function joinMeta(...parts: Array<string | null | undefined>): string {
   return [...new Set(parts.filter(Boolean))].join(" · ");
+}
+
+type Kinded = { name: string | null; kind: string | null; next: { start: string; allDay: boolean } | null };
+
+/** When a next meetup starts, for sorting: all-day dates count from the start of their day. */
+function meetupTime(next: Kinded["next"]): number {
+  return next ? Date.parse(next.start) : Number.POSITIVE_INFINITY;
+}
+
+/**
+ * Groups in the list column, by kind (docs/data-model.md, "How lists are grouped"), in the
+ * schema's order, with the soonest next meetup first in each kind and undated groups last, A–Z.
+ * Kinds with no groups are left out.
+ */
+export function groupByKind<T extends Kinded>(groups: T[]): ListGroup<T>[] {
+  return groupKinds
+    .map(([kind, , heading]) => ({
+      key: kind,
+      title: heading,
+      items: groups
+        .filter((group) => group.kind === kind)
+        .sort(
+          (a, b) =>
+            meetupTime(a.next) - meetupTime(b.next) || (a.name ?? "").localeCompare(b.name ?? ""),
+        ),
+    }))
+    .filter((group) => group.items.length > 0);
+}
+
+/**
+ * The Date box for a group's next meetup: "Dec" / "23". A timed meetup is shown in Bay Area time;
+ * an all-day one ("2027-01-08") is a calendar date, read as is so it can't slip a day.
+ * No meetup: "—" / "—", as for an event without a date.
+ */
+export function meetupDate(next: { start: string; allDay: boolean } | null | undefined) {
+  if (!next) return { top: "—", main: "—" };
+  if (!next.allDay) return { top: monthShort(next.start), main: dayOfMonth(next.start) };
+  const utc = (options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat("en-US", { timeZone: "UTC", ...options }).format(new Date(next.start));
+  return { top: utc({ month: "short" }), main: utc({ day: "2-digit" }) };
 }

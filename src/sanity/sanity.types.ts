@@ -515,6 +515,43 @@ export type EVENT_DETAIL_QUERY_RESULT = {
 // Query: *[defined(lastChecked)] | order(lastChecked desc)[0].lastChecked
 export type SITE_LAST_CHECKED_QUERY_RESULT = string | null;
 
+// Source: ../src/sanity/queries.ts
+// Variable: GROUPS_LIST_QUERY
+// Query: *[_type == "group" && defined(slug.current)] | order(name asc) {    _id,    name,    "slug": slug.current,    summary,    kind,    frequency,    usualPlaceText,    area,    angle,    calendarFeedUrl  }
+export type GROUPS_LIST_QUERY_RESULT = Array<{
+  _id: string;
+  name: string | null;
+  slug: string;
+  summary: string | null;
+  kind:
+    | "conference"
+    | "meetup"
+    | "online-community"
+    | "talk-series"
+    | "workshop-series"
+    | null;
+  frequency:
+    | "always-on"
+    | "every-other-week"
+    | "irregular"
+    | "monthly"
+    | "quarterly"
+    | "weekly"
+    | "yearly"
+    | null;
+  usualPlaceText: string | null;
+  area:
+    | "east-bay"
+    | "north-bay"
+    | "online"
+    | "peninsula"
+    | "sf"
+    | "south-bay"
+    | null;
+  angle: "both" | "build" | "design" | null;
+  calendarFeedUrl: string | null;
+}>;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -523,6 +560,7 @@ declare global {
     '\n  *[_type == "event" && defined(slug.current)].slug.current\n': EVENT_SLUGS_QUERY_RESULT;
     '\n  *[_type == "event" && slug.current == $slug][0] {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    startDate,\n    endDate,\n    venueText,\n    area,\n    cost,\n    angle,\n    format,\n    ticketUrl,\n    website,\n    lastChecked,\n    description,\n    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },\n    "topics": topics[]->{ _id, name, "slug": slug.current },\n    "related": *[\n      _type == "event" && _id != ^._id && defined(slug.current)\n      && coalesce(endDate, startDate) >= $now\n    ] | order(count((topics[]._ref)[@ in ^.^.topics[]._ref]) desc, startDate asc) [0...3] {\n      _id,\n      name,\n      "slug": slug.current,\n      startDate,\n      venueText,\n      area,\n      cost,\n      kind\n    }\n  }\n': EVENT_DETAIL_QUERY_RESULT;
     "\n  *[defined(lastChecked)] | order(lastChecked desc)[0].lastChecked\n": SITE_LAST_CHECKED_QUERY_RESULT;
+    '\n  *[_type == "group" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    frequency,\n    usualPlaceText,\n    area,\n    angle,\n    calendarFeedUrl\n  }\n': GROUPS_LIST_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

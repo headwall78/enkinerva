@@ -9,9 +9,13 @@ import {
   dateRange,
   dayOfMonth,
   formatLabel,
+  frequencyLabel,
+  groupByKind,
+  groupKindLabel,
   groupByMonth,
   groupByWhen,
   joinMeta,
+  meetupDate,
   monthKey,
   monthShort,
   monthTitle,
@@ -135,4 +139,44 @@ test("unlessSame drops a line that only repeats the main one", () => {
   assert.equal(unlessSame(areaLabel("sf"), "Fort Mason"), "San Francisco");
   assert.equal(unlessSame(undefined, "Fort Mason"), undefined);
   assert.equal(unlessSame("San Francisco", null), "San Francisco");
+});
+
+test("group kind and frequency labels", () => {
+  assert.equal(groupKindLabel("talk-series"), "Talk series");
+  assert.equal(groupKindLabel("online-community"), "Online community");
+  assert.equal(frequencyLabel("every-other-week"), "Every other week");
+  assert.equal(frequencyLabel("always-on"), "Always on");
+  assert.equal(frequencyLabel(null), undefined);
+});
+
+test("groups are grouped by kind in a fixed order, soonest meetup first, undated last", () => {
+  const g = (name: string, kind: string, start?: string, allDay = false) => ({
+    name,
+    kind,
+    next: start ? { start, allDay } : null,
+  });
+  const groups = groupByKind([
+    g("Zeta Slack", "online-community"),
+    g("Late meetup", "meetup", "2027-01-20T02:00:00.000Z"),
+    g("Talks", "talk-series", "2027-01-05T20:00:00.000Z"),
+    g("Early meetup", "meetup", "2026-12-24T03:00:00.000Z"),
+    g("Alpha Slack", "online-community"),
+    g("Retreat", "online-community", "2027-01-09", true),
+  ]);
+  assert.deepEqual(
+    groups.map((group) => [group.key, group.title, group.items.map((item) => item.name)]),
+    [
+      ["meetup", "Meetups", ["Early meetup", "Late meetup"]],
+      ["talk-series", "Talk series", ["Talks"]],
+      ["online-community", "Communities", ["Retreat", "Alpha Slack", "Zeta Slack"]],
+    ],
+  );
+});
+
+test("meetupDate shows a timed meetup in Bay Area time and an all-day one as its calendar date", () => {
+  // 7pm Dec 23 in SF is 03:00 UTC on Dec 24.
+  assert.deepEqual(meetupDate({ start: "2026-12-24T03:00:00.000Z", allDay: false }), { top: "Dec", main: "23" });
+  // An all-day date must not slip to the day before in SF.
+  assert.deepEqual(meetupDate({ start: "2027-01-08", allDay: true }), { top: "Jan", main: "08" });
+  assert.deepEqual(meetupDate(null), { top: "—", main: "—" });
 });

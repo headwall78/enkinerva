@@ -92,3 +92,22 @@ export const EVENT_DETAIL_QUERY = defineQuery(`
 export const SITE_LAST_CHECKED_QUERY = defineQuery(`
   *[defined(lastChecked)] | order(lastChecked desc)[0].lastChecked
 `);
+
+/**
+ * Every group for the list column and the mobile list page. Grouped by kind and sorted by next
+ * meetup in code (groupByKind), since the next meetup comes from each group's calendar feed.
+ */
+export const GROUPS_LIST_QUERY = defineQuery(`
+  *[_type == "group" && defined(slug.current)] | order(name asc) {
+    _id,
+    name,
+    "slug": slug.current,
+    summary,
+    kind,
+    frequency,
+    usualPlaceText,
+    area,
+    angle,
+    calendarFeedUrl
+  }
+`);

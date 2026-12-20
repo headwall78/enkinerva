@@ -2,9 +2,10 @@
 
 import { useId, useMemo, useState } from "react";
 import { GroupHeading } from "@/components/GroupHeading";
-import { Icon } from "@/components/Icon";
+import { CollectionListHeader } from "@/components/CollectionListHeader";
 import { LabelTab } from "@/components/LabelTab";
 import { ListRow } from "@/components/ListRow";
+import { NoMatches } from "@/components/NoMatches";
 import { Tag } from "@/components/Tag";
 import {
   angleLabel,
@@ -73,44 +74,21 @@ export function EventsList({ events, now, variant, selectedSlug }: EventsListPro
       return next;
     });
 
-  const Heading = isColumn ? "h2" : "h1";
   const gutter = isColumn ? "p-small" : "px-xxsmall pt-small pb-xxsmall";
 
   return (
     <div className="flex flex-col">
-      <header
-        className={`flex flex-col gap-xxsmall ${gutter} ${isColumn ? "border-b-default border-border-primary" : ""}`}
-      >
-        {isColumn && (
-          <p className="font-heading text-label uppercase text-text-secondary">01 / Collection</p>
-        )}
-        <div className="flex items-center justify-between gap-xxsmall">
-          <Heading className={`font-heading text-text-primary ${isColumn ? "text-h4" : "text-h5"}`}>
-            Events
-          </Heading>
-          <p className="font-heading text-label uppercase text-accent-primary">
-            {events.length} upcoming
-          </p>
-        </div>
-        {isColumn && (
-          <p className="font-body text-small text-text-secondary">
-            Big, well-announced events only. Reviewed weekly.
-          </p>
-        )}
-        {events.length > 0 && (
-          <label className="flex items-center gap-xtiny border-default border-border-primary px-xxsmall py-xtiny text-text-primary focus-within:border-accent-primary">
-            <Icon name="search" />
-            <span className="sr-only">Search events</span>
-            <input
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search events"
-              className="min-w-0 flex-1 bg-transparent font-body text-small text-text-primary outline-none placeholder:text-text-secondary"
-            />
-          </label>
-        )}
-      </header>
+      <CollectionListHeader
+        variant={variant}
+        eyebrow="01 / Collection"
+        title="Events"
+        countLabel={`${events.length} upcoming`}
+        description="Big, well-announced events only. Reviewed weekly."
+        searchLabel="Search events"
+        query={query}
+        onQueryChange={setQuery}
+        showSearch={events.length > 0}
+      />
 
       {!isColumn && kinds.length > 1 && (
         <div
@@ -135,24 +113,15 @@ export function EventsList({ events, now, variant, selectedSlug }: EventsListPro
       {events.length === 0 && <NoUpcoming gutter={gutter} />}
 
       {events.length > 0 && shown.length === 0 && (
-        <div className={`flex flex-col items-start gap-xxsmall ${gutter}`}>
-          <p className="font-heading text-h6 text-text-primary">
-            Nothing matches{needle ? ` “${query.trim()}”` : " that kind"}.
-          </p>
-          <p className="font-body text-small text-text-secondary">
-            Search looks at event names and summaries.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setQuery("");
-              setKind(null);
-            }}
-            className="cursor-pointer border-divider border-button-secondary-text bg-button-secondary-background px-xxsmall py-xtiny font-body text-regular text-button-secondary-text hover:bg-button-secondary-background-hover"
-          >
-            Clear search
-          </button>
-        </div>
+        <NoMatches
+          heading={`Nothing matches${needle ? ` “${query.trim()}”` : " that kind"}.`}
+          hint="Search looks at event names and summaries."
+          onClear={() => {
+            setQuery("");
+            setKind(null);
+          }}
+          gutter={gutter}
+        />
       )}
 
       {groups.map((group) => {

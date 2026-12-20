@@ -17,13 +17,13 @@ import { Tag } from "./Tag";
 export type ListRowProps = {
   /** CMS: name */
   name: ReactNode;
-  /** CMS: place · area (desktop) or kind · place · angle (mobile) */
+  /** Desktop: place · area (events) or frequency · place (groups). Mobile: adds kind or angle. */
   meta: ReactNode;
   /** The entry's page */
   href: string;
-  /** CMS: startDate month ("Dec") */
+  /** Date box month ("Dec"): an event's start, a group's next meetup, or "—" */
   dateTop: ReactNode;
-  /** CMS: startDate day ("12") */
+  /** Date box day ("12"), or "—" */
   dateMain: ReactNode;
   /** CMS: angle. Desktop only. */
   tag?: ReactNode;
