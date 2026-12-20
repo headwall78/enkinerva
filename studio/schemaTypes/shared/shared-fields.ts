@@ -13,7 +13,52 @@ export const areaOptions = [
   {title: 'Online', value: 'online'},
 ]
 
+// Option lists shared by Event and Group (and later Place, Resource), so values can't drift.
+const radio = {layout: 'radio', direction: 'horizontal'} as const
+
 export const sharedFields = {
+  angle: defineField({
+    name: 'angle',
+    type: 'string',
+    group: 'details',
+    options: {
+      list: [
+        {title: 'Design-leaning', value: 'design'},
+        {title: 'Build-leaning', value: 'build'},
+        {title: 'Both', value: 'both'},
+      ],
+      ...radio,
+    },
+  }),
+
+  format: defineField({
+    name: 'format',
+    type: 'string',
+    group: 'details',
+    options: {
+      list: [
+        {title: 'In person', value: 'in-person'},
+        {title: 'Online', value: 'online'},
+        {title: 'Hybrid', value: 'hybrid'},
+      ],
+      ...radio,
+    },
+  }),
+
+  cost: defineField({
+    name: 'cost',
+    type: 'string',
+    group: 'details',
+    options: {
+      list: [
+        {title: 'Free', value: 'free'},
+        {title: 'Paid', value: 'paid'},
+        {title: 'Mixed', value: 'mixed'},
+      ],
+      ...radio,
+    },
+  }),
+
   name: defineField({
     name: 'name',
     type: 'string',

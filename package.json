@@ -17,6 +17,7 @@
     "studio": "npm --prefix studio run dev"
   },
   "dependencies": {
+    "ical.js": "^2.2.1",
     "next": "16.5.1",
     "next-sanity": "^13.5.2",
     "react": "19.3.1",

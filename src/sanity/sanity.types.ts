@@ -15,6 +15,22 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type Image1 = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt?: string;
+  _type: "image";
+};
+
 export type Topic = {
   _id: string;
   _type: "topic";
@@ -31,11 +47,11 @@ export type Slug = {
   source?: string;
 };
 
-export type SanityImageAssetReference = {
+export type GroupReference = {
   _ref: string;
   _type: "reference";
   _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+  [internalGroqTypeReferenceTo]?: "group";
 };
 
 export type TopicReference = {
@@ -64,14 +80,7 @@ export type Event = {
   startDate?: string;
   endDate?: string;
   venueText?: string;
-  image?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    _type: "image";
-  };
+  image?: Image1;
   description?: Array<{
     children?: Array<{
       marks?: Array<string>;
@@ -90,7 +99,68 @@ export type Event = {
     _type: "block";
     _key: string;
   }>;
+  organizer?: GroupReference;
   ticketUrl?: string;
+  angle?: "design" | "build" | "both";
+  format?: "in-person" | "online" | "hybrid";
+  cost?: "free" | "paid" | "mixed";
+  area?: "sf" | "east-bay" | "peninsula" | "south-bay" | "north-bay" | "online";
+  topics?: Array<
+    {
+      _key: string;
+    } & TopicReference
+  >;
+  website?: string;
+  featured?: boolean;
+  lastChecked?: string;
+  sourceNote?: string;
+};
+
+export type Group = {
+  _id: string;
+  _type: "group";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  slug?: Slug;
+  summary?: string;
+  kind?:
+    | "meetup"
+    | "talk-series"
+    | "workshop-series"
+    | "online-community"
+    | "conference";
+  frequency?:
+    | "weekly"
+    | "every-other-week"
+    | "monthly"
+    | "quarterly"
+    | "yearly"
+    | "irregular"
+    | "always-on";
+  usualPlaceText?: string;
+  image?: Image1;
+  description?: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "blockquote";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }>;
+  joinUrl?: string;
+  calendarFeedUrl?: string;
   angle?: "design" | "build" | "both";
   format?: "in-person" | "online" | "hybrid";
   cost?: "free" | "paid" | "mixed";
@@ -258,11 +328,14 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
+  | SanityImageAssetReference
+  | Image1
   | Topic
   | Slug
-  | SanityImageAssetReference
+  | GroupReference
   | TopicReference
   | Event
+  | Group
   | SanityImageCrop
   | SanityImageHotspot
   | SanityReleaseMetadata

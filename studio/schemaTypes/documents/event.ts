@@ -3,8 +3,8 @@ import {CalendarIcon} from '@sanity/icons/Calendar'
 import {areaOptions, sharedFields, sharedGroups} from '../shared/shared-fields'
 
 // Big one-off events, announced well in advance (docs/data-model.md, "Event").
-// Not yet here: `venue` (→ place) and `organizer` (→ group or company). They are added
-// when those types exist; until then `venueText` holds the venue.
+// Not yet here: `venue` (→ place), added when Places exist; until then `venueText` holds
+// the venue. `organizer` points to a Group for now; Company is added when it exists.
 export const event = defineType({
   name: 'event',
   type: 'document',
@@ -63,6 +63,15 @@ export const event = defineType({
     sharedFields.description,
 
     defineField({
+      name: 'organizer',
+      type: 'reference',
+      group: 'details',
+      description: 'The group that runs it. Shown on the group page as an upcoming event.',
+      // Companies join this list when the Company type exists.
+      to: [{type: 'group'}],
+    }),
+
+    defineField({
       name: 'ticketUrl',
       title: 'Ticket URL',
       type: 'url',
@@ -70,50 +79,9 @@ export const event = defineType({
       description: 'Registration or tickets.',
     }),
 
-    defineField({
-      name: 'angle',
-      type: 'string',
-      group: 'details',
-      options: {
-        list: [
-          {title: 'Design-leaning', value: 'design'},
-          {title: 'Build-leaning', value: 'build'},
-          {title: 'Both', value: 'both'},
-        ],
-        layout: 'radio',
-        direction: 'horizontal',
-      },
-    }),
-
-    defineField({
-      name: 'format',
-      type: 'string',
-      group: 'details',
-      options: {
-        list: [
-          {title: 'In person', value: 'in-person'},
-          {title: 'Online', value: 'online'},
-          {title: 'Hybrid', value: 'hybrid'},
-        ],
-        layout: 'radio',
-        direction: 'horizontal',
-      },
-    }),
-
-    defineField({
-      name: 'cost',
-      type: 'string',
-      group: 'details',
-      options: {
-        list: [
-          {title: 'Free', value: 'free'},
-          {title: 'Paid', value: 'paid'},
-          {title: 'Mixed', value: 'mixed'},
-        ],
-        layout: 'radio',
-        direction: 'horizontal',
-      },
-    }),
+    sharedFields.angle,
+    sharedFields.format,
+    sharedFields.cost,
 
     sharedFields.area,
     sharedFields.topics,
