@@ -736,6 +736,34 @@ export type GROUP_DETAIL_QUERY_RESULT = {
 // Query: *[_type == "group" && defined(slug.current)].slug.current
 export type GROUP_SLUGS_QUERY_RESULT = Array<string>;
 
+// Source: ../src/sanity/queries.ts
+// Variable: PLACES_LIST_QUERY
+// Query: *[_type == "place" && defined(slug.current)] | order(name asc) {    _id,    name,    "slug": slug.current,    summary,    kind,    neighborhood,    address,    area,    cost,    featured  }
+export type PLACES_LIST_QUERY_RESULT = Array<{
+  _id: string;
+  name: string | null;
+  slug: string;
+  summary: string | null;
+  kind: "cafe" | "coworking" | "event-venue" | "library" | "maker-space" | null;
+  neighborhood: string | null;
+  address: string | null;
+  area:
+    | "east-bay"
+    | "north-bay"
+    | "online"
+    | "peninsula"
+    | "sf"
+    | "south-bay"
+    | null;
+  cost: "buy-something" | "day-pass" | "free" | "membership" | null;
+  featured: boolean | null;
+}>;
+
+// Source: ../src/sanity/queries.ts
+// Variable: PLACE_SLUGS_QUERY
+// Query: *[_type == "place" && defined(slug.current)].slug.current
+export type PLACE_SLUGS_QUERY_RESULT = Array<string>;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -747,6 +775,8 @@ declare global {
     '\n  *[_type == "group" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    frequency,\n    usualPlaceText,\n    area,\n    angle,\n    cost,\n    calendarFeedUrl\n  }\n': GROUPS_LIST_QUERY_RESULT;
     '\n  *[_type == "group" && slug.current == $slug][0] {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    frequency,\n    usualPlaceText,\n    area,\n    angle,\n    cost,\n    format,\n    joinUrl,\n    calendarFeedUrl,\n    website,\n    lastChecked,\n    description,\n    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },\n    "topics": topics[]->{ _id, name, "slug": slug.current },\n    "upcoming": *[\n      _type == "event" && organizer._ref == ^._id && defined(slug.current)\n      && coalesce(endDate, startDate) >= $now\n    ] | order(startDate asc) [0] { _id, name, "slug": slug.current, startDate, endDate },\n    "related": *[_type == "group" && _id != ^._id && defined(slug.current)]\n      | order(count((topics[]._ref)[@ in ^.^.topics[]._ref]) desc, select(kind == ^.kind => 1, 0) desc, name asc)\n      [0...3] { _id, name, "slug": slug.current, kind, frequency, usualPlaceText, area, cost }\n  }\n': GROUP_DETAIL_QUERY_RESULT;
     '\n  *[_type == "group" && defined(slug.current)].slug.current\n': GROUP_SLUGS_QUERY_RESULT;
+    '\n  *[_type == "place" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    neighborhood,\n    address,\n    area,\n    cost,\n    featured\n  }\n': PLACES_LIST_QUERY_RESULT;
+    '\n  *[_type == "place" && defined(slug.current)].slug.current\n': PLACE_SLUGS_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

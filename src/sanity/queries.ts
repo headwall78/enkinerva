@@ -154,3 +154,23 @@ export const GROUP_DETAIL_QUERY = defineQuery(`
 export const GROUP_SLUGS_QUERY = defineQuery(`
   *[_type == "group" && defined(slug.current)].slug.current
 `);
+
+/** Every place, for the list column and the mobile list page. */
+export const PLACES_LIST_QUERY = defineQuery(`
+  *[_type == "place" && defined(slug.current)] | order(name asc) {
+    _id,
+    name,
+    "slug": slug.current,
+    summary,
+    kind,
+    neighborhood,
+    address,
+    area,
+    cost,
+    featured
+  }
+`);
+
+export const PLACE_SLUGS_QUERY = defineQuery(`
+  *[_type == "place" && defined(slug.current)].slug.current
+`);

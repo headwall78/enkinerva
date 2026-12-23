@@ -10,6 +10,7 @@ import {
   dayOfMonth,
   formatLabel,
   frequencyLabel,
+  groupByArea,
   groupByKind,
   groupKindLabel,
   groupKindShort,
@@ -21,6 +22,10 @@ import {
   monthKey,
   monthShort,
   monthTitle,
+  placeCostLabel,
+  placeKindLabel,
+  placeKindShort,
+  placeNumbers,
   shortDate,
   timeOfDay,
   unlessSame,
@@ -211,4 +216,41 @@ test("meetupDate can show the weekday, for This week rows", () => {
     main: "23",
   });
   assert.deepEqual(meetupDate({ start: "2026-12-26", allDay: true }, "weekday"), { top: "Sat", main: "26" });
+});
+
+const place = (_id: string, name: string, area: string | null, featured = false) => ({ _id, name, area, featured });
+
+test("place labels: kind, short kind and the place cost list", () => {
+  assert.equal(placeKindLabel("maker-space"), "Maker space");
+  assert.equal(placeKindShort("event-venue"), "Venue");
+  assert.equal(placeKindShort("coworking"), "Cowork");
+  assert.equal(placeCostLabel("buy-something"), "Buy something");
+  assert.equal(placeCostLabel(null), undefined);
+});
+
+test("groupByArea: areas in schema order, featured first then A–Z, no area last", () => {
+  const groups = groupByArea([
+    place("a", "Uptown Commons", "east-bay"),
+    place("b", "Mission Makers", "sf"),
+    place("c", "Civic Reading Room", "sf"),
+    place("d", "Fort Mason Center", "sf", true),
+    place("e", "Somewhere", null),
+  ]);
+  assert.deepEqual(
+    groups.map((group) => [group.title, group.items.map((item) => item._id)]),
+    [
+      ["San Francisco", ["d", "c", "b"]],
+      ["East Bay", ["a"]],
+      ["Elsewhere", ["e"]],
+    ],
+  );
+});
+
+test("placeNumbers: counts down the grouped list, two digits", () => {
+  const numbers = placeNumbers([
+    place("a", "Uptown Commons", "east-bay"),
+    place("b", "Mission Makers", "sf"),
+    place("c", "Civic Reading Room", "sf"),
+  ]);
+  assert.deepEqual([...numbers], [["c", "01"], ["b", "02"], ["a", "03"]]);
 });

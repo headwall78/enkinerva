@@ -19,7 +19,7 @@ import type { EVENTS_LIST_QUERY_RESULT } from "@/sanity/sanity.types";
 
 /**
  * "This week": the desktop panel beside a list column when nothing is selected
- * (Design > "This week / Desktop", 10338:8136). Shared by /events and /groups.
+ * (Design > "This week / Desktop", 10338:8136). Shared by /events, /groups and /places.
  *
  * Happening (events this week) and Groups meeting (groups whose next meetup, from their calendar
  * feeds, is this week). Featured and Recently added come with the other collections. With no

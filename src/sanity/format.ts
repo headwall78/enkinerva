@@ -332,3 +332,72 @@ export function meetingThisWeek<T extends { next: { start: string; allDay: boole
     .filter((group) => group.next && meetupDay(group.next) <= weekEnd)
     .sort((a, b) => meetupTime(a.next as Kinded["next"]) - meetupTime(b.next as Kinded["next"]));
 }
+
+// Place values (studio/schemaTypes/documents/place.ts).
+// [value, label, short label for a Date box (Figma "Places / Detail / Desktop": "VENUE 01")]
+const placeKinds: Array<[value: string, label: string, short: string]> = [
+  ["coworking", "Coworking", "Cowork"],
+  ["maker-space", "Maker space", "Maker"],
+  ["cafe", "Café", "Café"],
+  ["event-venue", "Event venue", "Venue"],
+  ["library", "Library", "Library"],
+];
+
+const placeCostLabels: Record<string, string> = {
+  free: "Free",
+  "day-pass": "Day pass",
+  membership: "Membership",
+  "buy-something": "Buy something",
+};
+
+export function placeKindLabel(value: string | null | undefined): string | undefined {
+  return value ? (placeKinds.find(([kind]) => kind === value)?.[1] ?? value) : undefined;
+}
+
+/** One word for the kind, to fit a Date box: "Venue", "Cowork". */
+export function placeKindShort(value: string | null | undefined): string | undefined {
+  return value ? (placeKinds.find(([kind]) => kind === value)?.[2] ?? value) : undefined;
+}
+
+/** Place kinds in the schema's order, for the mobile kind chips. */
+export const placeKindValues = placeKinds.map(([value]) => value);
+
+/** A place's cost ("Day pass"). Not costLabel: places have their own list. */
+export function placeCostLabel(value: string | null | undefined): string | undefined {
+  return value ? (placeCostLabels[value] ?? value) : undefined;
+}
+
+type Placed = { _id: string; name: string | null; area: string | null; featured: boolean | null };
+
+/**
+ * Places in the list column, by area (docs/data-model.md, "How lists are grouped"), in the
+ * schema's order (San Francisco, East Bay, Peninsula...). Featured places first in each area,
+ * then A–Z. Places with no area come last under "Elsewhere"; empty areas are left out.
+ */
+export function groupByArea<T extends Placed>(places: T[]): ListGroup<T>[] {
+  const byName = (a: T, b: T) =>
+    Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || (a.name ?? "").localeCompare(b.name ?? "");
+  const known = Object.keys(areaLabels);
+  return [
+    ...known.map((area) => ({
+      key: area,
+      title: areaLabels[area],
+      items: places.filter((place) => place.area === area).sort(byName),
+    })),
+    {
+      key: "elsewhere",
+      title: "Elsewhere",
+      items: places.filter((place) => !place.area || !known.includes(place.area)).sort(byName),
+    },
+  ].filter((group) => group.items.length > 0);
+}
+
+/**
+ * The running number in each place's Date box ("01"), counted down the whole list in the order
+ * groupByArea shows it. Numbered from every place, not just the ones a search leaves, so a
+ * place keeps its number while you search.
+ */
+export function placeNumbers<T extends Placed>(places: T[]): Map<string, string> {
+  const ordered = groupByArea(places).flatMap((group) => group.items);
+  return new Map(ordered.map((place, index) => [place._id, String(index + 1).padStart(2, "0")]));
+}
