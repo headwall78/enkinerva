@@ -174,3 +174,43 @@ export const PLACES_LIST_QUERY = defineQuery(`
 export const PLACE_SLUGS_QUERY = defineQuery(`
   *[_type == "place" && defined(slug.current)].slug.current
 `);
+
+/**
+ * One place for /places/[slug]. `events` are the upcoming events held there and `groups` the
+ * groups that usually meet there (Figma "Events here", "Groups that meet here"). `related` is the
+ * three nearest places (geo::distance, in metres); places without a location come after, A–Z.
+ */
+export const PLACE_DETAIL_QUERY = defineQuery(`
+  *[_type == "place" && slug.current == $slug][0] {
+    _id,
+    name,
+    "slug": slug.current,
+    summary,
+    kind,
+    neighborhood,
+    address,
+    location,
+    area,
+    cost,
+    laptopFriendly,
+    hostsEvents,
+    nearestTransit,
+    website,
+    lastChecked,
+    description,
+    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },
+    "topics": topics[]->{ _id, name, "slug": slug.current },
+    "events": *[
+      _type == "event" && venue._ref == ^._id && defined(slug.current)
+      && coalesce(endDate, startDate) >= $now
+    ] | order(startDate asc) [0...3] { _id, name, "slug": slug.current, startDate, endDate },
+    "groups": *[_type == "group" && usualPlace._ref == ^._id && defined(slug.current)]
+      | order(name asc) [0...3] { _id, name, "slug": slug.current, frequency, calendarFeedUrl },
+    "related": *[_type == "place" && _id != ^._id && defined(slug.current)]
+      | order(
+          select(defined(location) && defined(^.location) => geo::distance(location, ^.location), 1e12) asc,
+          name asc
+        )
+      [0...3] { _id, name, "slug": slug.current, kind, neighborhood, area, cost }
+  }
+`);

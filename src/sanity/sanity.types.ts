@@ -764,6 +764,108 @@ export type PLACES_LIST_QUERY_RESULT = Array<{
 // Query: *[_type == "place" && defined(slug.current)].slug.current
 export type PLACE_SLUGS_QUERY_RESULT = Array<string>;
 
+// Source: ../src/sanity/queries.ts
+// Variable: PLACE_DETAIL_QUERY
+// Query: *[_type == "place" && slug.current == $slug][0] {    _id,    name,    "slug": slug.current,    summary,    kind,    neighborhood,    address,    location,    area,    cost,    laptopFriendly,    hostsEvents,    nearestTransit,    website,    lastChecked,    description,    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },    "topics": topics[]->{ _id, name, "slug": slug.current },    "events": *[      _type == "event" && venue._ref == ^._id && defined(slug.current)      && coalesce(endDate, startDate) >= $now    ] | order(startDate asc) [0...3] { _id, name, "slug": slug.current, startDate, endDate },    "groups": *[_type == "group" && usualPlace._ref == ^._id && defined(slug.current)]      | order(name asc) [0...3] { _id, name, "slug": slug.current, frequency, calendarFeedUrl },    "related": *[_type == "place" && _id != ^._id && defined(slug.current)]      | order(          select(defined(location) && defined(^.location) => geo::distance(location, ^.location), 1e12) asc,          name asc        )      [0...3] { _id, name, "slug": slug.current, kind, neighborhood, area, cost }  }
+export type PLACE_DETAIL_QUERY_RESULT = {
+  _id: string;
+  name: string | null;
+  slug: string | null;
+  summary: string | null;
+  kind: "cafe" | "coworking" | "event-venue" | "library" | "maker-space" | null;
+  neighborhood: string | null;
+  address: string | null;
+  location: Geopoint | null;
+  area:
+    | "east-bay"
+    | "north-bay"
+    | "online"
+    | "peninsula"
+    | "sf"
+    | "south-bay"
+    | null;
+  cost: "buy-something" | "day-pass" | "free" | "membership" | null;
+  laptopFriendly: boolean | null;
+  hostsEvents: boolean | null;
+  nearestTransit: string | null;
+  website: string | null;
+  lastChecked: string | null;
+  description: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }> | null;
+  image: {
+    alt: string | null;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    asset: {
+      _id: string;
+      url: string | null;
+      metadata: {
+        lqip: string | null;
+      } | null;
+    } | null;
+  } | null;
+  topics: Array<{
+    _id: string;
+    name: string | null;
+    slug: string | null;
+  }> | null;
+  events: Array<{
+    _id: string;
+    name: string | null;
+    slug: string;
+    startDate: string | null;
+    endDate: string | null;
+  }>;
+  groups: Array<{
+    _id: string;
+    name: string | null;
+    slug: string;
+    frequency:
+      | "always-on"
+      | "every-other-week"
+      | "irregular"
+      | "monthly"
+      | "quarterly"
+      | "weekly"
+      | "yearly"
+      | null;
+    calendarFeedUrl: string | null;
+  }>;
+  related: Array<{
+    _id: string;
+    name: string | null;
+    slug: string;
+    kind:
+      "cafe" | "coworking" | "event-venue" | "library" | "maker-space" | null;
+    neighborhood: string | null;
+    area:
+      | "east-bay"
+      | "north-bay"
+      | "online"
+      | "peninsula"
+      | "sf"
+      | "south-bay"
+      | null;
+    cost: "buy-something" | "day-pass" | "free" | "membership" | null;
+  }>;
+} | null;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -777,6 +879,7 @@ declare global {
     '\n  *[_type == "group" && defined(slug.current)].slug.current\n': GROUP_SLUGS_QUERY_RESULT;
     '\n  *[_type == "place" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    neighborhood,\n    address,\n    area,\n    cost,\n    featured\n  }\n': PLACES_LIST_QUERY_RESULT;
     '\n  *[_type == "place" && defined(slug.current)].slug.current\n': PLACE_SLUGS_QUERY_RESULT;
+    '\n  *[_type == "place" && slug.current == $slug][0] {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    neighborhood,\n    address,\n    location,\n    area,\n    cost,\n    laptopFriendly,\n    hostsEvents,\n    nearestTransit,\n    website,\n    lastChecked,\n    description,\n    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },\n    "topics": topics[]->{ _id, name, "slug": slug.current },\n    "events": *[\n      _type == "event" && venue._ref == ^._id && defined(slug.current)\n      && coalesce(endDate, startDate) >= $now\n    ] | order(startDate asc) [0...3] { _id, name, "slug": slug.current, startDate, endDate },\n    "groups": *[_type == "group" && usualPlace._ref == ^._id && defined(slug.current)]\n      | order(name asc) [0...3] { _id, name, "slug": slug.current, frequency, calendarFeedUrl },\n    "related": *[_type == "place" && _id != ^._id && defined(slug.current)]\n      | order(\n          select(defined(location) && defined(^.location) => geo::distance(location, ^.location), 1e12) asc,\n          name asc\n        )\n      [0...3] { _id, name, "slug": slug.current, kind, neighborhood, area, cost }\n  }\n': PLACE_DETAIL_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

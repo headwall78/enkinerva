@@ -8,6 +8,7 @@ import {
   costLabel,
   dateRange,
   dayOfMonth,
+  directionsUrl,
   formatLabel,
   frequencyLabel,
   groupByArea,
@@ -30,6 +31,7 @@ import {
   timeOfDay,
   unlessSame,
   weekRange,
+  yesNo,
 } from "./format.ts";
 
 // 2026-12-10 03:30 UTC is still the evening of Dec 9 in San Francisco.
@@ -253,4 +255,22 @@ test("placeNumbers: counts down the grouped list, two digits", () => {
     place("c", "Civic Reading Room", "sf"),
   ]);
   assert.deepEqual([...numbers], [["c", "01"], ["b", "02"], ["a", "03"]]);
+});
+
+test("directionsUrl: coordinates first, then name and address, else null", () => {
+  assert.equal(
+    directionsUrl({ name: "Fort Mason Center", address: "2 Marina Blvd", location: { lat: 37.8063, lng: -122.4318 } }),
+    "https://www.google.com/maps/dir/?api=1&destination=37.8063%2C-122.4318",
+  );
+  assert.equal(
+    directionsUrl({ name: "Uptown Commons", address: "Telegraph Ave, Oakland", location: null }),
+    "https://www.google.com/maps/dir/?api=1&destination=Uptown%20Commons%2C%20Telegraph%20Ave%2C%20Oakland",
+  );
+  assert.equal(directionsUrl({ name: "Nowhere", address: null, location: null }), null);
+});
+
+test("yesNo: only says something when the switch was set", () => {
+  assert.equal(yesNo(true), "Yes");
+  assert.equal(yesNo(false), "No");
+  assert.equal(yesNo(null), undefined);
 });

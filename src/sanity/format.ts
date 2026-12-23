@@ -401,3 +401,30 @@ export function placeNumbers<T extends Placed>(places: T[]): Map<string, string>
   const ordered = groupByArea(places).flatMap((group) => group.items);
   return new Map(ordered.map((place, index) => [place._id, String(index + 1).padStart(2, "0")]));
 }
+
+/**
+ * "Get directions": Google Maps directions to the place, which opens the maps app on phones.
+ * The pin's coordinates when there are some (exact), otherwise the name and address.
+ * Null when there's neither.
+ */
+export function directionsUrl(place: {
+  name: string | null;
+  address: string | null;
+  location: { lat?: number; lng?: number } | null;
+}): string | null {
+  const { lat, lng } = place.location ?? {};
+  const destination =
+    typeof lat === "number" && typeof lng === "number"
+      ? `${lat},${lng}`
+      : place.address
+        ? [place.name, place.address].filter(Boolean).join(", ")
+        : null;
+  return destination
+    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`
+    : null;
+}
+
+/** Yes / No for a switch; nothing when it was never set. */
+export function yesNo(value: boolean | null | undefined): string | undefined {
+  return value === true ? "Yes" : value === false ? "No" : undefined;
+}

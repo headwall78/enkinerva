@@ -319,6 +319,17 @@
   );
 }
 
+@utility pattern-grid {
+  /* Map tile (Figma "Places / Detail / Desktop" > Map): a square grid, one small spacing step
+     (24px) apart, 1px Border/primary lines. Lines only, so it can sit on the Foreground fill as
+     the placeholder or over the live map as an overlay; --grid-strength sets how strong. */
+  --grid-line: color-mix(in srgb, var(--_theme---border--primary) var(--grid-strength, 50%), transparent);
+  background-image:
+    linear-gradient(to right, var(--grid-line) var(--_sizes---border-width--divider), transparent 0),
+    linear-gradient(to bottom, var(--grid-line) var(--_sizes---border-width--divider), transparent 0);
+  background-size: var(--_layout---spacing--small) var(--_layout---spacing--small);
+}
+
 /*
  * Frame for Accent/alternate boxes (decision 0004: Deep Teal areas get a cream border).
  * Drawn inside the box so nothing shifts when the mode changes. Border/accent-alternate is
@@ -346,4 +357,37 @@ body {
   background-color: var(--_theme---background--primary);
   color: var(--_theme---text--primary);
   font-family: var(--font-family--body);
+}
+
+/*
+ * MapLibre's own controls on the place-page map (PlaceMap.tsx), in the Theme instead of its
+ * default white: square, cream on navy, like the rest of the site. The attribution stays
+ * readable: OpenStreetMap's licence requires it. Each rule starts with .place-map and repeats
+ * MapLibre's own two classes, so it wins over maplibre-gl.css whichever loads last.
+ */
+.place-map .maplibregl-ctrl.maplibregl-ctrl-group,
+.place-map .maplibregl-ctrl.maplibregl-ctrl-attrib,
+.place-map .maplibregl-ctrl-attrib.maplibregl-compact {
+  border-radius: 0;
+  background-color: var(--_theme---background--primary);
+  color: var(--_theme---text--secondary);
+  font-family: var(--font-heading);
+}
+.place-map .maplibregl-ctrl.maplibregl-ctrl-group {
+  box-shadow: none;
+  border: var(--_sizes---border-width--divider) solid var(--_theme---border--primary);
+}
+.place-map .maplibregl-ctrl-group button + button {
+  border-top-color: var(--_theme---border--primary);
+}
+.place-map .maplibregl-ctrl-group button .maplibregl-ctrl-icon,
+.place-map .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}
+.place-map .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button {
+  border-radius: 0;
+  background-color: transparent;
+}
+.place-map .maplibregl-ctrl-attrib a {
+  color: var(--_theme---text--primary);
 }
