@@ -46,8 +46,8 @@ Big one-off events only, announced well in advance (conferences, design weeks, n
 | `cost` | Option: Free, Paid, Mixed | `string` list | The Cost fact shows only the option for now (Roy, 2026-12-06). A plain-text price line ("$350 · students $90") is parked for later. |
 | `format` | Option: In person, Online, Hybrid | `string` list | |
 | `ticketUrl` | Link | `url` | Registration or tickets |
-| `venue` | Reference → Place | `reference` → `place` | Optional; plain-text fallback below |
-| `venueText` | Plain text | `string` | For venues not worth a Place entry |
+| `venue` | Reference → Place | `reference` → `place` | Optional. Built 2026-12-22: when set, the Venue card links to the Place page |
+| `venueText` | Plain text | `string` | Titled "Venue (text)". For venues not worth a Place entry; ignored when `venue` is set. Queries return `venueName` = the Place's name, else this |
 | `organizerGroup` | Reference → Group | `reference` → `group` | Optional |
 | `organizerCompany` | Reference → Company | `reference` → `company` | Optional. Two fields in Webflow because a reference points at one collection; in Sanity this can be one `organizer` reference to either type. |
 
@@ -66,8 +66,8 @@ Recurring meetups, talk series and communities.
 | `format` | Option: In person, Online, Hybrid | `string` list | Shared field |
 | `calendarFeedUrl` | Link | `url` (http, https, webcal) | Public `.ics` feed. The site reads the next meetup from it hourly, and "Subscribe to calendar" links to it (decision 0008). Empty if none |
 | `joinUrl` | Link | `url` | Slack/Discord invite, Luma or Meetup page: the "Join the group" button |
-| `usualPlaceText` | Plain text | `string` | Built 2026-12-19, titled "Usually meets". Stands in for `usualPlace` until Places exist, as `venueText` does on Event |
-| `usualPlace` | Reference → Place | `reference` → `place` | Not built yet: added with Places |
+| `usualPlaceText` | Plain text | `string` | Built 2026-12-19, now titled "Usually meets (text)". Fallback for places without a Place entry, as `venueText` is on Event; queries return `usualPlaceName` |
+| `usualPlace` | Reference → Place | `reference` → `place` | Built 2026-12-22, titled "Usually meets". When set, the card links to the Place page |
 
 **Built in Sanity on 2026-12-19** (`studio/schemaTypes/documents/group.ts`). Event gained `organizer`, a reference to a Group (Company joins it later): one field in Sanity instead of Webflow's two.
 
@@ -85,6 +85,8 @@ Coworking, maker spaces, laptop-friendly cafés and venues.
 | `laptopFriendly` | Switch | `boolean` | |
 | `hostsEvents` | Switch | `boolean` | |
 | `nearestTransit` | Plain text | `string` | e.g. "16th St Mission BART, 4 min walk" |
+
+**Built in Sanity on 2026-12-22** (`studio/schemaTypes/documents/place.ts`) with the shared fields (`name`, `slug`, `summary`, `image`, `description`, `area`, `topics`, `website`, `featured`, `lastChecked`, `sourceNote`). `kind` is required; `location` is entered as two numbers, with a tip on copying them from Google Maps. The place page shows a map when `location` is set (decision 0009), and "More like this" lists the three nearest places by distance (GROQ `geo::distance`). Six sample places exist for building the pages; their summaries start "Sample place." and they are deleted before launch.
 
 ## Company
 
@@ -132,7 +134,7 @@ Each collection is grouped the way its readers think about it, not all the same 
 |---|---|
 | Event | Time: This week, This month, Later (fallback: sorted by date with the month on each row) |
 | Group | `kind`, always shown as headings, as in Roy's Figma (2026-12-19); within a kind, soonest next meetup first |
-| Place | `area` |
+| Place | `area`, always shown as headings (built 2026-12-22): areas in schema order, featured first then A–Z, places with no area last under "Elsewhere". Phones get `kind` chips above the list |
 | Company | None (A–Z) |
 | Resource | `kind` |
 

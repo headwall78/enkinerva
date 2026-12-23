@@ -17,7 +17,7 @@ I designed it in Figma and built it as a Next.js site, with Sanity for content a
 | **What** | A content site with a design system behind it: Figma → Next.js, with Webflow for tokens, Sanity for content, Vercel for hosting |
 | **My role** | Product idea, creative direction and every visual decision; directing and reviewing an AI-assisted build |
 | **Stack** | Figma · Webflow (Client-First) · Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · Sanity · Vercel |
-| **Live now** | Home page, events list, event pages with "Add to calendar", desktop and mobile layouts |
+| **Live now** | Home page; events, groups and places, each with a list and detail pages; desktop and mobile layouts |
 | **Built** | December 2026, and ongoing |
 
 ## What to look at
@@ -80,7 +80,7 @@ Those are structural limits, not one-off bugs, so I switched to building from Fi
 
 Content lives in Sanity, a headless CMS. Editors fill in structured fields and the site decides how they look.
 
-- **One document type per kind of content** (Event, Group and Topic so far; Place, Company and Resource are modelled in the [data model](docs/data-model.md)), with references between them: a topic is written once and linked from every entry that has it, and an event names the group that organizes it.
+- **One document type per kind of content** (Event, Group, Place and Topic so far; Company and Resource are modelled in the [data model](docs/data-model.md)), with references between them: a topic is written once and linked from every entry that has it, an event names the group that organizes it and the place it happens at, and a group names where it usually meets. A plain-text field stays as a fallback for venues not worth their own entry.
 - **Fields written for editors:** each one says what it does on the site ("Lists sort by this", "The event drops off the list once this has passed"), and the form is split into Content, Details and Internal tabs. Internal fields such as source notes never reach the site.
 - **Publish and it's live:** the site listens for published changes and refreshes the affected pages in seconds, with no rebuild or deploy.
 - **Typed from the queries:** TypeGen reads the site's GROQ queries and writes TypeScript types, so the pages and the schema can't silently drift apart.
@@ -94,8 +94,9 @@ Content lives in Sanity, a headless CMS. Editors fill in structured fields and t
 - **Time zones handled deliberately:** events are grouped by week and month in Bay Area time, wherever the visitor is, with unit tests for edge cases such as Sunday 11pm and New Year's Eve.
 - **Add to calendar:** each event has a standards-compliant `.ics` file (RFC 5545), prerendered with its page.
 - **Next meetups from real calendars:** each group's public calendar feed is read on the server with ical.js, which handles repeating rules, skipped, moved and cancelled dates. The result is cached hourly, so visitors get the date in the first paint and a broken feed only hides one date ([decision 0008](docs/decisions/0008-calendar-feeds.md)). Tested with sample feeds, written before the code.
+- **Maps that cost nothing until you need them:** place pages show the Figma map tile first, then load MapLibre and free OpenStreetMap tiles only when the map nears the screen, recoloured at runtime from the site's tokens by a small tested function. No other page downloads it, and if the map fails the tile and directions link remain ([decision 0009](docs/decisions/0009-place-map.md)). "More like this" on a place lists the nearest places, ranked by distance in the GROQ query.
 - **Accessibility built in:** semantic landmarks, `aria-current` and `aria-expanded` on navigation and collapsible groups, visible labels on the navigation icons, contrast ratios checked and recorded for both modes, and iPhone safe areas respected on mobile.
-- **SEO basics:** a title and description on every page, event metadata pulled from the CMS, and clean URLs (`/events/<slug>`).
+- **SEO basics:** a title and description on every page, event metadata pulled from the CMS, and clean URLs (`/events/<slug>`, `/groups/<slug>`, `/places/<slug>`).
 
 ## Decisions, written down
 
@@ -111,6 +112,7 @@ Each structural choice has a short record: the context, what was decided, why, a
 | [0006](docs/decisions/0006-token-generator.md) | Code tokens from one JSON file and a small generator |
 | [0007](docs/decisions/0007-standalone-studio.md) | Sanity Studio as its own app in the same repo |
 | [0008](docs/decisions/0008-calendar-feeds.md) | A group's next meetup comes from its public calendar feed |
+| [0009](docs/decisions/0009-place-map.md) | Place pages get a real map, loaded only when it's needed |
 
 ## How this was built
 
@@ -124,9 +126,9 @@ That way of working is the point: deciding what good looks like, writing it down
 
 ## Status and next steps
 
-- **Live:** home page; events list (grouped by month on desktop, by week on mobile, with search and kind filters), event pages and Add to calendar; groups list (grouped by kind, with search), group pages, and each group's next meetup read from its own calendar feed; a This week panel with what's on and who's meeting.
-- **Placeholders:** the hero images and patterns marked "placeholder", and the test events currently in the CMS.
-- **Next:** Places, Companies and Resources collections; site-wide search; filters; real photography.
+- **Live:** home page; events list (grouped by month on desktop, by week on mobile, with search and kind filters), event pages and Add to calendar; groups list (grouped by kind, with search), group pages, and each group's next meetup read from its own calendar feed; places list (grouped by area, with search and kind chips on mobile) and place pages with a map, directions, and the events and groups that meet there; event and group pages link to their place; a This week panel with what's on and who's meeting.
+- **Placeholders:** the hero images and patterns marked "placeholder", and the sample events, groups and places currently in the CMS.
+- **Next:** Companies and Resources collections; site-wide search; filters; real photography.
 
 ## Run it locally
 
