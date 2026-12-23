@@ -3,8 +3,8 @@ import {CalendarIcon} from '@sanity/icons/Calendar'
 import {areaOptions, sharedFields, sharedGroups} from '../shared/shared-fields'
 
 // Big one-off events, announced well in advance (docs/data-model.md, "Event").
-// Not yet here: `venue` (→ place), added when Places exist; until then `venueText` holds
-// the venue. `organizer` points to a Group for now; Company is added when it exists.
+// `venue` points to a Place; `venueText` stays for venues without their own entry.
+// `organizer` points to a Group for now; Company is added when it exists.
 export const event = defineType({
   name: 'event',
   type: 'document',
@@ -52,11 +52,20 @@ export const event = defineType({
     }),
 
     defineField({
+      name: 'venue',
+      type: 'reference',
+      group: 'content',
+      description: 'The place it happens, if the place has its own entry. Links the event to the place page.',
+      to: [{type: 'place'}],
+    }),
+
+    defineField({
       name: 'venueText',
-      title: 'Venue',
+      title: 'Venue (text)',
       type: 'string',
       group: 'content',
-      description: 'Venue name, e.g. "Yerba Buena Center".',
+      description:
+        'Venue name when it has no place entry, e.g. "Yerba Buena Center". Ignored when Venue is set.',
     }),
 
     sharedFields.image,

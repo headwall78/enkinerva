@@ -47,6 +47,13 @@ export type Slug = {
   source?: string;
 };
 
+export type PlaceReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "place";
+};
+
 export type GroupReference = {
   _ref: string;
   _type: "reference";
@@ -79,6 +86,7 @@ export type Event = {
     | "exhibition";
   startDate?: string;
   endDate?: string;
+  venue?: PlaceReference;
   venueText?: string;
   image?: Image1;
   description?: Array<{
@@ -139,6 +147,7 @@ export type Group = {
     | "yearly"
     | "irregular"
     | "always-on";
+  usualPlace?: PlaceReference;
   usualPlaceText?: string;
   image?: Image1;
   description?: Array<{
@@ -176,6 +185,54 @@ export type Group = {
   sourceNote?: string;
 };
 
+export type Place = {
+  _id: string;
+  _type: "place";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  slug?: Slug;
+  summary?: string;
+  kind?: "coworking" | "maker-space" | "cafe" | "event-venue" | "library";
+  neighborhood?: string;
+  address?: string;
+  location?: Geopoint;
+  image?: Image1;
+  description?: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "blockquote";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }>;
+  cost?: "free" | "day-pass" | "membership" | "buy-something";
+  laptopFriendly?: boolean;
+  hostsEvents?: boolean;
+  nearestTransit?: string;
+  area?: "sf" | "east-bay" | "peninsula" | "south-bay" | "north-bay" | "online";
+  topics?: Array<
+    {
+      _key: string;
+    } & TopicReference
+  >;
+  website?: string;
+  featured?: boolean;
+  lastChecked?: string;
+  sourceNote?: string;
+};
+
 export type SanityImageCrop = {
   _type: "sanity.imageCrop";
   top?: number;
@@ -190,6 +247,13 @@ export type SanityImageHotspot = {
   y?: number;
   height?: number;
   width?: number;
+};
+
+export type Geopoint = {
+  _type: "geopoint";
+  lat?: number;
+  lng?: number;
+  alt?: number;
 };
 
 export type SanityReleaseMetadata = {
@@ -320,24 +384,20 @@ export type SanityImageAsset = {
   source?: SanityAssetSourceData;
 };
 
-export type Geopoint = {
-  _type: "geopoint";
-  lat?: number;
-  lng?: number;
-  alt?: number;
-};
-
 export type AllSanitySchemaTypes =
   | SanityImageAssetReference
   | Image1
   | Topic
   | Slug
+  | PlaceReference
   | GroupReference
   | TopicReference
   | Event
   | Group
+  | Place
   | SanityImageCrop
   | SanityImageHotspot
+  | Geopoint
   | SanityReleaseMetadata
   | SystemRelease
   | SanityImagePaletteSwatch
@@ -346,8 +406,7 @@ export type AllSanitySchemaTypes =
   | SanityImageMetadata
   | SanityFileAsset
   | SanityAssetSourceData
-  | SanityImageAsset
-  | Geopoint;
+  | SanityImageAsset;
 
 // Source: ../src/sanity/queries.ts
 // Variable: HOME_EVENTS_QUERY

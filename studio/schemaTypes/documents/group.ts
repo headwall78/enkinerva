@@ -3,8 +3,8 @@ import {UsersIcon} from '@sanity/icons/Users'
 import {areaOptions, sharedFields, sharedGroups} from '../shared/shared-fields'
 
 // Recurring meetups, talk series and communities (docs/data-model.md, "Group";
-// plan docs/plans/2026-12-19-groups.md). Not yet here: `usualPlace` (→ place), added when
-// Places exist; until then `usualPlaceText` holds where the group usually meets.
+// plan docs/plans/2026-12-19-groups.md). `usualPlace` points to a Place; `usualPlaceText`
+// stays for places without their own entry.
 
 export const groupKindOptions = [
   {title: 'Meetup', value: 'meetup'},
@@ -52,11 +52,21 @@ export const group = defineType({
     }),
 
     defineField({
-      name: 'usualPlaceText',
+      name: 'usualPlace',
       title: 'Usually meets',
+      type: 'reference',
+      group: 'content',
+      description: 'Where it usually meets, if the place has its own entry. Links the group to the place page.',
+      to: [{type: 'place'}],
+    }),
+
+    defineField({
+      name: 'usualPlaceText',
+      title: 'Usually meets (text)',
       type: 'string',
       group: 'content',
-      description: 'Where it usually meets, e.g. "Fort Mason Center". Leave empty for online groups.',
+      description:
+        'Place name when it has no place entry, e.g. "Fort Mason Center". Ignored when Usually meets is set. Leave both empty for online groups.',
     }),
 
     sharedFields.image,
