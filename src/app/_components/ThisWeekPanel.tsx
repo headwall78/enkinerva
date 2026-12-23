@@ -63,7 +63,7 @@ export function ThisWeekPanel({ events, now, path, groups }: ThisWeekPanelProps)
                 name={event.name}
                 dateTop={event.startDate ? monthShort(event.startDate) : "—"}
                 dateMain={event.startDate ? dayOfMonth(event.startDate) : "—"}
-                meta={joinMeta(kindLabel(event.kind), event.venueText, costLabel(event.cost))}
+                meta={joinMeta(kindLabel(event.kind), event.venueName, costLabel(event.cost))}
               />
             ))}
           </div>
@@ -86,7 +86,7 @@ export function ThisWeekPanel({ events, now, path, groups }: ThisWeekPanelProps)
                   dateMain={date.main}
                   meta={joinMeta(
                     next.allDay ? "All day" : timeOfDay(next.start),
-                    group.usualPlaceText ?? areaLabel(group.area),
+                    group.usualPlaceName ?? areaLabel(group.area),
                     costLabel(group.cost),
                   )}
                 />

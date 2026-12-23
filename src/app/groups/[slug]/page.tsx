@@ -109,7 +109,7 @@ async function GroupDetail({ params }: Pick<PageProps<"/groups/[slug]">, "params
           <Fact label="Format" value={formatLabel(group.format)} />
           <Fact label="Cost" value={costLabel(group.cost)} />
           <Fact label="Angle" value={angleLabel(group.angle)} />
-          <Fact label="Usually meets" value={group.usualPlaceText} />
+          <Fact label="Usually meets" value={group.usualPlaceName} />
           <Fact label="Area" value={areaLabel(group.area)} />
           <Fact label="Last checked" value={calendarDate(group.lastChecked)} tone="peach" />
         </FactsGrid>
@@ -166,15 +166,20 @@ async function GroupDetail({ params }: Pick<PageProps<"/groups/[slug]">, "params
           </section>
         )}
 
-        {(group.usualPlaceText || upcoming || topics.length > 0) && (
+        {(group.usualPlaceName || upcoming || topics.length > 0) && (
           <section className="flex flex-col gap-small border-t-default border-border-primary pt-small">
             <SectionHeader title="Where and who" />
             <div className="grid grid-cols-1 gap-small md:grid-cols-3">
-              {group.usualPlaceText && (
+              {group.usualPlaceName && (
                 <Card
                   eyebrow="Usually meets at / Place"
-                  title={group.usualPlaceText}
-                  meta={unlessSame(areaLabel(group.area), group.usualPlaceText)}
+                  title={group.usualPlaceName}
+                  href={group.usualPlace?.slug ? `/places/${group.usualPlace.slug}` : undefined}
+                  meta={
+                    group.usualPlace
+                      ? joinMeta(group.usualPlace.neighborhood, areaLabel(group.area))
+                      : unlessSame(areaLabel(group.area), group.usualPlaceName)
+                  }
                   surface="deep-teal"
                 />
               )}
@@ -212,7 +217,7 @@ async function GroupDetail({ params }: Pick<PageProps<"/groups/[slug]">, "params
                   name={item.name}
                   meta={joinMeta(
                     frequencyLabel(item.frequency),
-                    item.usualPlaceText ?? areaLabel(item.area),
+                    item.usualPlaceName ?? areaLabel(item.area),
                     costLabel(item.cost),
                   )}
                   href={`/groups/${item.slug}`}

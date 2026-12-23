@@ -93,7 +93,7 @@ export function GroupsList({ groups, variant, selectedSlug }: GroupsListProps) {
             <ul id={rowsId} hidden={!open}>
               {kind.items.map((group) => {
                 const date = meetupDate(group.next);
-                const where = group.usualPlaceText ?? areaLabel(group.area);
+                const where = group.usualPlaceName ?? areaLabel(group.area);
                 return (
                   <li key={group._id}>
                     <ListRow

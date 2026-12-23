@@ -1,5 +1,10 @@
 import { defineQuery } from "next-sanity";
 
+// Venues and usual places: `venueName` / `usualPlaceName` is the linked Place's name, or the
+// plain-text fallback when there's no Place (decided in docs/plans/2026-12-19-places.md), so
+// lists and cards never need to know which one it was. Detail pages also get the Place itself
+// (`venue`, `usualPlace`) to link to it.
+
 // Query names must be unique across the app: TypeGen names the result type after them
 // (HOME_EVENTS_QUERY -> HOME_EVENTS_QUERY_RESULT in sanity.types.ts).
 
@@ -15,7 +20,7 @@ export const HOME_EVENTS_QUERY = defineQuery(`{
       "slug": slug.current,
       startDate,
       endDate,
-      venueText,
+      "venueName": coalesce(venue->name, venueText),
       area,
       cost,
       kind
@@ -36,7 +41,7 @@ export const EVENTS_LIST_QUERY = defineQuery(`
       summary,
       kind,
       startDate,
-      venueText,
+      "venueName": coalesce(venue->name, venueText),
       area,
       angle,
       cost
@@ -61,7 +66,7 @@ export const EVENT_DETAIL_QUERY = defineQuery(`
     kind,
     startDate,
     endDate,
-    venueText,
+    "venueName": coalesce(venue->name, venueText),
     area,
     cost,
     angle,
@@ -72,6 +77,7 @@ export const EVENT_DETAIL_QUERY = defineQuery(`
     description,
     image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },
     "topics": topics[]->{ _id, name, "slug": slug.current },
+    "venue": venue->{ name, "slug": slug.current, neighborhood, address },
     "organizer": organizer->{ name, "slug": slug.current },
     "related": *[
       _type == "event" && _id != ^._id && defined(slug.current)
@@ -81,7 +87,7 @@ export const EVENT_DETAIL_QUERY = defineQuery(`
       name,
       "slug": slug.current,
       startDate,
-      venueText,
+      "venueName": coalesce(venue->name, venueText),
       area,
       cost,
       kind
@@ -106,7 +112,7 @@ export const GROUPS_LIST_QUERY = defineQuery(`
     summary,
     kind,
     frequency,
-    usualPlaceText,
+    "usualPlaceName": coalesce(usualPlace->name, usualPlaceText),
     area,
     angle,
     cost,
@@ -128,7 +134,7 @@ export const GROUP_DETAIL_QUERY = defineQuery(`
     summary,
     kind,
     frequency,
-    usualPlaceText,
+    "usualPlaceName": coalesce(usualPlace->name, usualPlaceText),
     area,
     angle,
     cost,
@@ -139,6 +145,7 @@ export const GROUP_DETAIL_QUERY = defineQuery(`
     lastChecked,
     description,
     image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },
+    "usualPlace": usualPlace->{ name, "slug": slug.current, neighborhood },
     "topics": topics[]->{ _id, name, "slug": slug.current },
     "upcoming": *[
       _type == "event" && organizer._ref == ^._id && defined(slug.current)
@@ -146,7 +153,7 @@ export const GROUP_DETAIL_QUERY = defineQuery(`
     ] | order(startDate asc) [0] { _id, name, "slug": slug.current, startDate, endDate },
     "related": *[_type == "group" && _id != ^._id && defined(slug.current)]
       | order(count((topics[]._ref)[@ in ^.^.topics[]._ref]) desc, select(kind == ^.kind => 1, 0) desc, name asc)
-      [0...3] { _id, name, "slug": slug.current, kind, frequency, usualPlaceText, area, cost }
+      [0...3] { _id, name, "slug": slug.current, kind, frequency, "usualPlaceName": coalesce(usualPlace->name, usualPlaceText), area, cost }
   }
 `);
 

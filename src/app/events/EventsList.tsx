@@ -146,8 +146,8 @@ export function EventsList({ events, now, variant, selectedSlug }: EventsListPro
                     dateMain={event.startDate ? dayOfMonth(event.startDate) : "—"}
                     meta={
                       isColumn
-                        ? joinMeta(event.venueText, areaLabel(event.area))
-                        : joinMeta(kindLabel(event.kind), event.venueText, angleLabel(event.angle))
+                        ? joinMeta(event.venueName, areaLabel(event.area))
+                        : joinMeta(kindLabel(event.kind), event.venueName, angleLabel(event.angle))
                     }
                     tag={angleLabel(event.angle)}
                     size={isColumn ? "desktop" : "mobile"}

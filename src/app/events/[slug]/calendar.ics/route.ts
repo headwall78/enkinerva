@@ -28,7 +28,11 @@ async function getCalendarFile(slug: Promise<string>) {
     title: event.name,
     start: event.startDate,
     end: event.endDate,
-    location: joinMeta(event.venueText, areaLabel(event.area)),
+    // A linked Place gives a street address, which calendar apps can map; commas, not the
+    // site's " · ", because that's how apps parse an address. Otherwise name plus area.
+    location: event.venue?.address
+      ? [event.venueName, event.venue.address].filter(Boolean).join(", ")
+      : joinMeta(event.venueName, areaLabel(event.area)),
     description: [event.summary, pageUrl].filter(Boolean).join("\n\n"),
     url: pageUrl,
     stamp: new Date(),

@@ -113,7 +113,7 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
             it (Company joins when it exists); empty shows the hairline tile. */}
         <FactsGrid>
           <Fact label="Date" value={dateRange(event.startDate, event.endDate)} tone="alternate" />
-          <Fact label="Where" value={event.venueText} />
+          <Fact label="Where" value={event.venueName} />
           <Fact label="Cost" value={costLabel(event.cost)} />
           <Fact label="Angle" value={angleLabel(event.angle)} />
           <Fact label="Format" value={formatLabel(event.format)} />
@@ -159,15 +159,20 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
           </section>
         )}
 
-        {(event.venueText || topics.length > 0) && (
+        {(event.venueName || topics.length > 0) && (
           <section className="flex flex-col gap-small border-t-default border-border-primary pt-small">
             <SectionHeader title="Where and who" />
             <div className="grid grid-cols-1 gap-small md:grid-cols-3">
-              {event.venueText && (
+              {event.venueName && (
                 <Card
                   eyebrow="Venue / Place"
-                  title={event.venueText}
-                  meta={unlessSame(areaLabel(event.area), event.venueText)}
+                  title={event.venueName}
+                  href={event.venue?.slug ? `/places/${event.venue.slug}` : undefined}
+                  meta={
+                    event.venue
+                      ? joinMeta(event.venue.neighborhood, areaLabel(event.area))
+                      : unlessSame(areaLabel(event.area), event.venueName)
+                  }
                   surface="deep-teal"
                 />
               )}
@@ -195,7 +200,7 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
                     name={item.name}
                     meta={joinMeta(
                       kindLabel(item.kind),
-                      item.venueText ?? areaLabel(item.area),
+                      item.venueName ?? areaLabel(item.area),
                       costLabel(item.cost),
                     )}
                     href={`/events/${item.slug}`}

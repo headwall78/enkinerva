@@ -80,7 +80,7 @@ async function HeroLab() {
           <HeroNextUp
             date={shortDate(nextUp.startDate)}
             title={nextUp.name}
-            meta={joinMeta(nextUp.venueText, areaLabel(nextUp.area))}
+            meta={joinMeta(nextUp.venueName, areaLabel(nextUp.area))}
             href={`/events/${nextUp.slug}`}
           />
         ) : (
@@ -133,7 +133,7 @@ async function ComingUp() {
                 name={event.name}
                 meta={joinMeta(
                   timeOfDay(event.startDate),
-                  event.venueText ?? areaLabel(event.area),
+                  event.venueName ?? areaLabel(event.area),
                   costLabel(event.cost),
                 )}
                 href={`/events/${event.slug}`}
