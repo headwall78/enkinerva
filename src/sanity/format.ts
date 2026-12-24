@@ -495,3 +495,45 @@ export function companyMatches(company: Searchable, needle: string): boolean {
     (text) => text?.toLowerCase().includes(needle),
   );
 }
+
+// The five public signals, sizes and work styles (studio/schemaTypes/documents/company.ts).
+const companySignals: Record<string, string> = {
+  hires: "Hires for these roles",
+  publishes: "Publishes talks or writing",
+  "open-source": "Open-source design work",
+  "notable-site": "Notable site",
+  "hosts-events": "Hosts or sponsors events",
+};
+
+const companySizes: Record<string, string> = {
+  "1-10": "1–10",
+  "11-50": "11–50",
+  "51-200": "51–200",
+  "201-1000": "201–1000",
+  "1000-plus": "1000+",
+};
+
+const companyWorkStyles: Record<string, string> = {
+  "on-site": "On site",
+  hybrid: "Hybrid",
+  "remote-friendly": "Remote friendly",
+};
+
+export function companySignalLabel(value: string | null | undefined): string | undefined {
+  return value ? (companySignals[value] ?? value) : undefined;
+}
+
+export function companySizeLabel(value: string | null | undefined): string | undefined {
+  return value ? (companySizes[value] ?? value) : undefined;
+}
+
+export function companyWorkStyleLabel(value: string | null | undefined): string | undefined {
+  return value ? (companyWorkStyles[value] ?? value) : undefined;
+}
+
+/** How many of the five signals a company shows: "3 of 5" (Figma Facts and Signals header). */
+export function companySignalsCount(signals: string[] | null | undefined): string | undefined {
+  return signals && signals.length > 0
+    ? `${signals.length} of ${Object.keys(companySignals).length}`
+    : undefined;
+}

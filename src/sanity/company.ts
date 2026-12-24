@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 import { sanityFetch } from "./live";
-import { COMPANIES_LIST_QUERY } from "./queries";
+import { COMPANIES_LIST_QUERY, COMPANY_DETAIL_QUERY, COMPANY_SLUGS_QUERY } from "./queries";
 import type { COMPANIES_LIST_QUERY_RESULT } from "./sanity.types";
 
 export type CompanyListItem = COMPANIES_LIST_QUERY_RESULT[number];
@@ -19,4 +19,33 @@ export async function getCompaniesList(): Promise<{ companies: CompanyListItem[]
     stega: false,
   });
   return { companies: data };
+}
+
+/**
+ * One company for /companies/[slug], or null when no published company has that slug. Cached
+ * like the other detail pages: a publish clears it, and cacheLife("hours") moves its hosted
+ * events on.
+ */
+export async function getCompany(slug: string) {
+  "use cache";
+  cacheLife("hours");
+
+  const { data } = await sanityFetch({
+    query: COMPANY_DETAIL_QUERY,
+    params: { slug, now: new Date().toISOString() },
+    perspective: "published",
+    stega: false,
+  });
+  return data;
+}
+
+/** Slugs to prerender at build time. "use cache" for the same reason as getEventSlugs. */
+export async function getCompanySlugs() {
+  "use cache";
+  const { data } = await sanityFetch({
+    query: COMPANY_SLUGS_QUERY,
+    perspective: "published",
+    stega: false,
+  });
+  return data;
 }

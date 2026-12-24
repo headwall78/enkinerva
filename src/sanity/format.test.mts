@@ -8,6 +8,10 @@ import {
   companyKindLabel,
   companyKindShort,
   companyMatches,
+  companySignalLabel,
+  companySignalsCount,
+  companySizeLabel,
+  companyWorkStyleLabel,
   companyNumbers,
   costLabel,
   dateRange,
@@ -327,4 +331,15 @@ test("locationLine: neighborhood, area, either alone, or nothing", () => {
   assert.equal(locationLine(null, "east-bay"), "East Bay");
   assert.equal(locationLine("Mission", null), "Mission");
   assert.equal(locationLine(null, null), undefined);
+});
+
+test("company details: signal, size and work style labels; signals as N of 5", () => {
+  assert.equal(companySignalLabel("hires"), "Hires for these roles");
+  assert.equal(companySignalLabel("open-source"), "Open-source design work");
+  assert.equal(companySizeLabel("1000-plus"), "1000+");
+  assert.equal(companySizeLabel("11-50"), "11–50");
+  assert.equal(companyWorkStyleLabel("remote-friendly"), "Remote friendly");
+  assert.equal(companySignalsCount(["hires", "publishes", "notable-site"]), "3 of 5");
+  assert.equal(companySignalsCount(null), undefined);
+  assert.equal(companySignalsCount([]), undefined);
 });

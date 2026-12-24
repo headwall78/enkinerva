@@ -239,3 +239,54 @@ export const COMPANIES_LIST_QUERY = defineQuery(`
     "stack": siteStack[]->name
   }
 `);
+
+/**
+ * One company for /companies/[slug]. `events` are the upcoming events it organizes (Figma
+ * "Hosts or sponsors / Event"). `related` ranks other companies by how many site stack tools and
+ * topics they share, then A–Z ("More like this" means "builds the same way"; Roy, 2026-12-22).
+ * As in GROUP_DETAIL_QUERY, the counts reach the company with ^.^ inside the extra filter; the
+ * sum needs its brackets before desc, and coalesce keeps a missing list from making it null.
+ */
+export const COMPANY_DETAIL_QUERY = defineQuery(`
+  *[_type == "company" && slug.current == $slug][0] {
+    _id,
+    name,
+    "slug": slug.current,
+    summary,
+    kind,
+    whyListed,
+    neighborhood,
+    area,
+    size,
+    workStyle,
+    signals,
+    "stack": siteStack[]->name,
+    siteNotes,
+    careersUrl,
+    website,
+    lastChecked,
+    description,
+    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },
+    "topics": topics[]->{ _id, name, "slug": slug.current },
+    "events": *[
+      _type == "event" && organizer._ref == ^._id && defined(slug.current)
+      && coalesce(endDate, startDate) >= $now
+    ] | order(startDate asc) [0...3] {
+      _id, name, "slug": slug.current, startDate, endDate, "venueName": coalesce(venue->name, venueText)
+    },
+    "related": *[_type == "company" && _id != ^._id && defined(slug.current)]
+      | order(
+          (
+            coalesce(count((siteStack[]._ref)[@ in ^.^.siteStack[]._ref]), 0)
+            + coalesce(count((topics[]._ref)[@ in ^.^.topics[]._ref]), 0)
+          ) desc,
+          name asc
+        )
+      [0...3] { _id, name, "slug": slug.current, kind, neighborhood, area, size, workStyle }
+  }
+`);
+
+/** Every company slug, for generateStaticParams. */
+export const COMPANY_SLUGS_QUERY = defineQuery(`
+  *[_type == "company" && defined(slug.current)].slug.current
+`);
