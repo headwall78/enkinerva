@@ -17,7 +17,7 @@ I designed it in Figma and built it as a Next.js site, with Sanity for content a
 | **What** | A content site with a design system behind it: Figma → Next.js, with Webflow for tokens, Sanity for content, Vercel for hosting |
 | **My role** | Product idea, creative direction and every visual decision; directing and reviewing an AI-assisted build |
 | **Stack** | Figma · Webflow (Client-First) · Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · Sanity · Vercel |
-| **Live now** | Home page; events, groups and places, each with a list and detail pages; desktop and mobile layouts |
+| **Live now** | Home page; events, groups, places and companies, each with a list and detail pages; desktop and mobile layouts |
 | **Built** | December 2026, and ongoing |
 
 ## What to look at
@@ -80,7 +80,7 @@ Those are structural limits, not one-off bugs, so I switched to building from Fi
 
 Content lives in Sanity, a headless CMS. Editors fill in structured fields and the site decides how they look.
 
-- **One document type per kind of content** (Event, Group, Place and Topic so far; Company and Resource are modelled in the [data model](docs/data-model.md)), with references between them: a topic is written once and linked from every entry that has it, an event names the group that organizes it and the place it happens at, and a group names where it usually meets. A plain-text field stays as a fallback for venues not worth their own entry.
+- **One document type per kind of content** (Event, Group, Place, Company, Stack and Topic so far; Resource is modelled in the [data model](docs/data-model.md)), with references between them: a topic is written once and linked from every entry that has it, an event names the group or company that organizes it and the place it happens at, and a group names where it usually meets. A plain-text field stays as a fallback for venues not worth their own entry.
 - **Fields written for editors:** each one says what it does on the site ("Lists sort by this", "The event drops off the list once this has passed"), and the form is split into Content, Details and Internal tabs. Internal fields such as source notes never reach the site.
 - **Publish and it's live:** the site listens for published changes and refreshes the affected pages in seconds, with no rebuild or deploy.
 - **Typed from the queries:** TypeGen reads the site's GROQ queries and writes TypeScript types, so the pages and the schema can't silently drift apart.
@@ -126,9 +126,9 @@ That way of working is the point: deciding what good looks like, writing it down
 
 ## Status and next steps
 
-- **Live:** home page; events list (grouped by month on desktop, by week on mobile, with search and kind filters), event pages and Add to calendar; groups list (grouped by kind, with search), group pages, and each group's next meetup read from its own calendar feed; places list (grouped by area, with search and kind chips on mobile) and place pages with a map, directions, and the events and groups that meet there; event and group pages link to their place; a This week panel with what's on and who's meeting.
-- **Placeholders:** the hero images and patterns marked "placeholder", and the sample events, groups and places currently in the CMS.
-- **Next:** Companies and Resources collections; site-wide search; filters; real photography.
+- **Live:** home page; events list (grouped by month on desktop, by week on mobile, with search and kind filters), event pages and Add to calendar; groups list (grouped by kind, with search), group pages, and each group's next meetup read from its own calendar feed; places list (grouped by area, with search and kind chips on mobile) and place pages with a map, directions, and the events and groups that meet there; companies list (A–Z, with search across site stacks) and company pages with why each is listed, its public signals and companies that build the same way; event and group pages link to their place, and event pages to the group or company that runs them; a This week panel with what's on and who's meeting.
+- **Placeholders:** the hero images and patterns marked "placeholder", and the sample events, groups, places and companies currently in the CMS.
+- **Next:** Resources collection; site-wide search; filters; real photography.
 
 ## Run it locally
 

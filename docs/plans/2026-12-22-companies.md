@@ -1,6 +1,6 @@
 # Plan: Companies collection
 
-*2026-12-22. Status: Roy took all three recommendations (2026-12-22). Steps 1–5 done (2026-12-23).*
+*2026-12-22. Status: Roy took all three recommendations (2026-12-22). All six steps done (2026-12-23).*
 
 ## Goal
 
@@ -56,7 +56,7 @@ Not built (same as the other collections): the Filters button and Report a chang
 3. ✅ **Companies list and `/companies`.** A–Z rows, search (name, summary, why listed, neighborhood, stack), mobile kind chips, Companies enabled in the navigation. *Check:* tests for any new helpers; screenshots.
 4. ✅ **Company page.** Facts, Callout, buttons, signals, Where and who, More like this. *Check:* screenshots at 390 and 1440.
 5. ✅ **Organizer on event pages** shows a company when it hosts; the event page and This week still read right. *Check:* screenshots.
-6. **Close out.** Data model (Company built; Signal as a list; `neighborhood`; In-house if chosen), process log, README. Full checks.
+6. ✅ **Close out.** Data model (Company built; Signal as a list; `neighborhood`; In-house if chosen), process log, README. Full checks.
 
 ## Checks (definition of done)
 

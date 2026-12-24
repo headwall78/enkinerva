@@ -8,7 +8,7 @@
 Event ──venue──────────▶ Place ◀──usual place── Group
   ├──organizer──▶ Group
   └──organizer──▶ Company ──site stack──▶ Stack
-                     └──signals──▶ Signal
+                     └──signals (a fixed list of five)
 
 Event, Group, Place, Company ──topics──▶ Topic
 ```
@@ -49,7 +49,7 @@ Big one-off events only, announced well in advance (conferences, design weeks, n
 | `venue` | Reference → Place | `reference` → `place` | Optional. Built 2026-12-22: when set, the Venue card links to the Place page |
 | `venueText` | Plain text | `string` | Titled "Venue (text)". For venues not worth a Place entry; ignored when `venue` is set. Queries return `venueName` = the Place's name, else this |
 | `organizerGroup` | Reference → Group | `reference` → `group` | Optional |
-| `organizerCompany` | Reference → Company | `reference` → `company` | Optional. Two fields in Webflow because a reference points at one collection; in Sanity this can be one `organizer` reference to either type. |
+| `organizerCompany` | Reference → Company | `reference` → `company` | Optional. Two fields in Webflow because a reference points at one collection; in Sanity it is one `organizer` reference to either type (built 2026-12-23). The event page's "Organized by" card links to the group or company. |
 
 **Past events:** Webflow collection lists can filter by date ("start date is in the future"), so finished events drop off the explorer without manual work and stay reachable on an archive list. In Next.js the same filter is part of the query.
 
@@ -69,7 +69,7 @@ Recurring meetups, talk series and communities.
 | `usualPlaceText` | Plain text | `string` | Built 2026-12-19, now titled "Usually meets (text)". Fallback for places without a Place entry, as `venueText` is on Event; queries return `usualPlaceName` |
 | `usualPlace` | Reference → Place | `reference` → `place` | Built 2026-12-22, titled "Usually meets". When set, the card links to the Place page |
 
-**Built in Sanity on 2026-12-19** (`studio/schemaTypes/documents/group.ts`). Event gained `organizer`, a reference to a Group (Company joins it later): one field in Sanity instead of Webflow's two.
+**Built in Sanity on 2026-12-19** (`studio/schemaTypes/documents/group.ts`). Event gained `organizer`, a reference to a Group (Company joined it on 2026-12-23): one field in Sanity instead of Webflow's two.
 
 ## Place
 
@@ -94,22 +94,25 @@ Bay Area companies where design engineering visibly happens. Listing rules are i
 
 | Field | Webflow type | Sanity type | Notes |
 |---|---|---|---|
-| `kind` | Option: Product company, Agency or studio, Startup, Nonprofit | `string` list | Subcategory in the explorer tree |
+| `kind` | Option: Product company, Agency or studio, In-house team, Startup, Nonprofit | `string` list, required | Subcategory in the explorer tree. In-house team (a brand or marketing team inside a bigger company) added 2026-12-22, from Roy's Figma rows |
 | `whyListed` | Plain text, required, max ~140 chars | `string` (required) | The curator's one-line reason. Shown prominently. |
-| `signals` | Multi-reference → Signal | `array` of `reference` → `signal` | At least one required: Hires for these roles, Publishes talks or writing, Open-source design work, Notable site, Hosts or sponsors events. Filterable ("hiring design engineers"). |
+| `signals` | Multi-reference → Signal | `array` of `string` from a fixed list | At least one required: Hires for these roles, Publishes talks or writing, Open-source design work, Notable site, Hosts or sponsors events. Filterable ("hiring design engineers"). In Sanity a plain list, not a reference (see Signal below). |
 | `siteStack` | Multi-reference → Stack | `array` of `reference` → `stack` | Webflow, Next.js, Framer, Astro… Multi-select, so it needs its own small collection in Webflow (option fields allow only one value). |
 | `size` | Option: 1–10, 11–50, 51–200, 201–1000, 1000+ | `string` list | |
 | `workStyle` | Option: On site, Hybrid, Remote friendly | `string` list | |
 | `careersUrl` | Link | `url` | Link out only; no job listings on this site |
 | `siteNotes` | Plain text | `string` | One line on what's notable about their site |
+| `neighborhood` | Plain text | `string` | Added 2026-12-22 from Roy's Figma list rows ("Product · SoMa, San Francisco") |
+
+**Built in Sanity on 2026-12-23** (`studio/schemaTypes/documents/company.ts`, `stack.ts`) with the shared fields. The company page shows `whyListed` in a Callout, the signals as "N of 5", and "More like this" ranked by shared site stack and topics, then A–Z (Roy, 2026-12-22). Six made-up sample companies exist for building the pages; their summaries start "Sample company." and they are deleted before launch. Never list a real company as a sample: a listing reads as an endorsement.
 
 ## Taxonomy collections
 
 | Collection | Fields | Used by |
 |---|---|---|
 | **Topic** | `name`, `slug`, `color` (optional) | Event, Group, Place, Company, Resource |
-| **Stack** | `name`, `slug`, `website` | Company (`siteStack`), Resource (`worksWith`) |
-| **Signal** | `name`, `slug`, `description` | Company (`signals`). A fixed list of five, kept as a collection only because Webflow option fields are single-choice. |
+| **Stack** | `name`, `slug`, `website` | Company (`siteStack`), Resource (`worksWith`). Built 2026-12-23 |
+| **Signal** | `name`, `slug`, `description` | Company (`signals`). A fixed list of five, kept as a collection only because Webflow option fields are single-choice. **Not a document type in Sanity** (2026-12-22): Sanity stores several values from a fixed list directly, so the five wordings live in the schema and there is nothing to manage. |
 
 ## Resource
 
@@ -135,7 +138,7 @@ Each collection is grouped the way its readers think about it, not all the same 
 | Event | Time: This week, This month, Later (fallback: sorted by date with the month on each row) |
 | Group | `kind`, always shown as headings, as in Roy's Figma (2026-12-19); within a kind, soonest next meetup first |
 | Place | `area`, always shown as headings (built 2026-12-22): areas in schema order, featured first then A–Z, places with no area last under "Elsewhere". Phones get `kind` chips above the list |
-| Company | None (A–Z) |
+| Company | None (A–Z), built 2026-12-23. Phones get `kind` chips above the list |
 | Resource | `kind` |
 
 ## Search filters per collection
