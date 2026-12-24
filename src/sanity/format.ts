@@ -367,7 +367,18 @@ export function placeCostLabel(value: string | null | undefined): string | undef
   return value ? (placeCostLabels[value] ?? value) : undefined;
 }
 
-type Placed = { _id: string; name: string | null; area: string | null; featured: boolean | null };
+type Featured = { _id: string; name: string | null; featured: boolean | null };
+type Placed = Featured & { area: string | null };
+
+/** Sorts featured entries first, then A–Z. */
+function featuredThenName(a: Featured, b: Featured): number {
+  return Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || (a.name ?? "").localeCompare(b.name ?? "");
+}
+
+/** "01", "02"... for entries in the order given, by _id: the Date box number in undated lists. */
+function runningNumbers(ordered: Array<{ _id: string }>): Map<string, string> {
+  return new Map(ordered.map((item, index) => [item._id, String(index + 1).padStart(2, "0")]));
+}
 
 /**
  * Places in the list column, by area (docs/data-model.md, "How lists are grouped"), in the
@@ -375,19 +386,17 @@ type Placed = { _id: string; name: string | null; area: string | null; featured:
  * then A–Z. Places with no area come last under "Elsewhere"; empty areas are left out.
  */
 export function groupByArea<T extends Placed>(places: T[]): ListGroup<T>[] {
-  const byName = (a: T, b: T) =>
-    Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || (a.name ?? "").localeCompare(b.name ?? "");
   const known = Object.keys(areaLabels);
   return [
     ...known.map((area) => ({
       key: area,
       title: areaLabels[area],
-      items: places.filter((place) => place.area === area).sort(byName),
+      items: places.filter((place) => place.area === area).sort(featuredThenName),
     })),
     {
       key: "elsewhere",
       title: "Elsewhere",
-      items: places.filter((place) => !place.area || !known.includes(place.area)).sort(byName),
+      items: places.filter((place) => !place.area || !known.includes(place.area)).sort(featuredThenName),
     },
   ].filter((group) => group.items.length > 0);
 }
@@ -398,8 +407,7 @@ export function groupByArea<T extends Placed>(places: T[]): ListGroup<T>[] {
  * place keeps its number while you search.
  */
 export function placeNumbers<T extends Placed>(places: T[]): Map<string, string> {
-  const ordered = groupByArea(places).flatMap((group) => group.items);
-  return new Map(ordered.map((place, index) => [place._id, String(index + 1).padStart(2, "0")]));
+  return runningNumbers(groupByArea(places).flatMap((group) => group.items));
 }
 
 /**
@@ -447,8 +455,9 @@ const companyKinds: Array<[value: string, label: string, short: string]> = [
   ["agency", "Agency or studio", "Studio"],
   ["in-house", "In-house team", "In-house"],
   ["startup", "Startup", "Startup"],
-  // "Non-profit" so it breaks at the hyphen like "In-house": "Nonprofit" overflows the 3rem box.
-  ["nonprofit", "Nonprofit", "Non-profit"],
+  // Soft hyphen (\u00AD): a break point that only shows when used. "Nonprofit" overflows the
+  // list's 3rem box, so it breaks there and stays one word in the wider Date box.
+  ["nonprofit", "Nonprofit", "Non\u00ADprofit"],
 ];
 
 export function companyKindLabel(value: string | null | undefined): string | undefined {
@@ -474,7 +483,7 @@ export function companyNumbers<T extends Named>(companies: T[]): Map<string, str
   const ordered = [...companies].sort((a, b) =>
     (a.name ?? "").localeCompare(b.name ?? "", "en", { sensitivity: "base" }),
   );
-  return new Map(ordered.map((company, index) => [company._id, String(index + 1).padStart(2, "0")]));
+  return runningNumbers(ordered);
 }
 
 type Searchable = {
@@ -549,4 +558,102 @@ export function organizerLink(
   return organizer._type === "company"
     ? { href: `/companies/${organizer.slug}`, collection: "Company" }
     : { href: `/groups/${organizer.slug}`, collection: "Group" };
+}
+
+// Resource values (studio/schemaTypes/documents/resource.ts).
+// [value, label, short label for a Date box (Figma "Resources / Detail / Desktop": "ARTICLE 01")]
+const resourceKinds: Array<[value: string, label: string, short: string]> = [
+  ["tool", "Tool", "Tool"],
+  ["library", "Library or framework", "Library"],
+  ["article", "Article or guide", "Article"],
+  ["course", "Course", "Course"],
+  // Soft hyphen, as in "Nonprofit".
+  ["newsletter", "Newsletter", "News\u00ADletter"],
+  // One kind for both, so not "Podcast": that would be wrong on a video.
+  ["podcast-video", "Podcast or video", "Media"],
+  ["book", "Book", "Book"],
+];
+
+// Seven kinds under six headings, in the order of Figma's list column (Roy, 2026-12-23): the
+// kind says exactly what an entry is, the heading is where people look for it.
+const resourceHeadings: Array<{ key: string; title: string; kinds: string[] }> = [
+  { key: "articles", title: "Articles and guides", kinds: ["article"] },
+  { key: "tools", title: "Tools and libraries", kinds: ["tool", "library"] },
+  { key: "courses", title: "Courses", kinds: ["course"] },
+  { key: "newsletters", title: "Newsletters", kinds: ["newsletter"] },
+  { key: "podcasts", title: "Podcasts and videos", kinds: ["podcast-video"] },
+  { key: "books", title: "Books", kinds: ["book"] },
+];
+
+const resourcePricing: Record<string, string> = {
+  free: "Free",
+  "free-tier": "Free tier",
+  paid: "Paid",
+  "open-source": "Open source",
+};
+
+export function resourceKindLabel(value: string | null | undefined): string | undefined {
+  return value ? (resourceKinds.find(([kind]) => kind === value)?.[1] ?? value) : undefined;
+}
+
+/** One word for the kind, to fit a Date box: "Article", "Media". */
+export function resourceKindShort(value: string | null | undefined): string | undefined {
+  return value ? (resourceKinds.find(([kind]) => kind === value)?.[2] ?? value) : undefined;
+}
+
+export function resourcePricingLabel(value: string | null | undefined): string | undefined {
+  return value ? (resourcePricing[value] ?? value) : undefined;
+}
+
+/** The key of the heading a kind sits under, for the mobile chips. */
+export function resourceHeadingFor(kind: string | null | undefined): string | undefined {
+  return kind ? resourceHeadings.find((heading) => heading.kinds.includes(kind))?.key : undefined;
+}
+
+type Resourced = Featured & { kind: string | null };
+
+/**
+ * Resources in the list, under the six headings: featured first, then A–Z. Headings with no
+ * resources are left out.
+ */
+export function groupResources<T extends Resourced>(resources: T[]): ListGroup<T>[] {
+  return resourceHeadings
+    .map(({ key, title, kinds }) => ({
+      key,
+      title,
+      items: resources.filter(({ kind }) => kind && kinds.includes(kind)).sort(featuredThenName),
+    }))
+    .filter((group) => group.items.length > 0);
+}
+
+/** The running number in each resource's Date box, down the whole list, as placeNumbers. */
+export function resourceNumbers<T extends Resourced>(resources: T[]): Map<string, string> {
+  return runningNumbers(groupResources(resources).flatMap((group) => group.items));
+}
+
+type SearchableResource = {
+  name: string | null;
+  summary: string | null;
+  detail: string | null;
+  author: string | null;
+  kind: string | null;
+  topics: Array<string | null> | null;
+  worksWith: Array<string | null> | null;
+};
+
+/**
+ * Whether a resource matches the list search: name, summary, detail, author, kind ("newsletter"),
+ * any topic or anything it works with. `needle` is already lower case.
+ */
+export function resourceMatches(resource: SearchableResource, needle: string): boolean {
+  if (!needle) return true;
+  return [
+    resource.name,
+    resource.summary,
+    resource.detail,
+    resource.author,
+    resourceKindLabel(resource.kind),
+    ...(resource.topics ?? []),
+    ...(resource.worksWith ?? []),
+  ].some((text) => text?.toLowerCase().includes(needle));
 }

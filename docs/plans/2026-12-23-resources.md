@@ -1,6 +1,6 @@
 # Plan: Resources collection
 
-*2026-12-23. Status: Roy took all three recommendations. Step 1 (schema) done.*
+*2026-12-23. Status: Roy took all three recommendations. Steps 1 to 3 (schema, samples, list) done.*
 
 ## Goal
 
@@ -58,8 +58,8 @@ Not built (same as the other collections): the Filters button and Report a chang
 ## Steps
 
 1. **Schema.** `resource.ts`; regenerate types. *Check:* Studio typechecks and validates. **Stop for Roy's review of the form.**
-2. **Sample resources.** *Check:* queries return them; dataset validates.
-3. **Resources list and `/resources`.** Kind headings, search (name, summary, detail, author, topics, works with), mobile chips, Resources enabled in the navigation. *Check:* tests for new helpers; screenshots.
+2. **Sample resources.** *Check:* queries return them; dataset validates. *Done 2026-12-24.* Two Figma names were left out because real things share them: Tokens Bridge (TokensBrücke is a Figma plugin for the same job) and Grid Inspector (a Firefox feature). Added: Tidemark Motion, The Thirteenth Column, The Unhurried Interface. Contrast Ledger is deliberately sparse, to check that empty lines are hidden.
+3. **Resources list and `/resources`.** Kind headings, search (name, summary, detail, author, topics, works with), mobile chips, Resources enabled in the navigation. *Check:* tests for new helpers; screenshots. *Done 2026-12-24.* Search also matches the kind, so "newsletter" finds newsletters. Podcast or video is "Media" in the date box, since "Podcast" would be wrong on a video.
 4. **Resource page.** Facts, buttons, field note, Where and who, More like this. *Check:* screenshots at 390 and 1440.
 5. **Close out.** Data model, process log, README. Full checks.
 

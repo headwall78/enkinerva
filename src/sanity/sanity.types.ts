@@ -1160,6 +1160,31 @@ export type COMPANY_DETAIL_QUERY_RESULT = {
 // Query: *[_type == "company" && defined(slug.current)].slug.current
 export type COMPANY_SLUGS_QUERY_RESULT = Array<string>;
 
+// Source: ../src/sanity/queries.ts
+// Variable: RESOURCES_LIST_QUERY
+// Query: *[_type == "resource" && defined(slug.current)] | order(name asc) {    _id,    name,    "slug": slug.current,    summary,    kind,    detail,    pricing,    author,    featured,    "topics": topics[]->name,    "worksWith": worksWith[]->name  }
+export type RESOURCES_LIST_QUERY_RESULT = Array<{
+  _id: string;
+  name: string | null;
+  slug: string;
+  summary: string | null;
+  kind:
+    | "article"
+    | "book"
+    | "course"
+    | "library"
+    | "newsletter"
+    | "podcast-video"
+    | "tool"
+    | null;
+  detail: string | null;
+  pricing: "free-tier" | "free" | "open-source" | "paid" | null;
+  author: string | null;
+  featured: boolean | null;
+  topics: Array<string | null> | null;
+  worksWith: Array<string | null> | null;
+}>;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -1177,6 +1202,7 @@ declare global {
     '\n  *[_type == "company" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    whyListed,\n    kind,\n    neighborhood,\n    area,\n    "stack": siteStack[]->name\n  }\n': COMPANIES_LIST_QUERY_RESULT;
     '\n  *[_type == "company" && slug.current == $slug][0] {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    whyListed,\n    neighborhood,\n    area,\n    size,\n    workStyle,\n    signals,\n    "stack": siteStack[]->name,\n    siteNotes,\n    careersUrl,\n    website,\n    lastChecked,\n    description,\n    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },\n    "topics": topics[]->{ _id, name, "slug": slug.current },\n    "events": *[\n      _type == "event" && organizer._ref == ^._id && defined(slug.current)\n      && coalesce(endDate, startDate) >= $now\n    ] | order(startDate asc) [0...3] {\n      _id, name, "slug": slug.current, startDate, endDate, "venueName": coalesce(venue->name, venueText)\n    },\n    "related": *[_type == "company" && _id != ^._id && defined(slug.current)]\n      | order(\n          (\n            coalesce(count((siteStack[]._ref)[@ in ^.^.siteStack[]._ref]), 0)\n            + coalesce(count((topics[]._ref)[@ in ^.^.topics[]._ref]), 0)\n          ) desc,\n          name asc\n        )\n      [0...3] { _id, name, "slug": slug.current, kind, neighborhood, area, size, workStyle }\n  }\n': COMPANY_DETAIL_QUERY_RESULT;
     '\n  *[_type == "company" && defined(slug.current)].slug.current\n': COMPANY_SLUGS_QUERY_RESULT;
+    '\n  *[_type == "resource" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    detail,\n    pricing,\n    author,\n    featured,\n    "topics": topics[]->name,\n    "worksWith": worksWith[]->name\n  }\n': RESOURCES_LIST_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

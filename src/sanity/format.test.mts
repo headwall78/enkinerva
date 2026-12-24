@@ -37,6 +37,13 @@ import {
   placeKindLabel,
   placeKindShort,
   placeNumbers,
+  groupResources,
+  resourceHeadingFor,
+  resourceKindLabel,
+  resourceKindShort,
+  resourceMatches,
+  resourceNumbers,
+  resourcePricingLabel,
   shortDate,
   timeOfDay,
   unlessSame,
@@ -300,7 +307,8 @@ test("company labels: kind and the short kind for the Date box", () => {
   assert.equal(companyKindLabel("in-house"), "In-house team");
   assert.equal(companyKindShort("agency"), "Studio");
   assert.equal(companyKindShort("product"), "Product");
-  assert.equal(companyKindShort("nonprofit"), "Non-profit");
+  // A soft hyphen: whole where it fits, broken with a hyphen in the narrow box.
+  assert.equal(companyKindShort("nonprofit"), "Non\u00ADprofit");
   assert.equal(companyKindShort(null), undefined);
 });
 
@@ -356,4 +364,78 @@ test("organizerLink: a group or a company page, and its collection name for the 
   });
   assert.equal(organizerLink({ _type: "company", slug: null }), null);
   assert.equal(organizerLink(null), null);
+});
+
+const resource = (_id: string, name: string, kind: string, extra: Record<string, unknown> = {}) => ({
+  _id,
+  name,
+  kind,
+  featured: false,
+  summary: null,
+  detail: null,
+  author: null,
+  topics: null,
+  worksWith: null,
+  ...extra,
+});
+
+test("resource labels: kind, short kind for the Date box, pricing", () => {
+  assert.equal(resourceKindLabel("library"), "Library or framework");
+  assert.equal(resourceKindLabel("podcast-video"), "Podcast or video");
+  assert.equal(resourceKindShort("article"), "Article");
+  assert.equal(resourceKindShort("podcast-video"), "Media");
+  assert.equal(resourceKindShort("newsletter"), "News\u00ADletter");
+  assert.equal(resourceKindShort(null), undefined);
+  assert.equal(resourcePricingLabel("free-tier"), "Free tier");
+  assert.equal(resourcePricingLabel("open-source"), "Open source");
+  assert.equal(resourcePricingLabel(null), undefined);
+});
+
+test("groupResources: six headings in order, tools and libraries together, featured first then A–Z", () => {
+  const groups = groupResources([
+    resource("b", "Unhurried", "book"),
+    resource("l", "Tidemark", "library"),
+    resource("t", "contrast ledger", "tool"),
+    resource("a2", "Shipping", "article"),
+    resource("a1", "Token Pipeline", "article", { featured: true }),
+  ]);
+  assert.deepEqual(
+    groups.map((group) => [group.title, group.items.map((item) => item._id)]),
+    [
+      ["Articles and guides", ["a1", "a2"]],
+      ["Tools and libraries", ["t", "l"]],
+      ["Books", ["b"]],
+    ],
+  );
+});
+
+test("resourceHeadingFor: tools and libraries share a heading", () => {
+  assert.equal(resourceHeadingFor("tool"), "tools");
+  assert.equal(resourceHeadingFor("library"), "tools");
+  assert.equal(resourceHeadingFor("podcast-video"), "podcasts");
+  assert.equal(resourceHeadingFor(null), undefined);
+});
+
+test("resourceNumbers: counted down the whole grouped list", () => {
+  const numbers = resourceNumbers([
+    resource("c", "Course", "course"),
+    resource("t", "Tool", "tool"),
+    resource("a", "Article", "article"),
+  ]);
+  assert.deepEqual([...numbers], [["a", "01"], ["t", "02"], ["c", "03"]]);
+});
+
+test("resourceMatches: name, summary, detail, author, kind, topics and works with, any case", () => {
+  const notes = resource("n", "Interface Notes", "newsletter", {
+    summary: "One detail a week",
+    detail: "Weekly email",
+    author: "Imogen",
+    topics: ["Prototyping"],
+    worksWith: ["Next.js"],
+  });
+  for (const needle of ["interface", "one detail", "email", "imogen", "newsletter", "prototyping", "next.js"]) {
+    assert.equal(resourceMatches(notes, needle), true, needle);
+  }
+  assert.equal(resourceMatches(notes, "webflow"), false);
+  assert.equal(resourceMatches(notes, ""), true);
 });

@@ -292,3 +292,24 @@ export const COMPANY_DETAIL_QUERY = defineQuery(`
 export const COMPANY_SLUGS_QUERY = defineQuery(`
   *[_type == "company" && defined(slug.current)].slug.current
 `);
+
+/**
+ * Every resource, for the list column and the mobile list page. Grouped under six headings in
+ * code (groupResources). Topic and stack names in the editor's order: the first topic is the
+ * row's tag, and search looks at all of them.
+ */
+export const RESOURCES_LIST_QUERY = defineQuery(`
+  *[_type == "resource" && defined(slug.current)] | order(name asc) {
+    _id,
+    name,
+    "slug": slug.current,
+    summary,
+    kind,
+    detail,
+    pricing,
+    author,
+    featured,
+    "topics": topics[]->name,
+    "worksWith": worksWith[]->name
+  }
+`);
