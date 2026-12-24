@@ -428,3 +428,70 @@ export function directionsUrl(place: {
 export function yesNo(value: boolean | null | undefined): string | undefined {
   return value === true ? "Yes" : value === false ? "No" : undefined;
 }
+
+/**
+ * Where something is, in one line: "SoMa, San Francisco" (Figma "Companies / Detail / Desktop"
+ * list rows). Either part alone when the other is missing.
+ */
+export function locationLine(
+  neighborhood: string | null | undefined,
+  area: string | null | undefined,
+): string | undefined {
+  return [neighborhood, areaLabel(area)].filter(Boolean).join(", ") || undefined;
+}
+
+// Company values (studio/schemaTypes/documents/company.ts).
+// [value, label, short label for a Date box (Figma "Companies / Detail / Desktop": "STUDIO 03")]
+const companyKinds: Array<[value: string, label: string, short: string]> = [
+  ["product", "Product company", "Product"],
+  ["agency", "Agency or studio", "Studio"],
+  ["in-house", "In-house team", "In-house"],
+  ["startup", "Startup", "Startup"],
+  // "Non-profit" so it breaks at the hyphen like "In-house": "Nonprofit" overflows the 3rem box.
+  ["nonprofit", "Nonprofit", "Non-profit"],
+];
+
+export function companyKindLabel(value: string | null | undefined): string | undefined {
+  return value ? (companyKinds.find(([kind]) => kind === value)?.[1] ?? value) : undefined;
+}
+
+/** One word for the kind, to fit a Date box: "Studio", "In-house". */
+export function companyKindShort(value: string | null | undefined): string | undefined {
+  return value ? (companyKinds.find(([kind]) => kind === value)?.[2] ?? value) : undefined;
+}
+
+/** Company kinds in the schema's order, for the mobile kind chips. */
+export const companyKindValues = companyKinds.map(([value]) => value);
+
+type Named = { _id: string; name: string | null };
+
+/**
+ * The running number in each company's Date box ("01"): the list is flat and A–Z
+ * (docs/data-model.md), ignoring case. Numbered from every company, not just the ones a search
+ * leaves, so a company keeps its number while you search.
+ */
+export function companyNumbers<T extends Named>(companies: T[]): Map<string, string> {
+  const ordered = [...companies].sort((a, b) =>
+    (a.name ?? "").localeCompare(b.name ?? "", "en", { sensitivity: "base" }),
+  );
+  return new Map(ordered.map((company, index) => [company._id, String(index + 1).padStart(2, "0")]));
+}
+
+type Searchable = {
+  name: string | null;
+  summary: string | null;
+  whyListed: string | null;
+  neighborhood: string | null;
+  stack: Array<string | null> | null;
+};
+
+/**
+ * Whether a company matches the list search: name, summary, why it's listed, neighborhood or any
+ * site stack tool ("webflow" finds every Webflow company). `needle` is already lower case.
+ */
+export function companyMatches(company: Searchable, needle: string): boolean {
+  if (!needle) return true;
+  return [company.name, company.summary, company.whyListed, company.neighborhood, ...(company.stack ?? [])].some(
+    (text) => text?.toLowerCase().includes(needle),
+  );
+}

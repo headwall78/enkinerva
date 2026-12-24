@@ -221,3 +221,21 @@ export const PLACE_DETAIL_QUERY = defineQuery(`
       [0...3] { _id, name, "slug": slug.current, kind, neighborhood, area, cost }
   }
 `);
+
+/**
+ * Every company, for the list column and the mobile list page. `stack` is the site stack's tool
+ * names in the editor's order: the first is the row's tag, and search looks at all of them.
+ */
+export const COMPANIES_LIST_QUERY = defineQuery(`
+  *[_type == "company" && defined(slug.current)] | order(name asc) {
+    _id,
+    name,
+    "slug": slug.current,
+    summary,
+    whyListed,
+    kind,
+    neighborhood,
+    area,
+    "stack": siteStack[]->name
+  }
+`);

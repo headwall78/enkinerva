@@ -8,12 +8,13 @@ import type { NavItem } from "@/components/NavItem";
 export const EVENTS_HREF = "/events";
 export const GROUPS_HREF = "/groups";
 export const PLACES_HREF = "/places";
+export const COMPANIES_HREF = "/companies";
 
 export const sections: NavItem[] = [
   { id: "events", label: "Events", href: EVENTS_HREF, icon: "calendar" },
   { id: "groups", label: "Groups", href: GROUPS_HREF, icon: "users" },
   { id: "places", label: "Places", href: PLACES_HREF, icon: "map-pin" },
-  { id: "companies", label: "Companies", href: null, icon: "building-2" },
+  { id: "companies", label: "Companies", href: COMPANIES_HREF, icon: "building-2" },
   { id: "resources", label: "Resources", href: null, icon: "book-open" },
 ];
 

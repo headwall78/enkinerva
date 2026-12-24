@@ -5,6 +5,10 @@ import {
   areaLabel,
   calendarDate,
   calendarDay,
+  companyKindLabel,
+  companyKindShort,
+  companyMatches,
+  companyNumbers,
   costLabel,
   dateRange,
   dayOfMonth,
@@ -18,6 +22,7 @@ import {
   groupByMonth,
   groupByWhen,
   joinMeta,
+  locationLine,
   meetupDate,
   meetingThisWeek,
   monthKey,
@@ -273,4 +278,53 @@ test("yesNo: only says something when the switch was set", () => {
   assert.equal(yesNo(true), "Yes");
   assert.equal(yesNo(false), "No");
   assert.equal(yesNo(null), undefined);
+});
+
+const company = (_id: string, name: string, extra: Record<string, unknown> = {}) => ({
+  _id,
+  name,
+  summary: null,
+  whyListed: null,
+  neighborhood: null,
+  stack: null,
+  ...extra,
+});
+
+test("company labels: kind and the short kind for the Date box", () => {
+  assert.equal(companyKindLabel("agency"), "Agency or studio");
+  assert.equal(companyKindLabel("in-house"), "In-house team");
+  assert.equal(companyKindShort("agency"), "Studio");
+  assert.equal(companyKindShort("product"), "Product");
+  assert.equal(companyKindShort("nonprofit"), "Non-profit");
+  assert.equal(companyKindShort(null), undefined);
+});
+
+test("companyNumbers: A–Z, ignoring case, two digits", () => {
+  const numbers = companyNumbers([
+    company("t", "Tidepool Software"),
+    company("q", "quarry & Pixel"),
+    company("a", "Arbor Labs"),
+  ]);
+  assert.deepEqual([...numbers], [["a", "01"], ["q", "02"], ["t", "03"]]);
+});
+
+test("companyMatches: name, summary, why listed, neighborhood and stack, any case", () => {
+  const arbor = company("a", "Arbor Labs", {
+    summary: "Planning software for parks",
+    whyListed: "Ships its component library in public",
+    neighborhood: "SoMa",
+    stack: ["Next.js", "Astro"],
+  });
+  for (const needle of ["arbor", "parks", "component library", "soma", "next.js", "astro"]) {
+    assert.equal(companyMatches(arbor, needle), true, needle);
+  }
+  assert.equal(companyMatches(arbor, "webflow"), false);
+  assert.equal(companyMatches(arbor, ""), true);
+});
+
+test("locationLine: neighborhood, area, either alone, or nothing", () => {
+  assert.equal(locationLine("SoMa", "sf"), "SoMa, San Francisco");
+  assert.equal(locationLine(null, "east-bay"), "East Bay");
+  assert.equal(locationLine("Mission", null), "Mission");
+  assert.equal(locationLine(null, null), undefined);
 });

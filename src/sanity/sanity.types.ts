@@ -959,6 +959,28 @@ export type PLACE_DETAIL_QUERY_RESULT = {
   }>;
 } | null;
 
+// Source: ../src/sanity/queries.ts
+// Variable: COMPANIES_LIST_QUERY
+// Query: *[_type == "company" && defined(slug.current)] | order(name asc) {    _id,    name,    "slug": slug.current,    summary,    whyListed,    kind,    neighborhood,    area,    "stack": siteStack[]->name  }
+export type COMPANIES_LIST_QUERY_RESULT = Array<{
+  _id: string;
+  name: string | null;
+  slug: string;
+  summary: string | null;
+  whyListed: string | null;
+  kind: "agency" | "in-house" | "nonprofit" | "product" | "startup" | null;
+  neighborhood: string | null;
+  area:
+    | "east-bay"
+    | "north-bay"
+    | "online"
+    | "peninsula"
+    | "sf"
+    | "south-bay"
+    | null;
+  stack: Array<string | null> | null;
+}>;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -973,6 +995,7 @@ declare global {
     '\n  *[_type == "place" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    neighborhood,\n    address,\n    area,\n    cost,\n    featured\n  }\n': PLACES_LIST_QUERY_RESULT;
     '\n  *[_type == "place" && defined(slug.current)].slug.current\n': PLACE_SLUGS_QUERY_RESULT;
     '\n  *[_type == "place" && slug.current == $slug][0] {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    neighborhood,\n    address,\n    location,\n    area,\n    cost,\n    laptopFriendly,\n    hostsEvents,\n    nearestTransit,\n    website,\n    lastChecked,\n    description,\n    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },\n    "topics": topics[]->{ _id, name, "slug": slug.current },\n    "events": *[\n      _type == "event" && venue._ref == ^._id && defined(slug.current)\n      && coalesce(endDate, startDate) >= $now\n    ] | order(startDate asc) [0...3] { _id, name, "slug": slug.current, startDate, endDate },\n    "groups": *[_type == "group" && usualPlace._ref == ^._id && defined(slug.current)]\n      | order(name asc) [0...3] { _id, name, "slug": slug.current, frequency, calendarFeedUrl },\n    "related": *[_type == "place" && _id != ^._id && defined(slug.current)]\n      | order(\n          select(defined(location) && defined(^.location) => geo::distance(location, ^.location), 1e12) asc,\n          name asc\n        )\n      [0...3] { _id, name, "slug": slug.current, kind, neighborhood, area, cost }\n  }\n': PLACE_DETAIL_QUERY_RESULT;
+    '\n  *[_type == "company" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    whyListed,\n    kind,\n    neighborhood,\n    area,\n    "stack": siteStack[]->name\n  }\n': COMPANIES_LIST_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too
