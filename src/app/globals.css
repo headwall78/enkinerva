@@ -70,6 +70,13 @@
   --text-regular--line-height: var(--line-height--xxlarge);
   --text-large: var(--_typography---font-size--large);
   --text-large--line-height: var(--line-height--xxlarge);
+  /* Heading/Display (Figma): the 404's giant number and the poster wordmark. Semi-bold, not
+     Figma's Bold: the site loads IBM Plex Mono 500 and 600 only, and a third weight for one page
+     would be fetched on every page. */
+  --text-display: var(--_typography---font-size--display);
+  --text-display--line-height: var(--line-height--xsmall);
+  --text-display--letter-spacing: var(--letter-spacing--tighter);
+  --text-display--font-weight: var(--font-weight--semi-bold);
   --text-h1: var(--_typography---h1--h1-font-size);
   --text-h1--line-height: var(--_typography---h1--h1-line-height);
   --text-h1--letter-spacing: var(--_typography---h1--h1-letter-spacing);
