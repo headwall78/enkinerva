@@ -4,7 +4,7 @@ import {areaOptions, sharedFields, sharedGroups} from '../shared/shared-fields'
 
 // Big one-off events, announced well in advance (docs/data-model.md, "Event").
 // `venue` points to a Place; `venueText` stays for venues without their own entry.
-// `organizer` points to a Group for now; Company is added when it exists.
+// `organizer` points to the Group or Company that runs it (one field, two types).
 export const event = defineType({
   name: 'event',
   type: 'document',
@@ -75,9 +75,9 @@ export const event = defineType({
       name: 'organizer',
       type: 'reference',
       group: 'details',
-      description: 'The group that runs it. Shown on the group page as an upcoming event.',
-      // Companies join this list when the Company type exists.
-      to: [{type: 'group'}],
+      description:
+        'The group or company that runs it. Shown on that group or company page as an upcoming event.',
+      to: [{type: 'group'}, {type: 'company'}],
     }),
 
     defineField({

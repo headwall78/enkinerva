@@ -47,6 +47,17 @@ export type Slug = {
   source?: string;
 };
 
+export type Stack = {
+  _id: string;
+  _type: "stack";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  slug?: Slug;
+  website?: string;
+};
+
 export type PlaceReference = {
   _ref: string;
   _type: "reference";
@@ -59,6 +70,13 @@ export type GroupReference = {
   _type: "reference";
   _weak?: boolean;
   [internalGroqTypeReferenceTo]?: "group";
+};
+
+export type CompanyReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "company";
 };
 
 export type TopicReference = {
@@ -107,11 +125,71 @@ export type Event = {
     _type: "block";
     _key: string;
   }>;
-  organizer?: GroupReference;
+  organizer?: GroupReference | CompanyReference;
   ticketUrl?: string;
   angle?: "design" | "build" | "both";
   format?: "in-person" | "online" | "hybrid";
   cost?: "free" | "paid" | "mixed";
+  area?: "sf" | "east-bay" | "peninsula" | "south-bay" | "north-bay" | "online";
+  topics?: Array<
+    {
+      _key: string;
+    } & TopicReference
+  >;
+  website?: string;
+  featured?: boolean;
+  lastChecked?: string;
+  sourceNote?: string;
+};
+
+export type StackReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "stack";
+};
+
+export type Company = {
+  _id: string;
+  _type: "company";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  slug?: Slug;
+  summary?: string;
+  kind?: "product" | "agency" | "in-house" | "startup" | "nonprofit";
+  whyListed?: string;
+  neighborhood?: string;
+  image?: Image1;
+  description?: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "blockquote";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }>;
+  signals?: Array<string>;
+  siteStack?: Array<
+    {
+      _key: string;
+    } & StackReference
+  >;
+  siteNotes?: string;
+  size?: "1-10" | "11-50" | "51-200" | "201-1000" | "1000-plus";
+  workStyle?: "on-site" | "hybrid" | "remote-friendly";
+  careersUrl?: string;
   area?: "sf" | "east-bay" | "peninsula" | "south-bay" | "north-bay" | "online";
   topics?: Array<
     {
@@ -389,10 +467,14 @@ export type AllSanitySchemaTypes =
   | Image1
   | Topic
   | Slug
+  | Stack
   | PlaceReference
   | GroupReference
+  | CompanyReference
   | TopicReference
   | Event
+  | StackReference
+  | Company
   | Group
   | Place
   | SanityImageCrop
