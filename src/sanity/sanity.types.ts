@@ -58,6 +58,82 @@ export type Stack = {
   website?: string;
 };
 
+export type StackReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "stack";
+};
+
+export type TopicReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "topic";
+};
+
+export type Resource = {
+  _id: string;
+  _type: "resource";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  slug?: Slug;
+  summary?: string;
+  kind?:
+    | "tool"
+    | "library"
+    | "article"
+    | "course"
+    | "newsletter"
+    | "podcast-video"
+    | "book";
+  detail?: string;
+  image?: Image1;
+  description?: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "blockquote";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }>;
+  testedNote?: string;
+  testedOn?: string;
+  resourceUrl?: string;
+  website?: string;
+  pricing?: "free" | "free-tier" | "paid" | "open-source";
+  angle?: "design" | "build" | "both";
+  author?: string;
+  authorNote?: string;
+  worksWith?: Array<
+    {
+      _key: string;
+    } & StackReference
+  >;
+  worksWithNote?: string;
+  area?: "sf" | "east-bay" | "peninsula" | "south-bay" | "north-bay" | "online";
+  topics?: Array<
+    {
+      _key: string;
+    } & TopicReference
+  >;
+  featured?: boolean;
+  lastChecked?: string;
+  sourceNote?: string;
+};
+
 export type PlaceReference = {
   _ref: string;
   _type: "reference";
@@ -77,13 +153,6 @@ export type CompanyReference = {
   _type: "reference";
   _weak?: boolean;
   [internalGroqTypeReferenceTo]?: "company";
-};
-
-export type TopicReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "topic";
 };
 
 export type Event = {
@@ -140,13 +209,6 @@ export type Event = {
   featured?: boolean;
   lastChecked?: string;
   sourceNote?: string;
-};
-
-export type StackReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "stack";
 };
 
 export type Company = {
@@ -468,12 +530,13 @@ export type AllSanitySchemaTypes =
   | Topic
   | Slug
   | Stack
+  | StackReference
+  | TopicReference
+  | Resource
   | PlaceReference
   | GroupReference
   | CompanyReference
-  | TopicReference
   | Event
-  | StackReference
   | Company
   | Group
   | Place
