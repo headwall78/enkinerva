@@ -78,7 +78,9 @@ export const EVENT_DETAIL_QUERY = defineQuery(`
     image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },
     "topics": topics[]->{ _id, name, "slug": slug.current },
     "venue": venue->{ name, "slug": slug.current, neighborhood, address },
-    "organizer": organizer->{ name, "slug": slug.current },
+    // A Group or a Company (one field, two types): _type says which page to link to, and each
+    // brings its own meta line (a group's frequency and feed, a company's whyListed).
+    "organizer": organizer->{ _type, name, "slug": slug.current, frequency, calendarFeedUrl, whyListed },
     "related": *[
       _type == "event" && _id != ^._id && defined(slug.current)
       && coalesce(endDate, startDate) >= $now

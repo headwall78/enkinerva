@@ -32,6 +32,7 @@ import {
   monthKey,
   monthShort,
   monthTitle,
+  organizerLink,
   placeCostLabel,
   placeKindLabel,
   placeKindShort,
@@ -342,4 +343,17 @@ test("company details: signal, size and work style labels; signals as N of 5", (
   assert.equal(companySignalsCount(["hires", "publishes", "notable-site"]), "3 of 5");
   assert.equal(companySignalsCount(null), undefined);
   assert.equal(companySignalsCount([]), undefined);
+});
+
+test("organizerLink: a group or a company page, and its collection name for the card", () => {
+  assert.deepEqual(organizerLink({ _type: "group", slug: "sf-design-engineers" }), {
+    href: "/groups/sf-design-engineers",
+    collection: "Group",
+  });
+  assert.deepEqual(organizerLink({ _type: "company", slug: "fieldnote-studio" }), {
+    href: "/companies/fieldnote-studio",
+    collection: "Company",
+  });
+  assert.equal(organizerLink({ _type: "company", slug: null }), null);
+  assert.equal(organizerLink(null), null);
 });

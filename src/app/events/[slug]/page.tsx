@@ -24,10 +24,14 @@ import {
   dateRange,
   dayOfMonth,
   formatLabel,
+  frequencyLabel,
   joinMeta,
   kindLabel,
+  meetupDate,
   monthShort,
+  organizerLink,
 } from "@/sanity/format";
+import { getNextMeetup } from "@/sanity/group";
 import { descriptionComponents } from "../../_components/description";
 
 // Event detail page. Figma: Design > 02 Events > "Events / Detail / Desktop" (10334:6867),
@@ -95,6 +99,14 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
   const hasDescription = Boolean(event.description?.length);
   const topics = event.topics ?? [];
   const related = event.related.filter((item) => item.startDate);
+  const organizer = event.organizer;
+  const organizerTo = organizerLink(organizer);
+  // A group's next meetup comes from its calendar feed (cached hourly, decision 0008).
+  const next =
+    organizer?._type === "group" && organizer.calendarFeedUrl
+      ? await getNextMeetup(organizer.calendarFeedUrl)
+      : null;
+  const nextDay = next ? meetupDate(next) : null;
 
   const path = `/events/${event.slug}`;
 
@@ -109,8 +121,8 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
           summary={event.summary}
         />
 
-        {/* Eight Facts, one per field, always in this order. Organizer is the group that runs
-            it (Company joins when it exists); empty shows the hairline tile. */}
+        {/* Eight Facts, one per field, always in this order. Organizer is the group or company
+            that runs it (the card below links to it); empty shows the hairline tile. */}
         <FactsGrid>
           <Fact label="Date" value={dateRange(event.startDate, event.endDate)} tone="alternate" />
           <Fact label="Where" value={event.venueName} />
@@ -159,7 +171,7 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
           </section>
         )}
 
-        {(event.venueName || topics.length > 0) && (
+        {(event.venueName || organizer || topics.length > 0) && (
           <section className="flex flex-col gap-small border-t-default border-border-primary pt-small">
             <SectionHeader title="Where and who" />
             <div className="grid grid-cols-1 gap-small md:grid-cols-3">
@@ -174,6 +186,24 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
                       : unlessSame(areaLabel(event.area), event.venueName)
                   }
                   surface="deep-teal"
+                />
+              )}
+              {/* Organized by: a group (its frequency and next meetup, as in Figma) or a company
+                  (its one line on why it's listed, per the Card description). */}
+              {organizer?.name && (
+                <Card
+                  eyebrow={`Organized by / ${organizerTo?.collection ?? "Group"}`}
+                  title={organizer.name}
+                  href={organizerTo?.href}
+                  meta={
+                    organizer._type === "company"
+                      ? organizer.whyListed
+                      : joinMeta(
+                          frequencyLabel(organizer.frequency),
+                          nextDay ? `next meetup ${nextDay.top} ${Number(nextDay.main)}` : undefined,
+                        )
+                  }
+                  surface="foreground"
                 />
               )}
               {topics.length > 0 && (

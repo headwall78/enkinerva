@@ -537,3 +537,16 @@ export function companySignalsCount(signals: string[] | null | undefined): strin
     ? `${signals.length} of ${Object.keys(companySignals).length}`
     : undefined;
 }
+
+/**
+ * Where an event's organizer links to: Event.organizer points at a Group or a Company (one field,
+ * two types), so the page and the card's collection name depend on which. Null without a slug.
+ */
+export function organizerLink(
+  organizer: { _type: string; slug: string | null } | null | undefined,
+): { href: string; collection: string } | null {
+  if (!organizer?.slug) return null;
+  return organizer._type === "company"
+    ? { href: `/companies/${organizer.slug}`, collection: "Company" }
+    : { href: `/groups/${organizer.slug}`, collection: "Group" };
+}
