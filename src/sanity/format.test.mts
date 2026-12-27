@@ -5,6 +5,7 @@ import {
   areaLabel,
   calendarDate,
   calendarDay,
+  calendarMonth,
   companyKindLabel,
   companyKindShort,
   companyMatches,
@@ -438,4 +439,10 @@ test("resourceMatches: name, summary, detail, author, kind, topics and works wit
   }
   assert.equal(resourceMatches(notes, "webflow"), false);
   assert.equal(resourceMatches(notes, ""), true);
+});
+
+test("calendarMonth: the month of a date field, which must not slip to the day before", () => {
+  assert.equal(calendarMonth("2026-12-01"), "Dec 2026");
+  assert.equal(calendarMonth("2027-01-31"), "Jan 2027");
+  assert.equal(calendarMonth(null), undefined);
 });

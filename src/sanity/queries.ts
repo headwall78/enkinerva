@@ -313,3 +313,47 @@ export const RESOURCES_LIST_QUERY = defineQuery(`
     "worksWith": worksWith[]->name
   }
 `);
+
+/**
+ * One resource for /resources/[slug]. `related` ranks other resources by how many topics and
+ * "works with" tools they share, then A–Z; kinds can mix ("More like this" in Figma). Counts and
+ * brackets as in COMPANY_DETAIL_QUERY.
+ */
+export const RESOURCE_DETAIL_QUERY = defineQuery(`
+  *[_type == "resource" && slug.current == $slug][0] {
+    _id,
+    name,
+    "slug": slug.current,
+    summary,
+    kind,
+    pricing,
+    angle,
+    area,
+    author,
+    authorNote,
+    "worksWith": worksWith[]->name,
+    worksWithNote,
+    testedNote,
+    testedOn,
+    resourceUrl,
+    website,
+    lastChecked,
+    description,
+    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },
+    "topics": topics[]->{ _id, name, "slug": slug.current },
+    "related": *[_type == "resource" && _id != ^._id && defined(slug.current)]
+      | order(
+          (
+            coalesce(count((topics[]._ref)[@ in ^.^.topics[]._ref]), 0)
+            + coalesce(count((worksWith[]._ref)[@ in ^.^.worksWith[]._ref]), 0)
+          ) desc,
+          name asc
+        )
+      [0...3] { _id, name, "slug": slug.current, kind, pricing, angle }
+  }
+`);
+
+/** Every resource slug, for generateStaticParams. */
+export const RESOURCE_SLUGS_QUERY = defineQuery(`
+  *[_type == "resource" && defined(slug.current)].slug.current
+`);

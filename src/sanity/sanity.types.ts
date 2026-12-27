@@ -1185,6 +1185,100 @@ export type RESOURCES_LIST_QUERY_RESULT = Array<{
   worksWith: Array<string | null> | null;
 }>;
 
+// Source: ../src/sanity/queries.ts
+// Variable: RESOURCE_DETAIL_QUERY
+// Query: *[_type == "resource" && slug.current == $slug][0] {    _id,    name,    "slug": slug.current,    summary,    kind,    pricing,    angle,    area,    author,    authorNote,    "worksWith": worksWith[]->name,    worksWithNote,    testedNote,    testedOn,    resourceUrl,    website,    lastChecked,    description,    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },    "topics": topics[]->{ _id, name, "slug": slug.current },    "related": *[_type == "resource" && _id != ^._id && defined(slug.current)]      | order(          (            coalesce(count((topics[]._ref)[@ in ^.^.topics[]._ref]), 0)            + coalesce(count((worksWith[]._ref)[@ in ^.^.worksWith[]._ref]), 0)          ) desc,          name asc        )      [0...3] { _id, name, "slug": slug.current, kind, pricing, angle }  }
+export type RESOURCE_DETAIL_QUERY_RESULT = {
+  _id: string;
+  name: string | null;
+  slug: string | null;
+  summary: string | null;
+  kind:
+    | "article"
+    | "book"
+    | "course"
+    | "library"
+    | "newsletter"
+    | "podcast-video"
+    | "tool"
+    | null;
+  pricing: "free-tier" | "free" | "open-source" | "paid" | null;
+  angle: "both" | "build" | "design" | null;
+  area:
+    | "east-bay"
+    | "north-bay"
+    | "online"
+    | "peninsula"
+    | "sf"
+    | "south-bay"
+    | null;
+  author: string | null;
+  authorNote: string | null;
+  worksWith: Array<string | null> | null;
+  worksWithNote: string | null;
+  testedNote: string | null;
+  testedOn: string | null;
+  resourceUrl: string | null;
+  website: string | null;
+  lastChecked: string | null;
+  description: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }> | null;
+  image: {
+    alt: string | null;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    asset: {
+      _id: string;
+      url: string | null;
+      metadata: {
+        lqip: string | null;
+      } | null;
+    } | null;
+  } | null;
+  topics: Array<{
+    _id: string;
+    name: string | null;
+    slug: string | null;
+  }> | null;
+  related: Array<{
+    _id: string;
+    name: string | null;
+    slug: string;
+    kind:
+      | "article"
+      | "book"
+      | "course"
+      | "library"
+      | "newsletter"
+      | "podcast-video"
+      | "tool"
+      | null;
+    pricing: "free-tier" | "free" | "open-source" | "paid" | null;
+    angle: "both" | "build" | "design" | null;
+  }>;
+} | null;
+
+// Source: ../src/sanity/queries.ts
+// Variable: RESOURCE_SLUGS_QUERY
+// Query: *[_type == "resource" && defined(slug.current)].slug.current
+export type RESOURCE_SLUGS_QUERY_RESULT = Array<string>;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -1203,6 +1297,8 @@ declare global {
     '\n  *[_type == "company" && slug.current == $slug][0] {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    whyListed,\n    neighborhood,\n    area,\n    size,\n    workStyle,\n    signals,\n    "stack": siteStack[]->name,\n    siteNotes,\n    careersUrl,\n    website,\n    lastChecked,\n    description,\n    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },\n    "topics": topics[]->{ _id, name, "slug": slug.current },\n    "events": *[\n      _type == "event" && organizer._ref == ^._id && defined(slug.current)\n      && coalesce(endDate, startDate) >= $now\n    ] | order(startDate asc) [0...3] {\n      _id, name, "slug": slug.current, startDate, endDate, "venueName": coalesce(venue->name, venueText)\n    },\n    "related": *[_type == "company" && _id != ^._id && defined(slug.current)]\n      | order(\n          (\n            coalesce(count((siteStack[]._ref)[@ in ^.^.siteStack[]._ref]), 0)\n            + coalesce(count((topics[]._ref)[@ in ^.^.topics[]._ref]), 0)\n          ) desc,\n          name asc\n        )\n      [0...3] { _id, name, "slug": slug.current, kind, neighborhood, area, size, workStyle }\n  }\n': COMPANY_DETAIL_QUERY_RESULT;
     '\n  *[_type == "company" && defined(slug.current)].slug.current\n': COMPANY_SLUGS_QUERY_RESULT;
     '\n  *[_type == "resource" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    detail,\n    pricing,\n    author,\n    featured,\n    "topics": topics[]->name,\n    "worksWith": worksWith[]->name\n  }\n': RESOURCES_LIST_QUERY_RESULT;
+    '\n  *[_type == "resource" && slug.current == $slug][0] {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    pricing,\n    angle,\n    area,\n    author,\n    authorNote,\n    "worksWith": worksWith[]->name,\n    worksWithNote,\n    testedNote,\n    testedOn,\n    resourceUrl,\n    website,\n    lastChecked,\n    description,\n    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },\n    "topics": topics[]->{ _id, name, "slug": slug.current },\n    "related": *[_type == "resource" && _id != ^._id && defined(slug.current)]\n      | order(\n          (\n            coalesce(count((topics[]._ref)[@ in ^.^.topics[]._ref]), 0)\n            + coalesce(count((worksWith[]._ref)[@ in ^.^.worksWith[]._ref]), 0)\n          ) desc,\n          name asc\n        )\n      [0...3] { _id, name, "slug": slug.current, kind, pricing, angle }\n  }\n': RESOURCE_DETAIL_QUERY_RESULT;
+    '\n  *[_type == "resource" && defined(slug.current)].slug.current\n': RESOURCE_SLUGS_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

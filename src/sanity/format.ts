@@ -177,6 +177,14 @@ export function calendarDay(value: string | null | undefined): string | undefine
   );
 }
 
+/** "Dec 2026": a Sanity `date` field to the month (a resource's Tested). UTC, as calendarDate. */
+export function calendarMonth(value: string | null | undefined): string | undefined {
+  if (!value) return undefined;
+  return new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", year: "numeric" }).format(
+    new Date(value),
+  );
+}
+
 /** "December 2026": desktop list column group heading */
 export function monthTitle(iso: string): string {
   return part(new Date(iso), { month: "long", year: "numeric" });
