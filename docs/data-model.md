@@ -9,8 +9,9 @@ Event ──venue──────────▶ Place ◀──usual place─
   ├──organizer──▶ Group
   └──organizer──▶ Company ──site stack──▶ Stack
                      └──signals (a fixed list of five)
+Resource ──works with──▶ Stack
 
-Event, Group, Place, Company ──topics──▶ Topic
+Event, Group, Place, Company, Resource ──topics──▶ Topic
 ```
 
 - Five **content collections**: Event, Group, Place, Company, Resource (Pick comes later). An Event can link to the Place it happens at and the Group or Company that runs it.
@@ -120,14 +121,21 @@ Tools to use and things to read. Not limited to the Bay Area (see `docs/scope.md
 
 | Field | Webflow type | Sanity type | Notes |
 |---|---|---|---|
-| `kind` | Option: Tool, Library or framework, Article or guide, Course, Newsletter, Podcast or video, Book | `string` list | List grouping in the explorer |
+| `kind` | Option: Tool, Library or framework, Article or guide, Course, Newsletter, Podcast or video, Book | `string` list, required | Sets the list heading: seven kinds under six headings, since tools and libraries share one (Roy, 2026-12-23) |
 | `angle` | Option: Design-leaning, Build-leaning, Both | `string` list | Same as Event and Group |
 | `pricing` | Option: Free, Free tier, Paid, Open source | `string` list | |
 | `author` | Plain text | `string` | Person or organization behind it |
 | `worksWith` | Multi-reference → Stack | `array` of `reference` → `stack` | e.g. a library that works with Webflow or Next.js. Reuses the Stack collection. |
-| `testedNote` | Plain text | `string` | Optional: Roy's own note from using it ("tested as a Webflow code component, Dec 2026") |
+| `testedNote` | Plain text | `text`, titled "Field note" | Optional: Roy's own note from using it. Shown in a Callout |
+| `testedOn` | Date | `date` | Added 2026-12-23. Required when there is a field note, because a tool changes after it was tested. Shown as "Tested: Yes, Dec 2026" |
+| `resourceUrl` | Link | `url`, required | Added 2026-12-23. The resource itself ("Open resource"); the shared `website` is the maker's own site |
+| `detail` | Plain text | `string` | Added 2026-12-23. A few words for list rows: "12 min read", "Browser extension" |
+| `authorNote` | Plain text | `string` | Added 2026-12-23. One line on the author card |
+| `worksWithNote` | Plain text | `string` | Added 2026-12-23. One line on the stack card |
 
 The `area` shared field is optional here (most resources are online); leave it empty unless something is Bay Area-specific.
+
+**Built in Sanity on 2026-12-23** (`studio/schemaTypes/documents/resource.ts`) with the shared fields; the five added fields come from Roy's Figma frame, and all but `resourceUrl` are optional, their line hidden when empty. "More like this" ranks by shared topics and `worksWith` tools, then A–Z, with kinds mixed. Nine made-up sample resources exist for building the pages; their summaries start "Sample resource.", their field notes "Sample note." (a field note claims Roy tested something), and they are deleted before launch.
 
 ## How lists are grouped in the explorer
 
@@ -139,7 +147,7 @@ Each collection is grouped the way its readers think about it, not all the same 
 | Group | `kind`, always shown as headings, as in Roy's Figma (2026-12-19); within a kind, soonest next meetup first |
 | Place | `area`, always shown as headings (built 2026-12-22): areas in schema order, featured first then A–Z, places with no area last under "Elsewhere". Phones get `kind` chips above the list |
 | Company | None (A–Z), built 2026-12-23. Phones get `kind` chips above the list |
-| Resource | `kind` |
+| Resource | `kind`, always shown as headings (built 2026-12-24): Articles and guides, Tools and libraries, Courses, Newsletters, Podcasts and videos, Books; featured first then A–Z. Phones get chips for the same headings |
 
 ## Search filters per collection
 

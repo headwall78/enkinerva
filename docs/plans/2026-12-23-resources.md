@@ -1,6 +1,6 @@
 # Plan: Resources collection
 
-*2026-12-23. Status: Roy took all three recommendations. Steps 1 to 4 (schema, samples, list, page) done.*
+*2026-12-23. Status: done 2026-12-26. Roy took all three recommendations.*
 
 ## Goal
 

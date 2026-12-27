@@ -131,7 +131,7 @@ Each component's Figma description ends with its content mapping; this table is 
 | Group | Kind, Frequency, Format, Cost, Angle, Usually meets (`usualPlace`), Area, Last checked |
 | Place | Kind, Neighborhood, Cost, Area, Laptop-friendly, Hosts events, Nearest transit, Last checked |
 | Company | Kind, Size, Work style, Area, Site stack, Signals, Careers (`careersUrl`), Last checked |
-| Resource | Kind, Pricing, Author, Angle, Works with, Area, Tested (`testedNote`), Last checked |
+| Resource | Kind, Pricing, Author, Angle, Works with, Area, Tested (`testedOn`), Last checked |
 
 ## Not components (layout, built per page)
 
