@@ -6,14 +6,16 @@ import { defineQuery } from "next-sanity";
 // (`venue`, `usualPlace`) to link to it.
 
 // Query names must be unique across the app: TypeGen names the result type after them
-// (HOME_EVENTS_QUERY -> HOME_EVENTS_QUERY_RESULT in sanity.types.ts).
+// (HOME_QUERY -> HOME_QUERY_RESULT in sanity.types.ts).
 
 /**
- * Home page events: every event that hasn't ended since $since, soonest first, plus the
- * number still to come. An event without an end date counts as ended once it starts.
+ * Home page: every event that hasn't ended, soonest first, plus the Index counts.
+ * An event without an end date counts as ended once it starts. `counts` keys are the section ids
+ * in src/lib/nav.ts, and each count uses the same filter as that section's list, so the number
+ * always matches the page it links to.
  */
-export const HOME_EVENTS_QUERY = defineQuery(`{
-  "events": *[_type == "event" && defined(slug.current) && coalesce(endDate, startDate) >= $since]
+export const HOME_QUERY = defineQuery(`{
+  "events": *[_type == "event" && defined(slug.current) && coalesce(endDate, startDate) >= $now]
     | order(startDate asc) {
       _id,
       name,
@@ -25,7 +27,13 @@ export const HOME_EVENTS_QUERY = defineQuery(`{
       cost,
       kind
     },
-  "upcomingCount": count(*[_type == "event" && coalesce(endDate, startDate) >= $now])
+  "counts": {
+    "events": count(*[_type == "event" && defined(slug.current) && coalesce(endDate, startDate) >= $now]),
+    "groups": count(*[_type == "group" && defined(slug.current)]),
+    "places": count(*[_type == "place" && defined(slug.current)]),
+    "companies": count(*[_type == "company" && defined(slug.current)]),
+    "resources": count(*[_type == "resource" && defined(slug.current)])
+  }
 }`);
 
 /**

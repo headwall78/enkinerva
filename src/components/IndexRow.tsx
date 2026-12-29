@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 /**
@@ -17,7 +18,7 @@ export type IndexRowProps = {
 
 export function IndexRow({ title, count, href }: IndexRowProps) {
   return (
-    <a
+    <Link
       href={href}
       className="flex items-center justify-between border-t-default border-border-primary px-small py-xxsmall text-text-primary no-underline hover:pattern-hatch"
     >
@@ -26,6 +27,6 @@ export function IndexRow({ title, count, href }: IndexRowProps) {
         <span>{count}</span>
         <span aria-hidden="true">→</span>
       </span>
-    </a>
+    </Link>
   );
 }

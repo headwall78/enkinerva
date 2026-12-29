@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 
 /**
- * Hero stat: one live figure (This month · 12 · events in the guide).
+ * Hero stat: one live figure (Next 30 days · 12 · upcoming events).
  * Figma: Hero cell, Cell=Stat. Webflow: Hero > Hero stat (`hero-stat_component`).
  */
 export type HeroStatProps = {
   label: ReactNode;
-  /** A live count, e.g. events this month */
+  /** A live count, e.g. events in the next 30 days */
   value: ReactNode;
   caption: ReactNode;
 };

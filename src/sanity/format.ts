@@ -235,6 +235,17 @@ export function weekRange(now: Date): string {
     : `${start} – ${fmt(monday + 6, { month: "short", day: "numeric" })}`;
 }
 
+/**
+ * How many events start within the next `days` Bay Area days, today and the last day included.
+ * Expects events that haven't ended, so one that started earlier and is still on counts too.
+ */
+export function countStartingWithin(events: Dated[], now: Date, days: number): number {
+  const lastDay = bayDay(now) + days;
+  return events.filter(
+    ({ startDate }) => startDate !== null && bayDay(new Date(startDate)) <= lastDay,
+  ).length;
+}
+
 /** Days since Monday (Monday 0 … Sunday 6). 1970-01-01, day 0, was a Thursday. */
 function mondayIndex(day: number): number {
   return (((day + 3) % 7) + 7) % 7;

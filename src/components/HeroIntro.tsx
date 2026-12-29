@@ -15,7 +15,8 @@ export type HeroIntroProps = {
   primaryText?: ReactNode;
   primaryHref: string;
   secondaryText?: ReactNode;
-  secondaryHref: string;
+  /** Null while that page doesn't exist yet: the action is left out, so there's no dead link. */
+  secondaryHref: string | null;
 };
 
 export function HeroIntro({
@@ -40,19 +41,19 @@ export function HeroIntro({
       </div>
       <div className="flex flex-col items-stretch gap-tiny md:flex-row md:items-center md:gap-xxsmall">
         <Button text={primaryText} href={primaryHref} />
-        <div className="hidden md:flex">
-          <Button
-            text={secondaryText}
-            href={secondaryHref}
-            variant="secondary"
-          />
-        </div>
-        <a
-          href={secondaryHref}
-          className="font-heading text-label uppercase text-link-primary md:hidden"
-        >
-          {secondaryText} →
-        </a>
+        {secondaryHref && (
+          <>
+            <div className="hidden md:flex">
+              <Button text={secondaryText} href={secondaryHref} variant="secondary" />
+            </div>
+            <a
+              href={secondaryHref}
+              className="font-heading text-label uppercase text-link-primary md:hidden"
+            >
+              {secondaryText} →
+            </a>
+          </>
+        )}
       </div>
     </div>
   );

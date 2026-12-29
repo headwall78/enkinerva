@@ -1,6 +1,4 @@
 import { BoxRow } from "@/components/BoxRow";
-import { Card } from "@/components/Card";
-import { Fact, FactsGrid } from "@/components/Fact";
 import { HeroIndex } from "@/components/HeroIndex";
 import { MobileHeader } from "@/components/MobileHeader";
 import { HeroIntro } from "@/components/HeroIntro";
@@ -9,7 +7,6 @@ import { HeroNextUp } from "@/components/HeroNextUp";
 import { HeroStat } from "@/components/HeroStat";
 import { ScrollStrip } from "@/components/ScrollStrip";
 import { SectionHeader } from "@/components/SectionHeader";
-import { Tag } from "@/components/Tag";
 import {
   areaLabel,
   costLabel,
@@ -19,27 +16,16 @@ import {
   shortDate,
   timeOfDay,
 } from "@/sanity/format";
-import { EVENTS_HREF, utilities } from "@/lib/nav";
-import { getHomeEvents } from "@/sanity/home";
-
-// Placeholder counts until Groups, Places, Companies and Resources exist in Sanity.
-const placeholderIndexRows = [
-  { title: "Groups", count: "41", href: "#" },
-  { title: "Places", count: "118", href: "#" },
-  { title: "Companies", count: "64", href: "#" },
-  { title: "Resources", count: "30", href: "#" },
-];
+import { homeIndexRows } from "@/lib/home-index";
+import { aboutItem, EVENTS_HREF, sections, utilities } from "@/lib/nav";
+import { getHome } from "@/sanity/home";
 
 // The hero as Figma's "Home / Hero / Desktop" lays it out: cells on a Border/primary backing,
 // 2px gaps as the rules. Column ratios and row heights are the Figma frame's (718/359/359,
-// 358/478/240/358; 438 and 346px). Lab layout only: the real page grid comes later.
-// Next up, the This month stat and the Events count come from Sanity.
-async function HeroLab() {
-  const { nextUp, thisMonthCount, upcomingCount } = await getHomeEvents();
-  const indexRows = [
-    { title: "Events", count: String(upcomingCount), href: EVENTS_HREF },
-    ...placeholderIndexRows,
-  ];
+// 358/478/240/358; 438 and 346px).
+// Next up, the Next 30 days stat and the Index counts come from Sanity.
+async function Hero() {
+  const { nextUp, next30DaysCount, counts } = await getHome();
 
   return (
     <div className="flex flex-col gap-rule border-y-default border-border-primary bg-border-primary">
@@ -49,8 +35,8 @@ async function HeroLab() {
             eyebrow="Nº 01 / A field guide · Bay Area"
             headline="Build the web in the Bay."
             intro="Events, groups, places and companies for people who design and build for the web. Checked by hand, weekly."
-            primaryHref="#"
-            secondaryHref="#"
+            primaryHref={EVENTS_HREF}
+            secondaryHref={aboutItem.href}
           />
         </div>
         <HeroMedia label="Image 01 · portrait 3:4" mobileLabel="Image 01" />
@@ -61,9 +47,9 @@ async function HeroLab() {
             variant="pattern"
           />
           <HeroStat
-            label="This month"
-            value={String(thisMonthCount)}
-            caption="events in the guide"
+            label="Next 30 days"
+            value={String(next30DaysCount)}
+            caption={next30DaysCount === 1 ? "upcoming event" : "upcoming events"}
           />
         </div>
       </div>
@@ -89,12 +75,12 @@ async function HeroLab() {
             date="Soon"
             title="Nothing on the calendar yet"
             meta="New events are added every week."
-            href="#"
+            href={EVENTS_HREF}
             linkText="Browse the guide"
           />
         )}
         <div className="hidden md:block">
-          <HeroIndex rows={indexRows} />
+          <HeroIndex rows={homeIndexRows(sections, counts)} />
         </div>
       </div>
       <ScrollStrip
@@ -106,161 +92,50 @@ async function HeroLab() {
   );
 }
 
-// Stage 11: Box rows filled from Sanity, soonest first; the next event gets the Peach Date box.
+// The next five events, soonest first; the next one gets the Peach Date box. With none to show, the
+// section is left out: the hero's Next up cell already says so.
 async function ComingUp() {
-  const { upcoming } = await getHomeEvents();
+  const { upcoming } = await getHome();
+  if (upcoming.length === 0) return null;
 
   return (
-    // id: the Events links (rail, footer, mobile back link) land here until /events exists.
-    // scroll-mt clears the sticky mobile header (58px; xlarge is 32px on mobile, so twice it).
-    <section
-      id="coming-up"
-      className="flex scroll-mt-[calc(var(--_layout---spacing--xlarge)*2)] flex-col gap-xxsmall md:scroll-mt-xlarge"
-    >
-      <h2 className="font-heading text-label uppercase text-text-secondary">
-        Coming up · from Sanity
-      </h2>
-      {upcoming.length === 0 ? (
-        <p className="font-body text-small text-text-secondary">
-          No upcoming events in Sanity. Publish one in the Studio and it appears here.
-        </p>
-      ) : (
-        <div className="flex flex-col [&>*+*]:-mt-xxxtiny">
-          {upcoming.map((event, index) =>
-            event.startDate ? (
-              <BoxRow
-                key={event._id}
-                name={event.name}
-                meta={joinMeta(
-                  timeOfDay(event.startDate),
-                  event.venueName ?? areaLabel(event.area),
-                  costLabel(event.cost),
-                )}
-                href={`/events/${event.slug}`}
-                dateTop={monthShort(event.startDate)}
-                dateMain={dayOfMonth(event.startDate)}
-                highlight={index === 0}
-              />
-            ) : null,
-          )}
-        </div>
-      )}
+    <section className="mx-auto flex max-w-[64rem] flex-col gap-xxsmall p-small md:p-large">
+      <SectionHeader title="Coming up" />
+      <div className="flex flex-col [&>*+*]:-mt-xxxtiny">
+        {upcoming.map((event, index) =>
+          event.startDate ? (
+            <BoxRow
+              key={event._id}
+              name={event.name}
+              meta={joinMeta(
+                timeOfDay(event.startDate),
+                event.venueName ?? areaLabel(event.area),
+                costLabel(event.cost),
+              )}
+              href={`/events/${event.slug}`}
+              dateTop={monthShort(event.startDate)}
+              dateMain={dayOfMonth(event.startDate)}
+              highlight={index === 0}
+            />
+          ) : null,
+        )}
+      </div>
     </section>
   );
 }
 
-// Stage 8–10 pilot: the four Webflow pilot components, converted from DevLink to Tailwind.
-// Compare with the "Components lab" page in Webflow. Replaced by the real home page later.
-export default function ComponentsLab() {
+/**
+ * The home page. Figma: Design > "Home / Hero / Desktop" (10333:6897) and "Home / Hero / Mobile"
+ * (10333:6999). The top bar and footer come from the root layout. Figma's page ends at the hero;
+ * Coming up is an addition, so "Scroll to open the guide" leads to something.
+ */
+export default function HomePage() {
   return (
     <>
       <MobileHeader actions={utilities} />
-      <HeroLab />
-      <main className="mx-auto flex max-w-[64rem] flex-col gap-large p-small md:p-large">
-        <h1 className="font-heading text-label uppercase text-text-secondary">
-          Components lab
-        </h1>
-
+      <main>
+        <Hero />
         <ComingUp />
-
-        <section className="flex flex-col gap-xxsmall">
-          <h2 className="font-heading text-label uppercase text-text-secondary">
-            Tag
-          </h2>
-          <div className="flex flex-wrap gap-xtiny">
-            <Tag text="Outline" />
-            <Tag text="Active" variant="active" />
-            <Tag text="Selected" variant="selected" />
-          </div>
-        </section>
-
-        <section className="flex flex-col gap-xxsmall">
-          <h2 className="font-heading text-label uppercase text-text-secondary">
-            Box row
-          </h2>
-          <div className="flex flex-col [&>*+*]:-mt-xxxtiny">
-            <BoxRow
-              name="Design Systems Day"
-              meta="Online · Talks · Free"
-              href="#"
-              dateTop="Dec"
-              dateMain="12"
-            />
-            <BoxRow
-              name="Figma Friends Meetup"
-              meta="6:30 pm · SoMa · Free"
-              href="#"
-              dateTop="Thu"
-              dateMain="11"
-              highlight
-            />
-            <BoxRow
-              name="Refactoring UI"
-              meta="Paid · Visual design"
-              href="#"
-              dateTop="Book"
-              dateMain="03"
-            />
-          </div>
-        </section>
-
-        <section className="flex flex-col gap-xxsmall">
-          <h2 className="font-heading text-label uppercase text-text-secondary">
-            Hero next up
-          </h2>
-          <div className="border-default border-border-primary md:h-[21.625rem] md:w-[15rem]">
-            <HeroNextUp
-              date="Dec 12"
-              title="Interface Week SF"
-              meta="Fort Mason · San Francisco"
-              href="#"
-            />
-          </div>
-        </section>
-
-        {/* Detail page parts in every state, since the live event pages only show the states
-            their data reaches (one event: no "More like this", so no band header). */}
-        <section className="flex flex-col gap-xxsmall">
-          <h2 className="font-heading text-label uppercase text-text-secondary">
-            Detail page parts
-          </h2>
-          <div className="flex flex-col gap-medium">
-            <SectionHeader title="More like this" variant="band" />
-            <SectionHeader title="About this event" rightLabel="Same topics" />
-            <FactsGrid>
-              <Fact label="Date" value="Dec 12–14, 2026" tone="alternate" />
-              <Fact label="Where" value="Fort Mason Center, SF" />
-              <Fact label="Cost" />
-              <Fact label="Angle" value="Both" />
-              <Fact label="Format" value="In person" />
-              <Fact label="Organizer" />
-              <Fact label="Area" value="San Francisco" />
-              <Fact label="Last checked" value="Dec 1, 2026" tone="peach" />
-            </FactsGrid>
-            <div className="grid grid-cols-1 gap-small md:grid-cols-3">
-              <Card
-                eyebrow="Venue / Place"
-                title="Fort Mason Center"
-                meta="Marina, San Francisco"
-                surface="deep-teal"
-                href="#"
-              />
-              <Card
-                eyebrow="Organized by / Group"
-                title="SF Design Engineers"
-                meta="Monthly talks"
-                surface="foreground"
-                href="#"
-              />
-              <Card eyebrow="Topics">
-                <div className="flex flex-wrap gap-xtiny">
-                  <Tag text="Design systems" />
-                  <Tag text="Motion" />
-                </div>
-              </Card>
-            </div>
-          </div>
-        </section>
       </main>
     </>
   );

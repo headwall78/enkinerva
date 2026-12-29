@@ -15,6 +15,7 @@ import {
   companyWorkStyleLabel,
   companyNumbers,
   costLabel,
+  countStartingWithin,
   dateRange,
   dayOfMonth,
   directionsUrl,
@@ -66,6 +67,19 @@ test("month boundaries follow Bay Area time", () => {
   // 07:00 UTC on Jan 1 is 11 pm on Dec 31 in San Francisco.
   assert.equal(monthKey(new Date("2027-01-01T07:00:00.000Z")), "2026-12");
   assert.equal(monthKey(new Date("2027-01-01T09:00:00.000Z")), "2027-01");
+});
+
+test("countStartingWithin counts Bay Area days, the last one included", () => {
+  const now = new Date("2026-12-29T20:00:00.000Z"); // Dec 29, noon in San Francisco
+  const count = (...startDates: (string | null)[]) =>
+    countStartingWithin(startDates.map((startDate) => ({ startDate })), now, 30);
+
+  // Jan 28 is day 30, whatever the hour; 11:30 pm that day is already Jan 29 in UTC.
+  assert.equal(count("2027-01-15T01:00:00.000Z", "2027-01-29T07:30:00.000Z"), 2);
+  assert.equal(count("2027-01-29T09:00:00.000Z"), 0); // Jan 29, 1 am
+  assert.equal(count("2026-12-28T17:00:00.000Z"), 1); // started yesterday, still on
+  assert.equal(count(null), 0);
+  assert.equal(count(), 0);
 });
 
 test("labels map schema values and fall back to the raw value", () => {
