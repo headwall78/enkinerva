@@ -11,8 +11,8 @@ import { DetailHeader } from "@/components/DetailHeader";
 import { Fact, FactsGrid } from "@/components/Fact";
 import { MobileHeader } from "@/components/MobileHeader";
 import { SectionHeader } from "@/components/SectionHeader";
-import { Tag } from "@/components/Tag";
-import { GROUPS_HREF } from "@/lib/nav";
+import { TagLinks } from "@/components/TagLinks";
+import { GROUPS_HREF, topicLinks } from "@/lib/nav";
 import { dataset, projectId } from "@/sanity/env";
 import {
   angleLabel,
@@ -83,7 +83,7 @@ async function GroupDetail({ params }: Pick<PageProps<"/groups/[slug]">, "params
 
   const next = group.calendarFeedUrl ? await getNextMeetup(group.calendarFeedUrl) : null;
   const kind = groupKindLabel(group.kind);
-  const topics = group.topics ?? [];
+  const topics = topicLinks(group.topics);
   const upcoming = group.upcoming?.startDate ? group.upcoming : null;
   const path = `/groups/${group.slug}`;
   // Calendar apps subscribe to webcal:// links; the feed itself is the same address.
@@ -194,11 +194,7 @@ async function GroupDetail({ params }: Pick<PageProps<"/groups/[slug]">, "params
               )}
               {topics.length > 0 && (
                 <Card eyebrow="Topics">
-                  <div className="flex flex-wrap gap-xtiny">
-                    {topics.map((topic) => (
-                      <Tag key={topic._id} text={topic.name} />
-                    ))}
-                  </div>
+                  <TagLinks items={topics} />
                 </Card>
               )}
             </div>

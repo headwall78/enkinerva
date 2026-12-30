@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { type ReactNode, Suspense } from "react";
 import { BoxRow } from "@/components/BoxRow";
@@ -9,9 +8,9 @@ import { DetailHeader } from "@/components/DetailHeader";
 import { MobileHeader } from "@/components/MobileHeader";
 import { MobileTabBar } from "@/components/MobileTabBar";
 import { SectionHeader } from "@/components/SectionHeader";
-import { Tag } from "@/components/Tag";
+import { TagLinks } from "@/components/TagLinks";
 import type { EntryRow } from "@/lib/guide";
-import { aboutItem, sections, SUGGEST_HREF, topicHref, utilities } from "@/lib/nav";
+import { aboutItem, sections, SUGGEST_HREF, topicHref, topicLinks, utilities } from "@/lib/nav";
 import { getGuide } from "@/sanity/guide";
 import { getTopics } from "@/sanity/topic";
 import { entriesLine, relatedTopics, topicEntries } from "../topic";
@@ -163,21 +162,7 @@ async function TopicDetail({ params }: Pick<Props, "params">) {
       {related.length > 0 && (
         <Section>
           <SectionHeader title="Related topics" variant="band" />
-          <ul className="flex flex-wrap gap-xtiny">
-            {related.map((item) => (
-              <li key={item._id}>
-                <Link href={topicHref(item.slug ?? "")} className="flex no-underline focus-visible:focus-ring">
-                  <Tag
-                    text={
-                      <>
-                        {item.name} <span aria-hidden="true">→</span>
-                      </>
-                    }
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <TagLinks items={topicLinks(related)} arrow />
         </Section>
       )}
     </main>

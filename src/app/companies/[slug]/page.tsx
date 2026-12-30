@@ -13,7 +13,8 @@ import { Fact, FactsGrid } from "@/components/Fact";
 import { MobileHeader } from "@/components/MobileHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Tag } from "@/components/Tag";
-import { COMPANIES_HREF } from "@/lib/nav";
+import { TagLinks } from "@/components/TagLinks";
+import { COMPANIES_HREF, topicLinks } from "@/lib/nav";
 import { getCompany, getCompanySlugs } from "@/sanity/company";
 import { dataset, projectId } from "@/sanity/env";
 import {
@@ -82,7 +83,7 @@ async function CompanyDetail({ params }: Pick<PageProps<"/companies/[slug]">, "p
   const kind = companyKindLabel(company.kind);
   const stack = (company.stack ?? []).filter((name): name is string => Boolean(name));
   const signals = company.signals ?? [];
-  const topics = company.topics ?? [];
+  const topics = topicLinks(company.topics);
   const path = `/companies/${company.slug}`;
 
   return (
@@ -189,11 +190,7 @@ async function CompanyDetail({ params }: Pick<PageProps<"/companies/[slug]">, "p
               )}
               {topics.length > 0 && (
                 <Card eyebrow="Topics">
-                  <div className="flex flex-wrap gap-xtiny">
-                    {topics.map((topic) => (
-                      <Tag key={topic._id} text={topic.name} />
-                    ))}
-                  </div>
+                  <TagLinks items={topics} />
                 </Card>
               )}
             </div>

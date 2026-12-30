@@ -6,21 +6,21 @@ import { guideTopics, resultsLine, searchGuide } from "./results.ts";
 // Only the fields the results read; the real entries carry a few more.
 const guide = {
   events: [
-    { _id: "e1", name: "Interface Week", slug: "interface-week", summary: "Talks on motion", kind: "conference", startDate: "2027-01-14T17:00:00.000Z", venueName: "Fort Mason", area: "sf", cost: "paid", topics: null },
-    { _id: "e2", name: "Motion Night", slug: "motion-night", summary: "Demos", kind: "talk", startDate: "2027-01-22T02:30:00.000Z", venueName: null, area: "east-bay", cost: "free", topics: ["Motion"] },
+    { _id: "e1", name: "Interface Week", slug: "interface-week", summary: "Talks on motion", kind: "conference", startDate: "2027-01-14T17:00:00.000Z", venueName: "Fort Mason", area: "sf", cost: "paid", topics: null, topicSlugs: null },
+    { _id: "e2", name: "Motion Night", slug: "motion-night", summary: "Demos", kind: "talk", startDate: "2027-01-22T02:30:00.000Z", venueName: null, area: "east-bay", cost: "free", topics: ["Motion"], topicSlugs: ["motion"] },
   ],
   groups: [
-    { _id: "g1", name: "Coders", slug: "coders", summary: null, kind: "meetup", frequency: "monthly", usualPlaceName: null, area: "east-bay", cost: "free", topics: ["Motion"], next: { start: "2027-01-06", allDay: true } },
-    { _id: "g2", name: "Circle", slug: "circle", summary: null, kind: "online-community", frequency: "always-on", usualPlaceName: null, area: "online", cost: "free", topics: ["Motion", "Prototyping"], next: null },
+    { _id: "g1", name: "Coders", slug: "coders", summary: null, kind: "meetup", frequency: "monthly", usualPlaceName: null, area: "east-bay", cost: "free", topics: ["Motion"], topicSlugs: ["motion"], next: { start: "2027-01-06", allDay: true } },
+    { _id: "g2", name: "Circle", slug: "circle", summary: null, kind: "online-community", frequency: "always-on", usualPlaceName: null, area: "online", cost: "free", topics: ["Motion", "Prototyping"], topicSlugs: ["motion", "prototyping"], next: null },
   ],
   places: [
-    { _id: "p1", name: "Rosa", slug: "rosa", summary: null, kind: "cafe", neighborhood: "Mission", address: null, area: "sf", cost: null, topics: null },
+    { _id: "p1", name: "Rosa", slug: "rosa", summary: null, kind: "cafe", neighborhood: "Mission", address: null, area: "sf", cost: null, topics: null, topicSlugs: null },
   ],
   companies: [
-    { _id: "c1", name: "Arbor", slug: "arbor", summary: null, whyListed: null, kind: "agency", neighborhood: "SoMa", area: "sf", stack: ["Webflow"], topics: ["Prototyping"] },
+    { _id: "c1", name: "Arbor", slug: "arbor", summary: null, whyListed: null, kind: "agency", neighborhood: "SoMa", area: "sf", stack: ["Webflow"], topics: ["Prototyping"], topicSlugs: ["prototyping"] },
   ],
   resources: [
-    { _id: "r1", name: "Notes", slug: "notes", summary: null, kind: "newsletter", detail: "Weekly", pricing: "free", author: null, topics: ["Motion"], worksWith: null },
+    { _id: "r1", name: "Notes", slug: "notes", summary: null, kind: "newsletter", detail: "Weekly", pricing: "free", author: null, topics: ["Motion"], topicSlugs: ["motion"], worksWith: null },
   ],
 } as unknown as Guide;
 
@@ -58,7 +58,11 @@ test("nothing typed gives no results, not all of them", () => {
 });
 
 test("guideTopics: every topic in use, the most used first, then A–Z", () => {
-  assert.deepEqual(guideTopics(guide), ["Motion", "Prototyping"]);
+  const topics = ["Alpha", "Prototyping", "Unused", "Motion"].map((name) => ({ _id: name, name, slug: name.toLowerCase(), summary: null }));
+  const names = (from: Guide) => guideTopics(from, topics).map(({ name }) => name);
+  assert.deepEqual(names(guide), ["Motion", "Prototyping"]);
+  const places = [{ topicSlugs: ["alpha", null] }, { topicSlugs: ["alpha"] }];
+  assert.deepEqual(names({ ...guide, places } as unknown as Guide), ["Motion", "Alpha", "Prototyping"]);
 });
 
 test("resultsLine: one, several, none, and before anything is typed", () => {

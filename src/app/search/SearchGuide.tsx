@@ -7,10 +7,10 @@ import { NoMatches } from "@/components/NoMatches";
 import { PatternTile } from "@/components/PatternTile";
 import { SearchField } from "@/components/SearchField";
 import { SectionHeader } from "@/components/SectionHeader";
-import { Tag } from "@/components/Tag";
+import { TagLinks, type TagLinksProps } from "@/components/TagLinks";
 import type { Guide } from "@/lib/guide";
 import { SEARCH_HREF, searchHref } from "@/lib/nav";
-import { guideTopics, resultsLine, searchGuide } from "./results";
+import { resultsLine, searchGuide } from "./results";
 
 /** Longer than any real search; keeps a pasted page of text out of the address. */
 const MAX_LENGTH = 100;
@@ -19,6 +19,12 @@ const isTouch = () => window.matchMedia("(pointer: coarse)").matches;
 /** Safari refuses a page that changes its address too often, so wait for a pause in typing. */
 const PAUSE_MS = 300;
 
+type SearchGuideProps = {
+  guide: Guide;
+  /** Pages to start from while nothing is typed */
+  topics: TagLinksProps["items"];
+};
+
 /**
  * Site-wide search: a field, and what it finds in all five collections, as you type. Runs in the
  * browser on the lists the page came with (decision 0002: search stays light).
@@ -26,7 +32,7 @@ const PAUSE_MS = 300;
  * The search is kept in the address (/search?q=motion), so it can be shared and Back returns to
  * it. The address is only known in the browser; until then the page shows the field alone.
  */
-export function SearchGuide({ guide }: { guide: Guide }) {
+export function SearchGuide(props: SearchGuideProps) {
   return (
     <Suspense
       fallback={
@@ -35,12 +41,12 @@ export function SearchGuide({ guide }: { guide: Guide }) {
         </SearchForm>
       }
     >
-      <Search guide={guide} />
+      <Search {...props} />
     </Suspense>
   );
 }
 
-function Search({ guide }: { guide: Guide }) {
+function Search({ guide, topics }: SearchGuideProps) {
   const inAddress = (useSearchParams().get("q") ?? "").slice(0, MAX_LENGTH);
   const [query, setQuery] = useState(inAddress);
   // The address as last seen, and as last written from here. When it changes to something this
@@ -91,13 +97,12 @@ function Search({ guide }: { guide: Guide }) {
     unsaved.current = () => save(text);
     timer.current = setTimeout(unsaved.current, PAUSE_MS);
   };
-  const jumpTo = (text: string) => {
-    setQuery(text);
-    save(text);
+  const clear = () => {
+    setQuery("");
+    save("");
   };
 
   const results = useMemo(() => searchGuide(guide, query), [guide, query]);
-  const topics = useMemo(() => guideTopics(guide), [guide]);
   const total = Object.values(guide).flat().length;
   const found = results.reduce((sum, { rows }) => sum + rows.length, 0);
   const typed = query.trim();
@@ -125,23 +130,7 @@ function Search({ guide }: { guide: Guide }) {
       {!typed && topics.length > 0 && (
         <section className="flex flex-col gap-xxsmall border-t-default border-border-primary pt-small">
           <SectionHeader title="Start with a topic" />
-          <ul className="flex flex-wrap gap-xtiny">
-            {topics.map((topic) => (
-              <li key={topic}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    jumpTo(topic);
-                    // The topics go away once there are results; keep the keyboard's place.
-                    if (!isTouch()) field.current?.focus();
-                  }}
-                  className="flex cursor-pointer focus-visible:focus-ring"
-                >
-                  <Tag text={topic} />
-                </button>
-              </li>
-            ))}
-          </ul>
+          <TagLinks items={topics} />
         </section>
       )}
 
@@ -152,7 +141,7 @@ function Search({ guide }: { guide: Guide }) {
             heading={`Nothing in the guide matches “${typed}”.`}
             hint="Search looks at names, summaries, kinds, places, topics and tools. Try fewer words or a shorter one."
             onClear={() => {
-              jumpTo("");
+              clear();
               field.current?.focus();
             }}
             gutter=""

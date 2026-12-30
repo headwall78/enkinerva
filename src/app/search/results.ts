@@ -22,6 +22,9 @@ import {
   searchWords,
 } from "../../lib/search.ts";
 import type { EntryKind } from "../../lib/submission";
+import type { TOPICS_QUERY_RESULT } from "../../sanity/sanity.types";
+
+type Topic = TOPICS_QUERY_RESULT[number];
 
 /** Results from one collection, as Box rows. */
 export type ResultGroup = { kind: EntryKind; title: string; rows: EntryRow[] };
@@ -76,13 +79,16 @@ export function searchGuide(guide: Guide, query: string): ResultGroup[] {
   ].filter(({ rows }) => rows.length > 0);
 }
 
-/** Every topic an entry carries, the most used first, then A–Z. */
-export function guideTopics(guide: Guide): string[] {
-  const counts = new Map<string, number>();
+/** The topics in use, the most used first, then A–Z: what the page offers before anything is typed. */
+export function guideTopics(guide: Guide, topics: Topic[]): Topic[] {
+  const counts = new Map<string | null, number>();
   for (const entry of Object.values(guide).flat()) {
-    for (const topic of entry.topics ?? []) if (topic) counts.set(topic, (counts.get(topic) ?? 0) + 1);
+    for (const slug of entry.topicSlugs ?? []) counts.set(slug, (counts.get(slug) ?? 0) + 1);
   }
-  return [...counts].sort(([a, x], [b, y]) => y - x || a.localeCompare(b, "en")).map(([topic]) => topic);
+  const uses = (topic: Topic) => counts.get(topic.slug) ?? 0;
+  return topics
+    .filter((topic) => uses(topic) > 0)
+    .sort((a, b) => uses(b) - uses(a) || (a.name ?? "").localeCompare(b.name ?? "", "en"));
 }
 
 /** The line under the search field, which screen readers hear when it changes. */

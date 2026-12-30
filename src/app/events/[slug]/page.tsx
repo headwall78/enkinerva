@@ -11,8 +11,8 @@ import { DetailHeader } from "@/components/DetailHeader";
 import { Fact, FactsGrid } from "@/components/Fact";
 import { MobileHeader } from "@/components/MobileHeader";
 import { SectionHeader } from "@/components/SectionHeader";
-import { Tag } from "@/components/Tag";
-import { EVENTS_HREF } from "@/lib/nav";
+import { TagLinks } from "@/components/TagLinks";
+import { EVENTS_HREF, topicLinks } from "@/lib/nav";
 import { getEvent, getEventSlugs } from "@/sanity/event";
 import { dataset, projectId } from "@/sanity/env";
 import {
@@ -97,7 +97,7 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
   const kind = kindLabel(event.kind);
   const hasImage = Boolean(event.image?.asset);
   const hasDescription = Boolean(event.description?.length);
-  const topics = event.topics ?? [];
+  const topics = topicLinks(event.topics);
   const related = event.related.filter((item) => item.startDate);
   const organizer = event.organizer;
   const organizerTo = organizerLink(organizer);
@@ -208,11 +208,7 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
               )}
               {topics.length > 0 && (
                 <Card eyebrow="Topics">
-                  <div className="flex flex-wrap gap-xtiny">
-                    {topics.map((topic) => (
-                      <Tag key={topic._id} text={topic.name} />
-                    ))}
-                  </div>
+                  <TagLinks items={topics} />
                 </Card>
               )}
             </div>

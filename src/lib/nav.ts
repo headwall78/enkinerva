@@ -31,6 +31,13 @@ export function topicHref(slug: string): string {
   return `/topics/${slug}`;
 }
 
+/** Topics as Tag links. Sanity requires a slug, so one without has no page to open and is left out. */
+export function topicLinks(topics: { _id: string; name: string | null; slug: string | null }[] | null) {
+  return (topics ?? []).flatMap(({ _id, name, slug }) =>
+    slug ? [{ id: _id, text: name, href: topicHref(slug) }] : [],
+  );
+}
+
 export const sections: NavItem[] = [
   { id: "events", label: "Events", href: EVENTS_HREF, icon: "calendar" },
   { id: "groups", label: "Groups", href: GROUPS_HREF, icon: "users" },

@@ -11,8 +11,8 @@ import { DetailHeader } from "@/components/DetailHeader";
 import { Fact, FactsGrid } from "@/components/Fact";
 import { MobileHeader } from "@/components/MobileHeader";
 import { SectionHeader } from "@/components/SectionHeader";
-import { Tag } from "@/components/Tag";
-import { PLACES_HREF } from "@/lib/nav";
+import { TagLinks } from "@/components/TagLinks";
+import { PLACES_HREF, topicLinks } from "@/lib/nav";
 import { dataset, projectId } from "@/sanity/env";
 import {
   areaLabel,
@@ -91,7 +91,7 @@ async function PlaceDetail({ params }: Pick<PageProps<"/places/[slug]">, "params
   if (!place) notFound();
 
   const kind = placeKindLabel(place.kind);
-  const topics = place.topics ?? [];
+  const topics = topicLinks(place.topics);
   const path = `/places/${place.slug}`;
   const directions = directionsUrl(place);
   const { lat, lng } = place.location ?? {};
@@ -203,11 +203,7 @@ async function PlaceDetail({ params }: Pick<PageProps<"/places/[slug]">, "params
               })}
               {topics.length > 0 && (
                 <Card eyebrow="Topics">
-                  <div className="flex flex-wrap gap-xtiny">
-                    {topics.map((topic) => (
-                      <Tag key={topic._id} text={topic.name} />
-                    ))}
-                  </div>
+                  <TagLinks items={topics} />
                 </Card>
               )}
             </div>

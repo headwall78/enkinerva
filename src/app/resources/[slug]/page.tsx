@@ -12,8 +12,8 @@ import { DetailHeader } from "@/components/DetailHeader";
 import { Fact, FactsGrid } from "@/components/Fact";
 import { MobileHeader } from "@/components/MobileHeader";
 import { SectionHeader } from "@/components/SectionHeader";
-import { Tag } from "@/components/Tag";
-import { RESOURCES_HREF } from "@/lib/nav";
+import { TagLinks } from "@/components/TagLinks";
+import { RESOURCES_HREF, topicLinks } from "@/lib/nav";
 import { dataset, projectId } from "@/sanity/env";
 import {
   angleLabel,
@@ -80,7 +80,7 @@ async function ResourceDetail({ params }: Pick<PageProps<"/resources/[slug]">, "
   const kind = resourceKindLabel(resource.kind);
   const worksWith = (resource.worksWith ?? []).filter((name): name is string => Boolean(name));
   const tested = calendarMonth(resource.testedOn);
-  const topics = resource.topics ?? [];
+  const topics = topicLinks(resource.topics);
   const path = `/resources/${resource.slug}`;
 
   return (
@@ -170,11 +170,7 @@ async function ResourceDetail({ params }: Pick<PageProps<"/resources/[slug]">, "
               )}
               {topics.length > 0 && (
                 <Card eyebrow="Topics">
-                  <div className="flex flex-wrap gap-xtiny">
-                    {topics.map((topic) => (
-                      <Tag key={topic._id} text={topic.name} />
-                    ))}
-                  </div>
+                  <TagLinks items={topics} />
                 </Card>
               )}
             </div>

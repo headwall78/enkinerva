@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { collections, searchHref, sections, sitePages, suggestHref, topicHref, utilities } from "./nav.ts";
+import { collections, searchHref, sections, sitePages, suggestHref, topicHref, topicLinks, utilities } from "./nav.ts";
 import { entryKinds } from "./submission.ts";
 
 test("a collection's suggest link picks a type the form offers", () => {
@@ -34,4 +34,13 @@ test("searchHref carries the typed words safely, and is the plain page with none
 
 test("topicHref matches the address the Studio promises", () => {
   assert.equal(topicHref("design-systems"), "/topics/design-systems");
+});
+
+test("topicLinks opens each topic's page, and leaves out one without an address", () => {
+  const topics = [
+    { _id: "t1", name: "Motion", slug: "motion" },
+    { _id: "t2", name: "Broken", slug: null },
+  ];
+  assert.deepEqual(topicLinks(topics), [{ id: "t1", text: "Motion", href: "/topics/motion" }]);
+  assert.deepEqual(topicLinks(null), []);
 });
