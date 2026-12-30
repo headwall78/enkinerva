@@ -32,7 +32,7 @@ Submission (private) ──entry──▶ Event, Group, Place, Company or Resour
 | `topics` | Multi-reference → Topic | `array` of `reference` → `topic` | Cross-type filter |
 | `website` | Link | `url` | |
 | `image` | Image | `image` with `alt` | Alt text required |
-| `featured` | Switch | `boolean` | Pin to the top of lists |
+| `featured` | Switch | `boolean` | Pin to the top of lists; also puts the entry in "Start here" on the page of every topic it has |
 | `thanksTo` | – | `string` | Added 2026-12-29. Optional credit for whoever suggested or corrected the entry, typed in by Roy, only when they ticked "Mention me". Shown at the end of the page: "Last checked Dec 1, 2026 · Thanks to Ana" |
 | `lastChecked` | Date | `date` | Shown publicly as "Checked Dec 2026"; drives a re-check reminder. Set by hand, not the system "updated" date (that changes on any edit). Sanity: `initialValue` is today. Webflow has no CMS defaults, so show `lastChecked` if set, else the built-in Created On (conditional visibility) |
 | `sourceNote` | Plain text | `string` | Internal: where the information came from. Not shown on the site. |
@@ -186,7 +186,7 @@ Each collection is searched and filtered on its own (decision 0002). Every list 
 | Company | `kind`, `signals`, `siteStack`, `size`, `workStyle`, `area`, `topics` |
 | Resource | `kind`, `angle`, `pricing`, `worksWith`, `topics` |
 
-**Topic pages** (`/topics/<slug>`) list every entry with that topic, grouped by collection, for browsing across types.
+**Topic pages** (`/topics/<slug>`) list every entry with that topic, grouped by collection, for browsing across types (built 2026-12-29). Events are upcoming only, as in the Events list. "Start here" shows up to three `featured` entries, one from each collection before a second from any, and skips the event "Next up" already shows. Related topics are the ones that share the most entries. A topic with no entries is hidden from search engines.
 
 ## Later collections (not in version 1)
 

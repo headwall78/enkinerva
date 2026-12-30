@@ -39,10 +39,19 @@ Webflow's built-in site search returns plain results (title and snippet), not gr
 ### When to revisit
 
 - **Several hundred entries:** the lists get too big to send with the page. Move the matching to the server; the page and its address stay the same.
-- **Topic pages:** once they exist, the topic buttons on the search page should link to them.
 - **Not built:** filters, the past-events archive (search covers upcoming events only), typo matching and highlighted words.
 
 ### Worth remembering
 
 - Safari blocks a page that changes its address too often, so the address waits for a 0.3-second pause in typing.
 - An address change that lands while a link is opening cancels the link. Any press on the page therefore saves the address first.
+
+## Amendment, 2026-12-29: topic pages
+
+*Roy took all three recommendations in the [topics plan](../plans/2026-12-29-topics.md).*
+
+- **Each topic has a page, `/topics/<slug>`,** built from the Figma "Topic / Desktop" frame. Topic labels on every entry and the topics on the search page link to it. Those search-page buttons used to run a search, which matches words; a topic page lists what was tagged.
+- **It filters the same five lists the collections load,** rather than asking Sanity a separate question. A separate query would be shorter but could count differently: ended events have to stay out, and a group's next meetup comes from its calendar, not Sanity.
+- **"Start here" uses the Featured tick,** so it is always someone's pick, never filled in automatically.
+
+**Trade-off:** Featured is one tick per entry, so an entry is featured in all of its topics at once. If that gets in the way once there is real content, give each topic its own list, picked and ordered in the Studio.

@@ -37,7 +37,7 @@ The same pattern holds for every row below.
 |---|---|---|---|---|
 | 1 | **Button** (Kit, done) | Style, Small, Icon position (Alternate removed 2026-12-06: Inverse mode does that job) | Label (text property, added 2026-12-06), Icon | Everywhere |
 | 2 | **Icon** | Name (13 icons) | – | Rail, tab bar, search, links |
-| 3 | **Tag** | Style: Outline (Default, Hover), Active (green filter, with ×), Selected (cream fill). Solid was folded into Selected (they looked the same); only Active is removable | Text (`topics`, `angle`, `kind`) | Topic chips, filter chips, row tags, kind chips, title chips |
+| 3 | **Tag** | Style: Outline (Default, Hover), Active (green filter, with ×), Selected (cream fill). Solid was folded into Selected (they looked the same); only Active is removable | Text (`topics`, `angle`, `kind`) | Topic chips, filter chips, row tags, kind chips, title chips. In code, linked topic chips are one shared part, `TagLinks` |
 | 4 | **Label tab** | Surface: Background, Peach | Text | Text on patterns and images ("Image 01", the rail wordmark style, top bar brand/status) |
 | 5 | **Date box** | Highlight: off/on (Peach) · Size: Desktop (112), Compact (72) | Top (`startDate` month, weekday or kind), Main (day or index) | All box rows |
 
@@ -48,12 +48,12 @@ The same pattern holds for every row below.
 | 6 | **Accent tile** | Preset: Teal fine, Peach bold, Panel medium, Peach fine, Green medium, Hairline | Border (boolean, on by default) | Small decorative nuggets in leftover grid spaces (see below) |
 | 7 | **Rail item** (exists as draft) | State: Default, Hover, Selected | Icon, Label | Desktop rail |
 | 8 | **Tab item** | State: Default, Selected | Icon, Label | Mobile tab bar |
-| 9 | **List row** (exists as draft) | State: Default, Hover, Selected · Size: Desktop, Mobile | `name`, `startDate`, place, `angle` tag | Explorer list |
+| 9 | **List row** (exists as draft) | State: Default, Hover, Selected · Size: Desktop, Mobile | `name`, `startDate`, place, `angle` tag | Explorer list. In lists that mix collections (topic pages) the `kind` is a green label above the name and there is no date |
 | 10 | **Box row** | Size: Desktop, Mobile · Highlight | `name`, meta line, Date box content, arrow | More like this, This week, Next up, Start here |
 | 11 | **Group heading** | State: Open, Closed | Title (month, kind, area), count | List column, topic list, mobile sticky headings |
 | 12 | **Section header** | Style: Default, Band (Peach bold lines, title on a navy tab; the closing section of each page, see 0004 amendment). Right label is a toggle, not a variant | Title, right label (Default only) | Every detail-panel section |
 | 13 | **Fact** | Content: Filled, Empty (added 2026-12-06: the Hairline accent tile fills the cell when the field has no value) | Label, value (one data-model field each) | Facts grids (desktop 4 columns, mobile 2) |
-| 14 | **Card** | Surface: Background, Foreground, Deep Teal · State: Default, Hover | Eyebrow, title (a reference's `name`), meta | Where and who, Featured |
+| 14 | **Card** | Surface: Background, Foreground, Deep Teal · State: Default, Hover | Eyebrow, title (a reference's `name`), meta | Where and who, Featured, topic counts. In code a Card is a link, or a button when pressing it acts on the same page ("View →" on a topic count) |
 | 15 | **Callout** | Tone: Deep Teal (cream border), Foreground, Peach (navy text) | Eyebrow, text (`whyListed`, `testedNote`, the About test) | Company, Resource, About |
 | 16 | **Index row** | State: Default, Hover, Selected | Number, title, count | About contents, hero index |
 | 17 | **Search bar** | Size: Desktop, Mobile | Placeholder, Filters button | List column. In code: `SearchField`, small in the lists and large on the search page (no Figma frame); no Filters button until the panel is designed |

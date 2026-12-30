@@ -17,7 +17,7 @@ I designed it in Figma and built it as a Next.js site, with Sanity for content a
 | **What** | A content site with a design system behind it: Figma → Next.js, with Webflow for tokens, Sanity for content, Vercel for hosting |
 | **My role** | Product idea, creative direction and every visual decision; directing and reviewing an AI-assisted build |
 | **Stack** | Figma · Webflow (Client-First) · Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · Sanity · Vercel |
-| **Live now** | Home page; events, groups, places, companies and resources, each with a list and detail pages; About; forms to suggest an entry and report a change; desktop and mobile layouts |
+| **Live now** | Home page; events, groups, places, companies and resources, each with a list and detail pages; topic pages; site-wide search; About; forms to suggest an entry and report a change; desktop and mobile layouts |
 | **Built** | December 2026, and ongoing |
 
 ## What to look at
@@ -47,7 +47,7 @@ flowchart LR
 - **The names match everywhere.** A Figma variable's code syntax is the CSS variable Webflow generates (`var(--_theme---background--primary)`), and Tailwind reads the same variables. A colour change is one edit in each tool, with no translating between naming schemes.
 - **Components go straight from Figma to code.** Each page is built from its Figma frame in React and Tailwind, at desktop and mobile sizes.
 - **Webflow holds the full set of tokens.** Its variables include line height, letter spacing and font weight, which Figma can't store as variables, plus a value for each breakpoint. `tokens.json` is read from them and checked against Figma.
-- **Sanity holds the content.** Publishing an event in the Studio updates the live site in seconds, without a rebuild.
+- **Sanity holds the content.** Publishing in the Studio updates the live site without a rebuild: in seconds while someone has the site open, otherwise within about an hour.
 
 ### Why not Webflow first?
 
@@ -80,9 +80,9 @@ Those are structural limits, not one-off bugs, so I switched to building from Fi
 
 Content lives in Sanity, a headless CMS. Editors fill in structured fields and the site decides how they look.
 
-- **One document type per kind of content** (Event, Group, Place, Company and Resource, plus Stack and Topic, which they share; see the [data model](docs/data-model.md)), with references between them: a topic is written once and linked from every entry that has it, an event names the group or company that organizes it and the place it happens at, a group names where it usually meets, and a company's site stack and the tools a resource works with are the same Stack entries. A plain-text field stays as a fallback for venues not worth their own entry.
+- **One document type per kind of content** (Event, Group, Place, Company and Resource, plus Stack and Topic, which they share; see the [data model](docs/data-model.md)), with references between them: a topic is written once, linked from every entry that has it, and gets a page that gathers them all, an event names the group or company that organizes it and the place it happens at, a group names where it usually meets, and a company's site stack and the tools a resource works with are the same Stack entries. A plain-text field stays as a fallback for venues not worth their own entry.
 - **Fields written for editors:** each one says what it does on the site ("Lists sort by this", "The event drops off the list once this has passed"), and the form is split into Content, Details and Internal tabs. Internal fields such as source notes never reach the site.
-- **Publish and it's live:** the site listens for published changes and refreshes the affected pages in seconds, with no rebuild or deploy.
+- **Publish without a deploy:** an open page listens for published changes and refreshes in seconds. If nobody has the site open at the time, the saved copy is renewed within about an hour.
 - **Typed from the queries:** TypeGen reads the site's GROQ queries and writes TypeScript types, so the pages and the schema can't silently drift apart.
 - **Suggestions and corrections arrive in the same place:** what visitors send through the two forms waits in the Studio, visible only to people signed in, and nothing goes on the site until I add it.
 - **The schema is code** in [`studio/schemaTypes/`](studio/schemaTypes/), reviewed and versioned with the site.
@@ -98,8 +98,9 @@ Content lives in Sanity, a headless CMS. Editors fill in structured fields and t
 - **Maps that cost nothing until you need them:** place pages show the Figma map tile first, then load MapLibre and free OpenStreetMap tiles only when the map nears the screen, recoloured at runtime from the site's tokens by a small tested function. No other page downloads it, and if the map fails the tile and directions link remain ([decision 0009](docs/decisions/0009-place-map.md)). "More like this" on a place lists the nearest places, ranked by distance in the GROQ query.
 - **Forms that keep people's details private:** Suggest an entry and Report a change are Server Actions that check every field on the server and save to Sanity as private documents, even though the dataset is public. Errors show together with links to each field, what was typed stays in the form, and both work if they're sent before the site's scripts load ([decision 0010](docs/decisions/0010-visitor-submissions.md)).
 - **Search with one set of rules:** the site-wide search and the five list searches share one tested file, so they can't disagree about what matches. It runs in the browser on lists the page already has, with no search service, and the search is kept in the address so results can be shared and Back works ([decision 0002](docs/decisions/0002-search-per-collection.md)).
+- **Topic pages that can't disagree with the lists:** each one filters the same five cached lists the collections use, so its counts always match theirs. The grouping, "Start here" and related-topic rules are small tested functions.
 - **Accessibility built in:** semantic landmarks, `aria-current` and `aria-expanded` on navigation and collapsible groups, visible labels on the navigation icons, contrast ratios checked and recorded for both modes, and iPhone safe areas respected on mobile.
-- **SEO basics:** a title and description on every page, event metadata pulled from the CMS, and clean URLs (`/events/<slug>`, `/groups/<slug>`, `/places/<slug>`, `/companies/<slug>`, `/resources/<slug>`).
+- **SEO basics:** a title and description on every page, event metadata pulled from the CMS, and clean URLs (`/events/<slug>`, `/groups/<slug>`, `/places/<slug>`, `/companies/<slug>`, `/resources/<slug>`, `/topics/<slug>`).
 
 ## Decisions, written down
 
@@ -130,9 +131,9 @@ That way of working is the point: deciding what good looks like, writing it down
 
 ## Status and next steps
 
-- **Live:** home page; events list (grouped by month on desktop, by week on mobile, with search and kind filters), event pages and Add to calendar; groups list (grouped by kind, with search), group pages, and each group's next meetup read from its own calendar feed; places list (grouped by area, with search and kind chips on mobile) and place pages with a map, directions, and the events and groups that meet there; companies list (A–Z, with search across site stacks) and company pages with why each is listed, its public signals and companies that build the same way; resources list (under six headings, with search across topics and tools) and resource pages with pricing, author, what each works with, and a dated field note where I've tested it; event and group pages link to their place, and event pages to the group or company that runs them; a This week panel with what's on and who's meeting; an About page with what gets listed and how entries are checked; forms to suggest an entry and to report a change to any entry; a site-wide search across all five collections, with shareable results.
+- **Live:** home page; events list (grouped by month on desktop, by week on mobile, with search and kind filters), event pages and Add to calendar; groups list (grouped by kind, with search), group pages, and each group's next meetup read from its own calendar feed; places list (grouped by area, with search and kind chips on mobile) and place pages with a map, directions, and the events and groups that meet there; companies list (A–Z, with search across site stacks) and company pages with why each is listed, its public signals and companies that build the same way; resources list (under six headings, with search across topics and tools) and resource pages with pricing, author, what each works with, and a dated field note where I've tested it; event and group pages link to their place, and event pages to the group or company that runs them; a This week panel with what's on and who's meeting; an About page with what gets listed and how entries are checked; forms to suggest an entry and to report a change to any entry; a site-wide search across all five collections, with shareable results; a page for each topic that gathers its entries from every collection, with featured picks, the next event and related topics, linked from every topic label.
 - **Placeholders:** the hero images and patterns marked "placeholder", and the sample events, groups, places, companies and resources currently in the CMS.
-- **Next:** filters; topic pages; real photography; an animated transition from the home page into the guide.
+- **Next:** real content; filters; real photography; an animated transition from the home page into the guide.
 
 ## Run it locally
 
