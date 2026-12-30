@@ -3,6 +3,7 @@ import { Courier_Prime, IBM_Plex_Mono } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TopBar } from "@/components/TopBar";
 import { searchItem, sections, sitePages } from "@/lib/nav";
+import { siteUrl } from "@/lib/site";
 import { SanityLive } from "@/sanity/live";
 import { calendarDay } from "@/sanity/format";
 import { getSiteLastChecked } from "@/sanity/site";
@@ -24,6 +25,11 @@ const courierPrime = Courier_Prime({
 export const metadata: Metadata = {
   title: "enkinerva",
   description: "A field guide for people who design and build for the web in the Bay Area.",
+  // Link previews (Slack, LinkedIn, messages). The picture is opengraph-image.png in this folder,
+  // on every page; each page's own title and description fill in the words. Previews are read by
+  // other sites, so the picture's address has to be a full one: metadataBase supplies the start.
+  metadataBase: new URL(siteUrl),
+  openGraph: { siteName: "enkinerva", type: "website", locale: "en_US" },
 };
 
 // Top bar on every page (desktop). Its status is the site-level last checked date, cached.
