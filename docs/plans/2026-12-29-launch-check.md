@@ -1,6 +1,6 @@
 # Plan: Launch check
 
-*2026-12-29. Status: approved by Roy on 2026-12-29. Steps 1 to 3 built and checked, along with six design updates Roy asked for the same day. Step 4 (measure the live site again) is next.*
+*2026-12-29. Status: approved by Roy on 2026-12-29, finished on 2026-12-30. What's left happens at launch: see the [launch-day list](../launch-day.md).*
 
 ## Goal
 
@@ -64,8 +64,8 @@ Behind the lower scores:
 1. **Links.** First, because it's the riskiest. Tests for the rule come before the code: page, page with `?` or `#`, calendar file, other site, `webcal:`, `#section`. *Check in a production build:* each changed link opens without a reload; Add to calendar still downloads; other sites still open a new tab; "Suggest another" gives an empty form; Back returns to the same scroll position; after sending a report and going back to the entry, "Report a change" opens a fresh form. Forms are tested without adding submissions to Sanity. *Built 2026-12-29:* all of these hold.
 2. **Sitemap.** Tests first: empty topics stay out and addresses are complete. The query itself leaves out ended events and anything without a slug. *Check:* `/sitemap.xml` is valid, every address in it answers 200 and none is hidden from search engines. *Built 2026-12-29:* 42 addresses, all good. No sample event has ended yet, so I ran the query as if it were 2100: all four events dropped out.
 3. **Lighthouse fixes.** *Check:* footer links pass the tap-size test, and the footer doesn't jump on search or on any of the five entry pages, on a slowed connection. *Built 2026-12-29:* on a slow connection the live site jumped every time (0.08 on search, 0.27 to 0.31 on entry and topic pages); the new build doesn't move at all. Accessibility is 100 on all eight pages on mobile.
-4. **Go live and measure again.** When you say so, I commit and push. Then the same eight pages, mobile and desktop, three runs each, using the middle score. *Target:* 100 for accessibility and best practices, 95 or more for performance, layout shift under 0.1, SEO 100 except search. If the place page still has slow runs, I bring you the numbers before touching the map.
-5. **Close out.** Process log, this plan, and a launch-day list: delete the samples, add `robots.txt`, submit the sitemap.
+4. **Go live and measure again.** When you say so, I commit and push. Then the same eight pages, mobile and desktop, three runs each, using the middle score. *Target:* 100 for accessibility and best practices, 95 or more for performance, layout shift under 0.1, SEO 100 except search. If the place page still has slow runs, I bring you the numbers before touching the map. *Done 2026-12-30:* every target met on the live site, on the eight pages plus the groups opening page. The middle performance score is 100 everywhere except the place page on phones, which got 99 (92, 99, 99). Accessibility and best practices are 100, nothing shifts while loading, and SEO is 100 except search (60, on purpose). The map was left alone.
+5. **Close out.** Process log, this plan, and a launch-day list: delete the samples, add `robots.txt`, submit the sitemap. *Done 2026-12-30.*
 
 ## Checks (definition of done)
 
@@ -81,4 +81,4 @@ Behind the lower scores:
 - Yours: real content, hero images, and the filter panel in Figma.
 - Later: the Safari check in Xcode's Simulator, and deleting the samples.
 - The form submission for a place named "test" (test.com) stays in Sanity until you say otherwise.
-- Noticed, not included: pages have no preview image or card text for when a link is shared on LinkedIn or Slack. Worth its own small job, since the image is a design decision.
+- Noticed, not included: pages have no preview image or card text for when a link is shared on LinkedIn or Slack. Worth its own small job, since the image is a design decision. *Done separately on 2026-12-30, with Sutro Tower.*

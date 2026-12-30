@@ -133,8 +133,8 @@ That way of working is the point: deciding what good looks like, writing it down
 ## Status and next steps
 
 - **Live:** home page; events list (grouped by month on desktop, by week on mobile, with search and kind filters), event pages and Add to calendar; groups list (grouped by kind, with search), group pages, and each group's next meetup read from its own calendar feed; places list (grouped by area, with search and kind chips on mobile) and place pages with a map, directions, and the events and groups that meet there; companies list (A–Z, with search across site stacks) and company pages with why each is listed, its public signals and companies that build the same way; resources list (under six headings, with search across topics and tools) and resource pages with pricing, author, what each works with, and a dated field note where I've tested it; event and group pages link to their place, and event pages to the group or company that runs them; a This week panel with what's on and who's meeting; an About page with what gets listed and how entries are checked; forms to suggest an entry and to report a change to any entry; a site-wide search across all five collections, with shareable results; a page for each topic that gathers its entries from every collection, with featured picks, the next event and related topics, linked from every topic label.
-- **Placeholders:** the hero images and patterns marked "placeholder", and the sample events, groups, places, companies and resources currently in the CMS.
-- **Next:** real content; filters; real photography; an animated transition from the home page into the guide.
+- **Placeholders:** the two hero patterns marked "placeholder", and the sample events, groups, places, companies and resources currently in the CMS.
+- **Next:** real content ([launch-day list](docs/launch-day.md)); filters; photos of the entries themselves; an animated transition from the home page into the guide.
 
 ## Run it locally
 
