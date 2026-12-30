@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { externalLinkProps } from "@/lib/external-link";
 import { DateBox } from "./DateBox";
@@ -13,6 +14,9 @@ import { NewTabNote } from "./NewTabNote";
  * The row's own outline turns Border/accent-alternate (cream in Inverse, like the Date box frame) and its background gets the
  * hatch lines used on Index row hover. `relative hover:z-1` lifts the hovered row above its
  * neighbours, whose overlapping borders would otherwise cover its top and bottom edges.
+ *
+ * A page of this site opens like the list rows, without reloading, so Back returns to the page as
+ * it was (search results included). Other addresses (webcal:, other sites) are plain links.
  */
 export type BoxRowProps = {
   /** Entry name */
@@ -30,8 +34,9 @@ export type BoxRowProps = {
 };
 
 export function BoxRow({ name, meta, href, dateTop, dateMain, highlight = false }: BoxRowProps) {
+  const Row = href.startsWith("/") ? Link : "a";
   return (
-    <a
+    <Row
       href={href}
       {...externalLinkProps(href)}
       className="group relative flex items-center border-default border-border-primary pr-xxsmall text-text-primary no-underline hover:z-1 hover:border-border-accent-alternate hover:bg-background-primary hover:pattern-hatch hover:theme-inverse lg:pr-small"
@@ -45,6 +50,6 @@ export function BoxRow({ name, meta, href, dateTop, dateMain, highlight = false 
         →
       </div>
       <NewTabNote href={href} />
-    </a>
+    </Row>
   );
 }

@@ -13,10 +13,11 @@ export const COMPANIES_HREF = "/companies";
 export const RESOURCES_HREF = "/resources";
 export const ABOUT_HREF = "/about";
 export const SUGGEST_HREF = "/suggest";
+export const SEARCH_HREF = "/search";
 
-/** The Suggest form with this type already picked, for links from its collection. */
-export function suggestHref(kind: EntryKind): string {
-  return `${SUGGEST_HREF}?kind=${kind}`;
+/** The Suggest form, with this type already picked for links from its collection. */
+export function suggestHref(kind?: EntryKind): string {
+  return kind ? `${SUGGEST_HREF}?kind=${kind}` : SUGGEST_HREF;
 }
 
 export const sections: NavItem[] = [

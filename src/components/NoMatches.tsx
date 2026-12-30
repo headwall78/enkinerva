@@ -13,8 +13,8 @@ export type NoMatchesProps = {
   /** "Search looks at event names and summaries." */
   hint: string;
   onClear: () => void;
-  /** What this list holds: the Suggest form opens with it picked */
-  kind: EntryKind;
+  /** What this list holds: the Suggest form opens with it picked. Left out for the whole guide. */
+  kind?: EntryKind;
   /** Padding that matches the list's header */
   gutter: string;
 };
@@ -22,7 +22,7 @@ export type NoMatchesProps = {
 export function NoMatches({ heading, hint, onClear, kind, gutter }: NoMatchesProps) {
   return (
     <div className={`flex flex-col items-start gap-xxsmall ${gutter}`}>
-      <p className="font-heading text-h6 text-text-primary">{heading}</p>
+      <p className="font-heading text-h6 wrap-anywhere text-text-primary">{heading}</p>
       <p className="font-body text-small text-text-secondary">{hint}</p>
       <button
         type="button"

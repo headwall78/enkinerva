@@ -1,4 +1,4 @@
-import { Icon } from "./Icon";
+import { SearchField } from "./SearchField";
 
 /**
  * Collection list header: the top of a list column (desktop) or list page (mobile).
@@ -54,19 +54,7 @@ export function CollectionListHeader({
         <p className="font-heading text-label uppercase text-accent-primary">{countLabel}</p>
       </div>
       {isColumn && <p className="font-body text-small text-text-secondary">{description}</p>}
-      {showSearch && (
-        <label className="flex items-center gap-xtiny border-default border-border-primary px-xxsmall py-xtiny text-text-primary focus-within:border-accent-primary">
-          <Icon name="search" />
-          <span className="sr-only">{searchLabel}</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => onQueryChange(event.target.value)}
-            placeholder={searchLabel}
-            className="min-w-0 flex-1 bg-transparent font-body text-small text-text-primary outline-none placeholder:text-text-secondary"
-          />
-        </label>
-      )}
+      {showSearch && <SearchField label={searchLabel} value={query} onChange={onQueryChange} />}
     </header>
   );
 }

@@ -15,6 +15,7 @@ import { Rail } from "./Rail";
  * least one window tall, so the footer always starts below the fold.
  *
  * Below lg the rail and list column are hidden; each collection's mobile list is its own page.
+ * The list column can be left out, and then the page fills the width beside the rail (Search).
  * Navigation comes in as props, so the shell has no app-specific imports.
  */
 export type CollectionShellProps = {
@@ -23,11 +24,11 @@ export type CollectionShellProps = {
   /** Rail items under the pattern panel (About) */
   utilities: NavItem[];
   /** id of the current collection, selected in the rail */
-  selected: string;
+  selected?: string;
   /** Accessible name of the list column, e.g. "Events list" */
-  listLabel: string;
+  listLabel?: string;
   /** The collection's list column */
-  list: ReactNode;
+  list?: ReactNode;
   /** The page beside the list: nothing selected, or an item's detail */
   children: ReactNode;
 };
@@ -36,14 +37,16 @@ export function CollectionShell({ sections, utilities, selected, listLabel, list
   return (
     <div className="flex lg:min-h-(--shell-pane-height)">
       <Rail sections={sections} utilities={utilities} selected={selected} />
-      <aside
-        aria-label={listLabel}
-        className="hidden w-(--_sizes---shell--list-width) shrink-0 border-r-default border-border-primary lg:block"
-      >
-        <div className="sticky top-(--_sizes---shell--top-bar-height) max-h-(--shell-pane-height) overflow-y-auto overscroll-contain">
-          {list}
-        </div>
-      </aside>
+      {list && (
+        <aside
+          aria-label={listLabel}
+          className="hidden w-(--_sizes---shell--list-width) shrink-0 border-r-default border-border-primary lg:block"
+        >
+          <div className="sticky top-(--_sizes---shell--top-bar-height) max-h-(--shell-pane-height) overflow-y-auto overscroll-contain">
+            {list}
+          </div>
+        </aside>
+      )}
       <div className="min-w-0 flex-1">{children}</div>
     </div>
   );
