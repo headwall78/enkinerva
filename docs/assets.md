@@ -32,6 +32,7 @@ Figma links below point to the working file `mWdOYQmxgCDnootPoeSVUi`; the node I
 | IBM Plex Mono | Google Fonts | – | final | SIL Open Font License | Headings, labels |
 | Courier Prime | Google Fonts | – | final | SIL Open Font License | Body text |
 | Icon set (13 icons) | Lucide → Figma | [Icon](https://www.figma.com/design/mWdOYQmxgCDnootPoeSVUi/cauliflower?node-id=10313-6758) | final | Lucide, ISC licence | Rail, tab bar, search, links |
+| Link arrows (arrow-right, arrow-up-right) | Lucide → code | [Arrow.tsx](../src/components/Arrow.tsx) | final | Lucide, ISC licence | Every link that ends in → or ↗ |
 | Line patterns (placeholders) | Figma | Inside Pattern tile and Accent tile | draft | Own | Until Roy's patterns exist |
 | Roy's patterns | – | Not made yet | – | – | Pattern tiles, rail, strips |
 

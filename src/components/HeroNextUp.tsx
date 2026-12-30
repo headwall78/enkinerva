@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Arrow } from "./Arrow";
 import { SiteLink } from "./SiteLink";
 
 /**
@@ -45,9 +46,9 @@ export function HeroNextUp({ date, title, meta, href, linkText = "View event" }:
         </div>
         <div className="hidden font-body text-small text-text-secondary lg:block">{meta}</div>
       </div>
-      <div className="flex shrink-0 gap-xxtiny font-heading text-label uppercase">
+      <div className="flex shrink-0 items-center gap-xxtiny font-heading text-label uppercase">
         <span className="hidden lg:block">{linkText}</span>
-        <span aria-hidden="true">→</span>
+        <Arrow />
       </div>
     </SiteLink>
   );

@@ -1,3 +1,4 @@
+import { ArrowText } from "./Arrow";
 import { SiteLink } from "./SiteLink";
 
 /**
@@ -28,12 +29,12 @@ export function DetailFooter({ lastChecked, thanksTo, website, reportHref }: Det
         <div className="flex flex-wrap gap-small text-text-primary">
           {website && (
             <SiteLink href={website} className="no-underline hover:underline">
-              Official site <span aria-hidden="true">↗</span>
+              <ArrowText direction="up-right">Official site</ArrowText>
             </SiteLink>
           )}
           {reportHref && (
             <SiteLink href={reportHref} className="no-underline hover:underline">
-              Report a change <span aria-hidden="true">→</span>
+              <ArrowText>Report a change</ArrowText>
             </SiteLink>
           )}
         </div>

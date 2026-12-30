@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ArrowText } from "./Arrow";
 import { SiteLink } from "./SiteLink";
 
 /**
@@ -9,7 +10,7 @@ import { SiteLink } from "./SiteLink";
  * blocks; decision 0004 allows at most two in view. Eyebrow is the relationship ("Venue / Place",
  * "Organized by / Group"); title is the referenced entry's name; meta is one line from it.
  *
- * With href the card is a link: the → appears and hover inverts it to cream (Inverse mode), like
+ * With href the card is a link: the arrow appears and hover inverts it to cream (Inverse mode), like
  * every other link surface. Without href (the entry has no page yet) it is plain text.
  * With onPress it is a button with the same hover, for a card that acts on this page (a topic's
  * counts open their group in the list).
@@ -47,8 +48,7 @@ export function Card({ eyebrow, title, meta, href, onPress, surface = "default",
         <>
           {title && (
             <span className="font-heading text-h6">
-              {title}
-              {href && <span aria-hidden="true">{"\u00a0"}→</span>}
+              {href ? <ArrowText>{title}</ArrowText> : title}
             </span>
           )}
           {meta && <span className="font-body text-small text-text-secondary">{meta}</span>}

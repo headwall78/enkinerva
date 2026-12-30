@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { searchHref, suggestHref } from "@/lib/nav";
 import type { EntryKind } from "@/lib/submission";
+import { ArrowText } from "./Arrow";
 
 /**
  * No matches: what a list shows when search (or a chip) leaves nothing: look in the other
@@ -44,7 +45,7 @@ export function NoMatches({ heading, hint, onClear, searched, kind, gutter }: No
         href={suggestHref(kind)}
         className="font-heading text-label uppercase text-text-primary no-underline hover:underline"
       >
-        Know one we’re missing? Suggest an entry <span aria-hidden="true">→</span>
+        <ArrowText>Know one we’re missing? Suggest an entry</ArrowText>
       </Link>
     </div>
   );

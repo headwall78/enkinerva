@@ -2,6 +2,7 @@
 
 import { createContext, type ReactNode, useContext, useId, useState } from "react";
 import { flushSync } from "react-dom";
+import { ArrowText } from "@/components/Arrow";
 import { Card } from "@/components/Card";
 import { GroupHeading } from "@/components/GroupHeading";
 import { ListRow } from "@/components/ListRow";
@@ -103,9 +104,7 @@ export function TopicCounts({ groups }: { groups: TopicGroup[] }) {
             title={String(rows.length).padStart(2, "0")}
             meta={
               rows.length > 0 ? (
-                <>
-                  View <span aria-hidden="true">→</span>
-                </>
+                <ArrowText>View</ArrowText>
               ) : (
                 "None yet"
               )

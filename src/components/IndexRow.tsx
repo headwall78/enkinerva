@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Arrow } from "./Arrow";
 
 /**
  * Index row: one line of the hero Index (Events 12 →) or of the About contents (01 What this is →).
@@ -39,9 +40,9 @@ export function IndexRow({ number, title, count, href, selected = false, fill = 
         )}
         <span className="font-heading text-h6">{title}</span>
       </span>
-      <span className="flex gap-xtiny font-heading text-label uppercase text-text-secondary">
+      <span className="flex items-center gap-xtiny font-heading text-label uppercase text-text-secondary">
         {count !== undefined && <span>{count}</span>}
-        <span aria-hidden="true">→</span>
+        <Arrow />
       </span>
       {selected && (
         <span

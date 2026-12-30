@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ArrowText } from "./Arrow";
 import { Button } from "./Button";
 import { SiteLink } from "./SiteLink";
 
@@ -53,7 +54,7 @@ export function HeroIntro({
               href={secondaryHref}
               className="font-heading text-label uppercase text-link-primary lg:hidden short-phone:hidden"
             >
-              {secondaryText} →
+              <ArrowText>{secondaryText}</ArrowText>
             </SiteLink>
           </>
         )}

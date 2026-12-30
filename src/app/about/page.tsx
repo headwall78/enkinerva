@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { ArrowText } from "@/components/Arrow";
 import { Button } from "@/components/Button";
 import { Callout } from "@/components/Callout";
 import { CollectionShell } from "@/components/CollectionShell";
@@ -77,7 +78,7 @@ function OutsideLink({ href, children }: { href: string; children: ReactNode }) 
       {...externalLinkProps(href)}
       className="text-text-primary no-underline hover:underline"
     >
-      {children} <span aria-hidden="true">↗</span>
+      <ArrowText direction="up-right">{children}</ArrowText>
       <NewTabNote href={href} />
     </a>
   );

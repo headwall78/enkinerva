@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowText } from "./Arrow";
 import { Tag } from "./Tag";
 
 /**
@@ -8,7 +9,7 @@ import { Tag } from "./Tag";
  */
 export type TagLinksProps = {
   items: { id: string; text: string | null; href: string }[];
-  /** Adds the → of Related topics */
+  /** Adds the arrow of Related topics */
   arrow?: boolean;
 };
 
@@ -20,13 +21,7 @@ export function TagLinks({ items, arrow = false }: TagLinksProps) {
           <Link href={href} className="flex no-underline focus-visible:focus-ring">
             <Tag
               text={
-                arrow ? (
-                  <>
-                    {text} <span aria-hidden="true">→</span>
-                  </>
-                ) : (
-                  text
-                )
+                arrow ? <ArrowText>{text}</ArrowText> : text
               }
             />
           </Link>

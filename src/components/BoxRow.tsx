@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Arrow } from "./Arrow";
 import { DateBox } from "./DateBox";
 import { SiteLink } from "./SiteLink";
 
@@ -42,9 +43,9 @@ export function BoxRow({ name, meta, href, dateTop, dateMain, highlight = false 
         <div className="font-heading text-h6">{name}</div>
         <div className="font-body text-small text-text-secondary">{meta}</div>
       </div>
-      <div aria-hidden="true" className="shrink-0 font-heading text-label">
-        →
-      </div>
+      <span className="flex shrink-0 text-label">
+        <Arrow />
+      </span>
     </SiteLink>
   );
 }
