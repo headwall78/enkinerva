@@ -10,6 +10,8 @@ import type { ReactNode } from "react";
  *
  * With href the card is a link: the → appears and hover inverts it to cream (Inverse mode), like
  * every other link surface. Without href (the entry has no page yet) it is plain text.
+ * With onPress it is a button with the same hover, for a card that acts on this page (a topic's
+ * counts open their group in the list).
  * `children` replaces title and meta, for the Topics card's chips.
  */
 export type CardProps = {
@@ -17,6 +19,7 @@ export type CardProps = {
   title?: ReactNode;
   meta?: ReactNode;
   href?: string;
+  onPress?: () => void;
   surface?: "default" | "foreground" | "deep-teal";
   children?: ReactNode;
 };
@@ -34,19 +37,20 @@ const eyebrowClasses = {
   "deep-teal": "text-text-primary",
 } as const;
 
-export function Card({ eyebrow, title, meta, href, surface = "default", children }: CardProps) {
+export function Card({ eyebrow, title, meta, href, onPress, surface = "default", children }: CardProps) {
+  // Spans, because a button can only hold inline elements; the flex column stacks them.
   const body = (
     <>
-      <div className={`font-heading text-label uppercase ${eyebrowClasses[surface]}`}>{eyebrow}</div>
+      <span className={`font-heading text-label uppercase ${eyebrowClasses[surface]}`}>{eyebrow}</span>
       {children ?? (
         <>
           {title && (
-            <div className="font-heading text-h6">
+            <span className="font-heading text-h6">
               {title}
               {href && <span aria-hidden="true">{"\u00a0"}→</span>}
-            </div>
+            </span>
           )}
-          {meta && <div className="font-body text-small text-text-secondary">{meta}</div>}
+          {meta && <span className="font-body text-small text-text-secondary">{meta}</span>}
         </>
       )}
     </>
@@ -54,12 +58,18 @@ export function Card({ eyebrow, title, meta, href, surface = "default", children
 
   const classes = `flex min-w-0 flex-1 flex-col gap-xtiny border-default border-border-primary p-small text-text-primary ${surfaceClasses[surface]}`;
 
+  const hover = "hover:bg-background-primary hover:theme-inverse";
+
+  if (onPress) {
+    return (
+      <button type="button" onClick={onPress} className={`${classes} cursor-pointer text-left ${hover}`}>
+        {body}
+      </button>
+    );
+  }
   if (href) {
     return (
-      <a
-        href={href}
-        className={`${classes} no-underline hover:bg-background-primary hover:theme-inverse`}
-      >
+      <a href={href} className={`${classes} no-underline ${hover}`}>
         {body}
       </a>
     );

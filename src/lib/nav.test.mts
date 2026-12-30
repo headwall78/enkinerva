@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { collections, searchHref, sections, sitePages, suggestHref, utilities } from "./nav.ts";
+import { collections, searchHref, sections, sitePages, suggestHref, topicHref, utilities } from "./nav.ts";
 import { entryKinds } from "./submission.ts";
 
 test("a collection's suggest link picks a type the form offers", () => {
@@ -30,4 +30,8 @@ test("searchHref carries the typed words safely, and is the plain page with none
   }
   assert.equal(searchHref("  motion "), "/search?q=motion");
   assert.equal(searchHref("  "), "/search");
+});
+
+test("topicHref matches the address the Studio promises", () => {
+  assert.equal(topicHref("design-systems"), "/topics/design-systems");
 });

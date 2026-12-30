@@ -26,6 +26,11 @@ export function searchHref(query: string): string {
   return typed ? `${SEARCH_HREF}?q=${encodeURIComponent(typed)}` : SEARCH_HREF;
 }
 
+/** A topic's page. There's no page listing topics: the search page does that. */
+export function topicHref(slug: string): string {
+  return `/topics/${slug}`;
+}
+
 export const sections: NavItem[] = [
   { id: "events", label: "Events", href: EVENTS_HREF, icon: "calendar" },
   { id: "groups", label: "Groups", href: GROUPS_HREF, icon: "users" },
