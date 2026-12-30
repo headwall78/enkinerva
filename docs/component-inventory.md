@@ -103,7 +103,7 @@ Each component's Figma description ends with its content mapping; this table is 
 | Callout | Text → `whyListed` (Company), `testedNote` (Resource), or fixed About copy |
 | Detail header | Breadcrumb → collection / `kind`; URL → `slug`; Title → `name`; Summary → `summary` |
 | Facts grid / Fact | Label → field name; Value → field content. An empty field uses Content=Empty (Hairline tile, border kept) instead of a blank, a dash or a hidden cell, so the grid stays even. Per collection, see below |
-| Detail footer | Last checked → `lastChecked`; Official site → `website` (hidden when empty) |
+| Detail footer | Last checked → `lastChecked`; Thanks to → `thanksTo` (hidden when empty; not in Figma); Official site → `website` (hidden when empty) |
 | Group heading | Title → group value (month, `kind` or `area`); Count → entries in the group |
 | Index row | Title → section or `kind`; Count → number of entries |
 | Hero cell | Next up → next Event (`startDate`, `name`, place); Stat → a live count |

@@ -12,6 +12,8 @@ Event ──venue──────────▶ Place ◀──usual place─
 Resource ──works with──▶ Stack
 
 Event, Group, Place, Company, Resource ──topics──▶ Topic
+
+Submission (private) ──entry──▶ Event, Group, Place, Company or Resource
 ```
 
 - Five **content collections**: Event, Group, Place, Company, Resource (Pick comes later). An Event can link to the Place it happens at and the Group or Company that runs it.
@@ -31,6 +33,7 @@ Event, Group, Place, Company, Resource ──topics──▶ Topic
 | `website` | Link | `url` | |
 | `image` | Image | `image` with `alt` | Alt text required |
 | `featured` | Switch | `boolean` | Pin to the top of lists |
+| `thanksTo` | – | `string` | Added 2026-12-29. Optional credit for whoever suggested or corrected the entry, typed in by Roy, only when they ticked "Mention me". Shown at the end of the page: "Last checked Dec 1, 2026 · Thanks to Ana" |
 | `lastChecked` | Date | `date` | Shown publicly as "Checked Dec 2026"; drives a re-check reminder. Set by hand, not the system "updated" date (that changes on any edit). Sanity: `initialValue` is today. Webflow has no CMS defaults, so show `lastChecked` if set, else the built-in Created On (conditional visibility) |
 | `sourceNote` | Plain text | `string` | Internal: where the information came from. Not shown on the site. |
 
@@ -136,6 +139,28 @@ Tools to use and things to read. Not limited to the Bay Area (see `docs/scope.md
 The `area` shared field is optional here (most resources are online); leave it empty unless something is Bay Area-specific.
 
 **Built in Sanity on 2026-12-23** (`studio/schemaTypes/documents/resource.ts`) with the shared fields; the five added fields come from Roy's Figma frame, and all but `resourceUrl` are optional, their line hidden when empty. "More like this" ranks by shared topics and `worksWith` tools, then A–Z, with kinds mixed. Nine made-up sample resources exist for building the pages; their summaries start "Sample resource.", their field notes "Sample note." (a field note claims Roy tested something), and they are deleted before launch.
+
+## Submission
+
+What visitors send through Suggest an entry and Report a change. Seen only in the Studio, never on the site, and not a content collection. Sanity only: it was never in Webflow. Why it works this way: [decision 0010](decisions/0010-visitor-submissions.md).
+
+| Field | Sanity type | Used by | Notes |
+|---|---|---|---|
+| `status` | `string` list: New, Done, Not a fit | Both | The only field that can be edited |
+| `form` | `string` list: Suggestion, Report | Both | |
+| `submittedAt` | `datetime` | Both | |
+| `kind` | `string` list: Event, Group, Place, Company, Resource | Both | |
+| `name`, `link` | `string`, `url` | Suggestion | Required in the form |
+| `startDate`, `endDate` | `date` | Suggestion, events only | Start is required in the form |
+| `why` | `text` | Suggestion | Raw notes. Roy writes the line that goes on the site |
+| `entry` | weak `reference` → any of the five | Report | Weak, so a report never blocks deleting its entry |
+| `changed` | `array` of `string` | Report | The ticked boxes. Companies aren't offered "Date or time" or "Price"; resources aren't offered "Date or time" or "Place" |
+| `correction`, `source` | `text`, `url` | Report | A report needs a ticked box or a correction |
+| `senderName`, `senderEmail`, `mentionMe` | `string`, `string`, `boolean` | Both | Optional and private |
+
+Every ID starts with `submission.`: the dot is what keeps the document private in a public dataset. Changes save straight away (`liveEdit`), and Create new and Duplicate are switched off.
+
+**Built in Sanity on 2026-12-29** (`studio/schemaTypes/documents/submission.ts`).
 
 ## How lists are grouped in the explorer
 

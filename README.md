@@ -17,7 +17,7 @@ I designed it in Figma and built it as a Next.js site, with Sanity for content a
 | **What** | A content site with a design system behind it: Figma → Next.js, with Webflow for tokens, Sanity for content, Vercel for hosting |
 | **My role** | Product idea, creative direction and every visual decision; directing and reviewing an AI-assisted build |
 | **Stack** | Figma · Webflow (Client-First) · Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · Sanity · Vercel |
-| **Live now** | Home page; events, groups, places, companies and resources, each with a list and detail pages; About; desktop and mobile layouts |
+| **Live now** | Home page; events, groups, places, companies and resources, each with a list and detail pages; About; forms to suggest an entry and report a change; desktop and mobile layouts |
 | **Built** | December 2026, and ongoing |
 
 ## What to look at
@@ -84,6 +84,7 @@ Content lives in Sanity, a headless CMS. Editors fill in structured fields and t
 - **Fields written for editors:** each one says what it does on the site ("Lists sort by this", "The event drops off the list once this has passed"), and the form is split into Content, Details and Internal tabs. Internal fields such as source notes never reach the site.
 - **Publish and it's live:** the site listens for published changes and refreshes the affected pages in seconds, with no rebuild or deploy.
 - **Typed from the queries:** TypeGen reads the site's GROQ queries and writes TypeScript types, so the pages and the schema can't silently drift apart.
+- **Suggestions and corrections arrive in the same place:** what visitors send through the two forms waits in the Studio, visible only to people signed in, and nothing goes on the site until I add it.
 - **The schema is code** in [`studio/schemaTypes/`](studio/schemaTypes/), reviewed and versioned with the site.
 
 ## Engineering
@@ -95,6 +96,7 @@ Content lives in Sanity, a headless CMS. Editors fill in structured fields and t
 - **Add to calendar:** each event has a standards-compliant `.ics` file (RFC 5545), prerendered with its page.
 - **Next meetups from real calendars:** each group's public calendar feed is read on the server with ical.js, which handles repeating rules, skipped, moved and cancelled dates. The result is cached hourly, so visitors get the date in the first paint and a broken feed only hides one date ([decision 0008](docs/decisions/0008-calendar-feeds.md)). Tested with sample feeds, written before the code.
 - **Maps that cost nothing until you need them:** place pages show the Figma map tile first, then load MapLibre and free OpenStreetMap tiles only when the map nears the screen, recoloured at runtime from the site's tokens by a small tested function. No other page downloads it, and if the map fails the tile and directions link remain ([decision 0009](docs/decisions/0009-place-map.md)). "More like this" on a place lists the nearest places, ranked by distance in the GROQ query.
+- **Forms that keep people's details private:** Suggest an entry and Report a change are Server Actions that check every field on the server and save to Sanity as private documents, even though the dataset is public. Errors show together with links to each field, what was typed stays in the form, and both work if they're sent before the site's scripts load ([decision 0010](docs/decisions/0010-visitor-submissions.md)).
 - **Accessibility built in:** semantic landmarks, `aria-current` and `aria-expanded` on navigation and collapsible groups, visible labels on the navigation icons, contrast ratios checked and recorded for both modes, and iPhone safe areas respected on mobile.
 - **SEO basics:** a title and description on every page, event metadata pulled from the CMS, and clean URLs (`/events/<slug>`, `/groups/<slug>`, `/places/<slug>`, `/companies/<slug>`, `/resources/<slug>`).
 
@@ -113,6 +115,7 @@ Each structural choice has a short record: the context, what was decided, why, a
 | [0007](docs/decisions/0007-standalone-studio.md) | Sanity Studio as its own app in the same repo |
 | [0008](docs/decisions/0008-calendar-feeds.md) | A group's next meetup comes from its public calendar feed |
 | [0009](docs/decisions/0009-place-map.md) | Place pages get a real map, loaded only when it's needed |
+| [0010](docs/decisions/0010-visitor-submissions.md) | What visitors send is saved privately in Sanity |
 
 ## How this was built
 
@@ -126,9 +129,9 @@ That way of working is the point: deciding what good looks like, writing it down
 
 ## Status and next steps
 
-- **Live:** home page; events list (grouped by month on desktop, by week on mobile, with search and kind filters), event pages and Add to calendar; groups list (grouped by kind, with search), group pages, and each group's next meetup read from its own calendar feed; places list (grouped by area, with search and kind chips on mobile) and place pages with a map, directions, and the events and groups that meet there; companies list (A–Z, with search across site stacks) and company pages with why each is listed, its public signals and companies that build the same way; resources list (under six headings, with search across topics and tools) and resource pages with pricing, author, what each works with, and a dated field note where I've tested it; event and group pages link to their place, and event pages to the group or company that runs them; a This week panel with what's on and who's meeting; an About page with what gets listed and how entries are checked.
+- **Live:** home page; events list (grouped by month on desktop, by week on mobile, with search and kind filters), event pages and Add to calendar; groups list (grouped by kind, with search), group pages, and each group's next meetup read from its own calendar feed; places list (grouped by area, with search and kind chips on mobile) and place pages with a map, directions, and the events and groups that meet there; companies list (A–Z, with search across site stacks) and company pages with why each is listed, its public signals and companies that build the same way; resources list (under six headings, with search across topics and tools) and resource pages with pricing, author, what each works with, and a dated field note where I've tested it; event and group pages link to their place, and event pages to the group or company that runs them; a This week panel with what's on and who's meeting; an About page with what gets listed and how entries are checked; forms to suggest an entry and to report a change to any entry.
 - **Placeholders:** the hero images and patterns marked "placeholder", and the sample events, groups, places, companies and resources currently in the CMS.
-- **Next:** forms to suggest an entry and report a change; site-wide search; filters; real photography; an animated transition from the home page into the guide.
+- **Next:** site-wide search; filters; real photography; an animated transition from the home page into the guide.
 
 ## Run it locally
 
@@ -146,6 +149,7 @@ npm run studio               # Sanity Studio on http://localhost:3333
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | Sanity project ID (public) |
 | `NEXT_PUBLIC_SANITY_DATASET` | Dataset name, `production` |
 | `SANITY_API_READ_TOKEN` | Server-only read token, for live content updates |
+| `SANITY_API_WRITE_TOKEN` | Server-only token with Editor access, for saving what visitors send. Needed only to send the forms |
 
 | Script | Does |
 |---|---|
