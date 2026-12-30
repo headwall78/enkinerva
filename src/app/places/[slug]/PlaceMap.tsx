@@ -12,9 +12,10 @@ import { restyleMap, type MapPalette } from "@/lib/map-style";
  * Starts as the Figma tile: the grid with the place's name in a tab and the peach pin in the
  * middle. Only when it comes near the screen does it download MapLibre (about 405 KB gzipped,
  * library and worker, measured 2026-12-22, so no other page pays for it) and draws the real map
- * underneath: free OpenStreetMap tiles from OpenFreeMap, restyled to the Theme colours
- * (src/lib/map-style.ts), with the grid kept over the top so it still reads as the design.
- * If WebGL or the tiles fail, the tile simply stays: the address and Get directions still work.
+ * in its place: free OpenStreetMap tiles from OpenFreeMap, restyled to the Theme colours
+ * (src/lib/map-style.ts). The grid fades out as the map arrives (Roy, 2026-12-30: no grid lines
+ * over the map). If WebGL or the tiles fail, the grid tile simply stays: the address and Get
+ * directions still work.
  *
  * Scrolling the page never zooms the map: that needs Ctrl/⌘ + scroll, or two fingers on a phone.
  */
@@ -124,10 +125,10 @@ export function PlaceMap({ name, lat, lng }: PlaceMapProps) {
         aria-label={`Map of ${name}`}
         role="region"
       />
-      {/* The grid: the whole picture until the map loads, then a faint overlay on it. */}
+      {/* The grid: the whole picture until the map loads, or if it never does. */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 pattern-grid transition-opacity duration-300 ${ready ? "opacity-40" : "opacity-100"}`}
+        className={`pointer-events-none absolute inset-0 pattern-grid transition-opacity duration-300 ${ready ? "opacity-0" : "opacity-100"}`}
       />
       <div className="pointer-events-none absolute top-xxsmall left-xxsmall">
         <LabelTab text={name} />
