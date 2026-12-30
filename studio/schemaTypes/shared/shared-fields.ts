@@ -141,6 +141,15 @@ export const sharedFields = {
     initialValue: false,
   }),
 
+  thanksTo: defineField({
+    name: 'thanksTo',
+    title: 'Thanks to',
+    type: 'string',
+    group: 'details',
+    description:
+      'Credit for whoever suggested or corrected this, shown at the end of its page. Only if they ticked “Mention me”.',
+  }),
+
   lastChecked: defineField({
     name: 'lastChecked',
     type: 'date',

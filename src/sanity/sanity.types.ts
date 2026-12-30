@@ -31,6 +31,70 @@ export type Image1 = {
   _type: "image";
 };
 
+export type EventReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "event";
+};
+
+export type GroupReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "group";
+};
+
+export type PlaceReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "place";
+};
+
+export type CompanyReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "company";
+};
+
+export type ResourceReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "resource";
+};
+
+export type Submission = {
+  _id: string;
+  _type: "submission";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  status?: "new" | "done" | "not-a-fit";
+  form?: "suggestion" | "report";
+  submittedAt?: string;
+  kind?: "event" | "group" | "place" | "company" | "resource";
+  name?: string;
+  link?: string;
+  startDate?: string;
+  endDate?: string;
+  why?: string;
+  entry?:
+    | EventReference
+    | GroupReference
+    | PlaceReference
+    | CompanyReference
+    | ResourceReference;
+  changed?: Array<string>;
+  correction?: string;
+  source?: string;
+  senderName?: string;
+  senderEmail?: string;
+  mentionMe?: boolean;
+};
+
 export type Topic = {
   _id: string;
   _type: "topic";
@@ -130,29 +194,9 @@ export type Resource = {
     } & TopicReference
   >;
   featured?: boolean;
+  thanksTo?: string;
   lastChecked?: string;
   sourceNote?: string;
-};
-
-export type PlaceReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "place";
-};
-
-export type GroupReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "group";
-};
-
-export type CompanyReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "company";
 };
 
 export type Event = {
@@ -207,6 +251,7 @@ export type Event = {
   >;
   website?: string;
   featured?: boolean;
+  thanksTo?: string;
   lastChecked?: string;
   sourceNote?: string;
 };
@@ -260,6 +305,7 @@ export type Company = {
   >;
   website?: string;
   featured?: boolean;
+  thanksTo?: string;
   lastChecked?: string;
   sourceNote?: string;
 };
@@ -321,6 +367,7 @@ export type Group = {
   >;
   website?: string;
   featured?: boolean;
+  thanksTo?: string;
   lastChecked?: string;
   sourceNote?: string;
 };
@@ -369,6 +416,7 @@ export type Place = {
   >;
   website?: string;
   featured?: boolean;
+  thanksTo?: string;
   lastChecked?: string;
   sourceNote?: string;
 };
@@ -527,15 +575,18 @@ export type SanityImageAsset = {
 export type AllSanitySchemaTypes =
   | SanityImageAssetReference
   | Image1
+  | EventReference
+  | GroupReference
+  | PlaceReference
+  | CompanyReference
+  | ResourceReference
+  | Submission
   | Topic
   | Slug
   | Stack
   | StackReference
   | TopicReference
   | Resource
-  | PlaceReference
-  | GroupReference
-  | CompanyReference
   | Event
   | Company
   | Group

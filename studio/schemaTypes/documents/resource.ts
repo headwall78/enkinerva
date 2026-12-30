@@ -135,6 +135,7 @@ export const resource = defineType({
 
     sharedFields.topics,
     sharedFields.featured,
+    sharedFields.thanksTo,
     sharedFields.lastChecked,
     sharedFields.sourceNote,
   ],

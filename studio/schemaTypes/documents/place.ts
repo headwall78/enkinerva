@@ -105,6 +105,7 @@ export const place = defineType({
     sharedFields.topics,
     sharedFields.website,
     sharedFields.featured,
+    sharedFields.thanksTo,
     sharedFields.lastChecked,
     sharedFields.sourceNote,
   ],

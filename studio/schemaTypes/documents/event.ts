@@ -96,6 +96,7 @@ export const event = defineType({
     sharedFields.topics,
     sharedFields.website,
     sharedFields.featured,
+    sharedFields.thanksTo,
     sharedFields.lastChecked,
     sharedFields.sourceNote,
   ],

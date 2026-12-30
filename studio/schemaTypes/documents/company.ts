@@ -138,6 +138,7 @@ export const company = defineType({
     sharedFields.topics,
     sharedFields.website,
     sharedFields.featured,
+    sharedFields.thanksTo,
     sharedFields.lastChecked,
     sharedFields.sourceNote,
   ],
