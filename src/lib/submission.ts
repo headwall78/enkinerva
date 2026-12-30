@@ -67,6 +67,16 @@ export type Parsed<Data> =
   | { ok: true; data: Data }
   | { ok: false; errors: FieldErrors; values: FormValues };
 
+/**
+ * Where a form is: not sent yet, sent back with errors, not saved (our side), or sent. Everything
+ * but "new" comes from the server.
+ */
+export type SendState<Sent> =
+  | { status: "new" }
+  | { status: "invalid"; errors: FieldErrors; values: FormValues }
+  | { status: "failed"; reason: "busy" | "error"; values: FormValues }
+  | { status: "sent"; sent: Sent };
+
 const limits = { name: 120, link: 500, source: 500, why: 1000, correction: 1000, senderName: 80, senderEmail: 200 };
 
 function read(form: FormData, name: string): string {
@@ -116,7 +126,7 @@ function checkSender(form: FormData, errors: FieldErrors): Sender {
   };
 }
 
-function valuesOf(form: FormData): FormValues {
+export function valuesOf(form: FormData): FormValues {
   const names = [
     "kind", "name", "link", "startDate", "endDate", "why",
     "correction", "source", "senderName", "senderEmail", "mentionMe",
@@ -195,5 +205,25 @@ export function parseReport(form: FormData, kind: EntryKind): Parsed<Report> {
       ...(source && { source }),
       ...sender,
     },
+  };
+}
+
+/**
+ * The Sanity document for a checked form. The ID is the privacy rule: this dataset is public, but
+ * Sanity hides any document with a dot in its ID from people who aren't logged in. Given an ID
+ * that ends in a dot, it adds a random rest.
+ */
+export function submissionDocument<Data extends Suggestion | Report>(
+  form: "suggestion" | "report",
+  data: Data,
+  now: Date,
+) {
+  return {
+    _id: "submission.",
+    _type: "submission" as const,
+    status: "new" as const,
+    form,
+    submittedAt: now.toISOString(),
+    ...data,
   };
 }

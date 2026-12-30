@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { changesFor, isSpam, parseReport, parseSuggestion, webAddress } from "./submission.ts";
+import {
+  changesFor,
+  isSpam,
+  parseReport,
+  parseSuggestion,
+  submissionDocument,
+  webAddress,
+} from "./submission.ts";
 
 function form(fields: Record<string, string | string[]>): FormData {
   const data = new FormData();
@@ -140,4 +147,25 @@ test("a file sent in place of text counts as empty", () => {
   const data = form({ kind: "group", link: "https://example.com" });
   data.append("name", new File(["x"], "x.txt"));
   assert.deepEqual(Object.keys(errorsOf(parseSuggestion(data))), ["name"]);
+});
+
+test("every submission gets a private ID, starts as New and keeps what was sent", () => {
+  const document = submissionDocument(
+    "suggestion",
+    { kind: "group", name: "Motion Meetup", link: "https://example.com/", mentionMe: false },
+    new Date("2026-12-29T20:00:00Z"),
+  );
+  // The dot is what keeps it private: Sanity adds the rest of the ID after it.
+  assert.equal(document._id, "submission.");
+  assert.deepEqual(document, {
+    _id: "submission.",
+    _type: "submission",
+    status: "new",
+    form: "suggestion",
+    submittedAt: "2026-12-29T20:00:00.000Z",
+    kind: "group",
+    name: "Motion Meetup",
+    link: "https://example.com/",
+    mentionMe: false,
+  });
 });

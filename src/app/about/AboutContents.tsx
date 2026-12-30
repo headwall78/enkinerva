@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { IndexRow } from "@/components/IndexRow";
 import { currentSection } from "@/lib/current-section";
-import { aboutSections } from "./sections";
+import { aboutSections, type AboutSectionId } from "./sections";
 
 /**
  * The About page's contents, in the desktop list column (Design > "About / Desktop", 10338:7600).
@@ -11,13 +11,17 @@ import { aboutSections } from "./sections";
  *
  * A clicked row stays selected until the visitor scrolls: the last sections are too short to
  * reach the top, so going by position alone would highlight a different row than the one clicked.
+ *
+ * `current` fixes the selected row, for pages that belong to a section but aren't /about: the
+ * Suggest an entry form sits under section 06.
  */
-export function AboutContents() {
+export function AboutContents({ current }: { current?: AboutSectionId }) {
   const [selected, setSelected] = useState<string>(aboutSections[0].id);
   // The section chosen by a click or by the URL, and where that jump left the page.
   const chosen = useRef<{ scrollY: number | null } | null>(null);
 
   useEffect(() => {
+    if (current) return;
     const update = () => {
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       // The reading line is where anchor links stop: just under the top bar.
@@ -56,7 +60,7 @@ export function AboutContents() {
       window.removeEventListener("resize", onScroll);
       window.removeEventListener("hashchange", fromUrl);
     };
-  }, []);
+  }, [current]);
 
   return (
     <div className="flex flex-col">
@@ -69,7 +73,7 @@ export function AboutContents() {
           What this guide is, who it’s for, and how entries get in.
         </p>
       </header>
-      <nav aria-label="On this page">
+      <nav aria-label={current ? "About" : "On this page"}>
         <ol className="border-b-default border-border-primary">
           {aboutSections.map(({ id, number, title }) => (
             <li key={id}>
@@ -77,7 +81,7 @@ export function AboutContents() {
                 number={number}
                 title={title}
                 href={`/about#${id}`}
-                selected={id === selected}
+                selected={id === (current ?? selected)}
                 onClick={() => {
                   chosen.current = { scrollY: null };
                   setSelected(id);

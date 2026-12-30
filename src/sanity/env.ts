@@ -18,3 +18,6 @@ export const dataset = required("NEXT_PUBLIC_SANITY_DATASET", process.env.NEXT_P
 export const apiVersion = "2026-12-01";
 
 export const readToken = process.env.SANITY_API_READ_TOKEN;
+
+// Saves form submissions (submissions.ts). It can edit all content, so nothing else uses it.
+export const writeToken = process.env.SANITY_API_WRITE_TOKEN;

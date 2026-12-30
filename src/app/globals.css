@@ -192,6 +192,12 @@
   outline: var(--_sizes---focus--width) solid var(--_theme---system--focus-state);
   outline-offset: var(--_sizes---focus--offset);
 }
+/* A text field's full height: one line, its padding and its borders */
+@utility min-h-field {
+  min-height: calc(
+    1lh + var(--_layout---spacing--tiny) * 2 + var(--_sizes---border-width--default) * 2
+  );
+}
 /* Form controls: when an error link jumps to one, leave room above it for its label and, on
    phones, the header that sticks to the top. */
 @utility scroll-mt-field {
@@ -322,6 +328,15 @@
     45deg,
     var(--_theme---background--primary) 0 var(--pattern-line),
     transparent var(--pattern-line) var(--pattern-period)
+  );
+}
+@utility pattern-tile {
+  /* Pattern tile, Lines up (thank-you screens): "/" lines, 12px apart, 1px, Border/primary */
+  --pattern-period: calc(0.75rem * 0.7071);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--_theme---border--primary) 0 var(--_sizes---border-width--divider),
+    transparent var(--_sizes---border-width--divider) var(--pattern-period)
   );
 }
 @utility pattern-hairline {

@@ -11,6 +11,7 @@ export const PLACES_HREF = "/places";
 export const COMPANIES_HREF = "/companies";
 export const RESOURCES_HREF = "/resources";
 export const ABOUT_HREF = "/about";
+export const SUGGEST_HREF = "/suggest";
 
 export const sections: NavItem[] = [
   { id: "events", label: "Events", href: EVENTS_HREF, icon: "calendar" },

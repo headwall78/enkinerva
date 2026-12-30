@@ -33,7 +33,7 @@ const fieldClasses =
 
 // Safari on iPhone draws an empty date field shorter than the others and centres its text.
 const dateClasses =
-  "min-h-[calc(1lh+var(--_layout---spacing--tiny)*2+var(--_sizes---border-width--default)*2)] appearance-none scheme-dark [&::-webkit-date-and-time-value]:text-left";
+  "min-h-field appearance-none scheme-dark [&::-webkit-date-and-time-value]:text-left";
 
 export function FormField({
   label,
