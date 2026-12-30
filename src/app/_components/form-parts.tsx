@@ -3,7 +3,13 @@ import { Checkbox } from "@/components/Checkbox";
 import { FormField } from "@/components/FormField";
 import { FormMessage } from "@/components/FormMessage";
 import { SectionHeader } from "@/components/SectionHeader";
-import { SPAM_FIELD, type FieldErrors, type FormValues } from "@/lib/submission";
+import {
+  SPAM_FIELD,
+  type FieldErrors,
+  type FieldName,
+  type FormValues,
+  type SendState,
+} from "@/lib/submission";
 
 // Pieces that Suggest an entry and Report a change share.
 
@@ -85,17 +91,28 @@ const notSentReasons = {
   offline: "You seem to be offline. What you typed is still here. Try again once you’re connected.",
 };
 
-/** The "Not sent" message, when the form was fine but couldn't be saved. */
-export function NotSent({
-  reason,
+/** Why the last send didn't work, at the top of the form: "Not sent", or the fields to fix. */
+export function SendProblem({
   ref,
+  state,
+  offline,
+  labels,
 }: {
-  reason: keyof typeof notSentReasons;
   ref: Ref<HTMLDivElement>;
+  state: SendState<unknown>;
+  offline: boolean;
+  /** What to call each field */
+  labels: Partial<Record<FieldName, string>>;
 }) {
-  return (
-    <FormMessage ref={ref} eyebrow="Not sent">
-      {notSentReasons[reason]}
-    </FormMessage>
-  );
+  if (offline || state.status === "failed") {
+    const reason = offline || state.status !== "failed" ? "offline" : state.reason;
+    return (
+      <FormMessage ref={ref} eyebrow="Not sent">
+        {notSentReasons[reason]}
+      </FormMessage>
+    );
+  }
+  if (state.status !== "invalid") return null;
+  const names = Object.keys(state.errors) as FieldName[];
+  return <FormMessage ref={ref} fields={names.map((name) => ({ name, label: labels[name] ?? name }))} />;
 }

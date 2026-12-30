@@ -365,3 +365,12 @@ export const RESOURCE_DETAIL_QUERY = defineQuery(`
 export const RESOURCE_SLUGS_QUERY = defineQuery(`
   *[_type == "resource" && defined(slug.current)].slug.current
 `);
+
+// The entry a "Report a change" form is about, of any type: enough to name it and link to it.
+export const REPORT_ENTRY_QUERY = defineQuery(`
+  *[_type in ["event", "group", "place", "company", "resource"] && _type == $kind && slug.current == $slug][0] {
+    _id,
+    name,
+    lastChecked
+  }
+`);

@@ -1336,6 +1336,15 @@ export type RESOURCE_DETAIL_QUERY_RESULT = {
 // Query: *[_type == "resource" && defined(slug.current)].slug.current
 export type RESOURCE_SLUGS_QUERY_RESULT = Array<string>;
 
+// Source: ../src/sanity/queries.ts
+// Variable: REPORT_ENTRY_QUERY
+// Query: *[_type in ["event", "group", "place", "company", "resource"] && _type == $kind && slug.current == $slug][0] {    _id,    name,    lastChecked  }
+export type REPORT_ENTRY_QUERY_RESULT = {
+  _id: string;
+  name: string | null;
+  lastChecked: string | null;
+} | null;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -1356,6 +1365,7 @@ declare global {
     '\n  *[_type == "resource" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    detail,\n    pricing,\n    author,\n    featured,\n    "topics": topics[]->name,\n    "worksWith": worksWith[]->name\n  }\n': RESOURCES_LIST_QUERY_RESULT;
     '\n  *[_type == "resource" && slug.current == $slug][0] {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    pricing,\n    angle,\n    area,\n    author,\n    authorNote,\n    "worksWith": worksWith[]->name,\n    worksWithNote,\n    testedNote,\n    testedOn,\n    resourceUrl,\n    website,\n    lastChecked,\n    description,\n    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },\n    "topics": topics[]->{ _id, name, "slug": slug.current },\n    "related": *[_type == "resource" && _id != ^._id && defined(slug.current)]\n      | order(\n          (\n            coalesce(count((topics[]._ref)[@ in ^.^.topics[]._ref]), 0)\n            + coalesce(count((worksWith[]._ref)[@ in ^.^.worksWith[]._ref]), 0)\n          ) desc,\n          name asc\n        )\n      [0...3] { _id, name, "slug": slug.current, kind, pricing, angle }\n  }\n': RESOURCE_DETAIL_QUERY_RESULT;
     '\n  *[_type == "resource" && defined(slug.current)].slug.current\n': RESOURCE_SLUGS_QUERY_RESULT;
+    '\n  *[_type in ["event", "group", "place", "company", "resource"] && _type == $kind && slug.current == $slug][0] {\n    _id,\n    name,\n    lastChecked\n  }\n': REPORT_ENTRY_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

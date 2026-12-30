@@ -1,4 +1,5 @@
 import type { NavItem } from "@/components/NavItem";
+import type { EntryKind } from "./submission";
 
 /**
  * The site's sections and pages, in one place: the rail, the footer and the mobile headers all
@@ -20,6 +21,15 @@ export const sections: NavItem[] = [
   { id: "companies", label: "Companies", href: COMPANIES_HREF, icon: "building-2" },
   { id: "resources", label: "Resources", href: RESOURCES_HREF, icon: "book-open" },
 ];
+
+/** Where each type of entry lives. */
+export const collections: Record<EntryKind, { label: string; href: string }> = {
+  event: { label: "Events", href: EVENTS_HREF },
+  group: { label: "Groups", href: GROUPS_HREF },
+  place: { label: "Places", href: PLACES_HREF },
+  company: { label: "Companies", href: COMPANIES_HREF },
+  resource: { label: "Resources", href: RESOURCES_HREF },
+};
 
 /** Search: in the desktop top bar and the mobile header (not built yet). */
 export const searchItem: NavItem = { id: "search", label: "Search", href: null, icon: "search" };

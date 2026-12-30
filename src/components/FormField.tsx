@@ -20,6 +20,8 @@ export type FormFieldProps = {
   /** A text area instead of one line */
   multiline?: boolean;
   optional?: boolean;
+  /** Follows `optional`. Set it when a field is needed only sometimes, so neither is quite true. */
+  required?: boolean;
   placeholder?: string;
   helper?: ReactNode;
   /** What's wrong and how to fix it, without the "!" */
@@ -41,6 +43,7 @@ export function FormField({
   type = "text",
   multiline = false,
   optional = false,
+  required = !optional,
   placeholder,
   helper,
   error,
@@ -55,7 +58,7 @@ export function FormField({
     placeholder,
     defaultValue,
     autoComplete,
-    required: !optional,
+    required,
     "aria-invalid": error ? true : undefined,
     "aria-describedby": [errorId, helperId].filter(Boolean).join(" ") || undefined,
   };

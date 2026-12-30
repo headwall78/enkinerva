@@ -224,7 +224,11 @@ async function CompanyDetail({ params }: Pick<PageProps<"/companies/[slug]">, "p
           </section>
         )}
 
-        <DetailFooter lastChecked={calendarDate(company.lastChecked)} website={company.website} />
+        <DetailFooter
+          lastChecked={calendarDate(company.lastChecked)}
+          website={company.website}
+          reportHref={`${path}/report`}
+        />
       </main>
     </>
   );

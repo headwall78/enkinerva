@@ -229,7 +229,11 @@ async function GroupDetail({ params }: Pick<PageProps<"/groups/[slug]">, "params
           </section>
         )}
 
-        <DetailFooter lastChecked={calendarDate(group.lastChecked)} website={group.website} />
+        <DetailFooter
+          lastChecked={calendarDate(group.lastChecked)}
+          website={group.website}
+          reportHref={`${path}/report`}
+        />
       </main>
     </>
   );

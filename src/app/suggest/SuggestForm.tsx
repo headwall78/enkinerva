@@ -2,19 +2,19 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useActionState, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Suspense, useState } from "react";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { ChoiceChips } from "@/components/ChoiceChips";
 import { DetailHeader } from "@/components/DetailHeader";
 import { FormField } from "@/components/FormField";
-import { FormMessage } from "@/components/FormMessage";
 import { Icon } from "@/components/Icon";
 import { PatternTile } from "@/components/PatternTile";
 import { SubmitButton } from "@/components/SubmitButton";
 import { ABOUT_HREF, EVENTS_HREF, SUGGEST_HREF } from "@/lib/nav";
-import { entryKinds, type FieldErrors, type FieldName, type FormValues, type SendState } from "@/lib/submission";
-import { AboutYou, FormSection, NotSent, SpamField } from "../_components/form-parts";
+import { entryKinds, type FieldName } from "@/lib/submission";
+import { AboutYou, FormSection, SendProblem, SpamField } from "../_components/form-parts";
+import { useSending } from "../_components/use-sending";
 import { sendSuggestion, type SentSuggestion } from "./actions";
 
 const breadcrumb = "About / Suggest an entry";
@@ -31,53 +31,25 @@ const fieldLabels: Partial<Record<FieldName, string>> = {
   senderEmail: "Your email",
 };
 
-const notSentYet: SendState<SentSuggestion> = { status: "new" };
-
-/**
- * Suggest an entry, and the thank-you that replaces it. Next.js keeps a page's state when you
- * leave and come back, which is right for a half-typed form but not for an old thank-you, so
- * leaving after sending starts a fresh form.
- */
+/** Suggest an entry, and the thank-you that replaces it. Leaving after sending starts afresh. */
 export function SuggestForm() {
   const [round, setRound] = useState(0);
   return <OneSuggestion key={round} onLeaveAfterSending={() => setRound((n) => n + 1)} />;
 }
 
 function OneSuggestion({ onLeaveAfterSending }: { onLeaveAfterSending: () => void }) {
-  const [state, action] = useActionState(sendSuggestion, notSentYet);
-  const [offline, setOffline] = useState(false);
-  const message = useRef<HTMLDivElement>(null);
-  const thanks = useRef<HTMLDivElement>(null);
-  const left = useRef(false);
-  const isSent = state.status === "sent";
+  const { state, values, errors, offline, formProps, problem, thanks } = useSending(
+    sendSuggestion,
+    onLeaveAfterSending,
+  );
 
-  // After a send, take keyboard and screen reader users to the outcome.
-  useEffect(() => {
-    if (isSent) window.scrollTo(0, 0);
-    (isSent ? thanks : message).current?.focus({ preventScroll: isSent });
-  }, [state, isSent, offline]);
-
-  useLayoutEffect(() => {
-    if (!isSent) return;
-    return () => {
-      // Once only: starting afresh removes this component, which runs this again.
-      if (left.current) return;
-      left.current = true;
-      onLeaveAfterSending();
-    };
-  }, [isSent, onLeaveAfterSending]);
-
-  if (isSent) {
+  if (state.status === "sent") {
     return (
       <div ref={thanks} tabIndex={-1} className="flex flex-col gap-medium outline-none">
         <Thanks {...state.sent} />
       </div>
     );
   }
-
-  const values: FormValues = "values" in state ? state.values : {};
-  const errors: FieldErrors = state.status === "invalid" ? state.errors : {};
-  const toFix = Object.keys(errors) as FieldName[];
 
   return (
     <>
@@ -95,29 +67,11 @@ function OneSuggestion({ onLeaveAfterSending }: { onLeaveAfterSending: () => voi
         <Icon name="arrow-right" />
       </Link>
 
-      {/* noValidate: the browser's own error bubbles would show one at a time and look different
-          everywhere. The server checks, and every error shows at once. */}
       <form
-        action={action}
-        noValidate
-        onSubmit={(event) => {
-          setOffline(!navigator.onLine);
-          if (!navigator.onLine) event.preventDefault();
-        }}
+        {...formProps}
         className="group/form flex max-w-(--_sizes---max-width--medium) flex-col gap-medium"
       >
-        {offline ? (
-          <NotSent ref={message} reason="offline" />
-        ) : state.status === "failed" ? (
-          <NotSent ref={message} reason={state.reason} />
-        ) : (
-          toFix.length > 0 && (
-            <FormMessage
-              ref={message}
-              fields={toFix.map((name) => ({ name, label: fieldLabels[name] ?? name }))}
-            />
-          )
-        )}
+        <SendProblem ref={problem} state={state} offline={offline} labels={fieldLabels} />
 
         <FormSection title="The entry">
           {/* The address is only known in the browser, so the server sends Event preselected. */}

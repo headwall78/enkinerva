@@ -6,8 +6,7 @@ import { NewTabNote } from "./NewTabNote";
  * Figma: Components (cauliflower) > Detail footer (10326:6987).
  *
  * Last checked = lastChecked. Official site links to website and is hidden when there is none.
- * Report a change will open the change form; that form doesn't exist yet, so the link is left
- * out until it does rather than pointing nowhere.
+ * Report a change opens the form for this entry.
  */
 export type DetailFooterProps = {
   /** Already formatted, e.g. "Dec 1, 2026" */

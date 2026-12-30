@@ -235,7 +235,11 @@ async function PlaceDetail({ params }: Pick<PageProps<"/places/[slug]">, "params
           </section>
         )}
 
-        <DetailFooter lastChecked={calendarDate(place.lastChecked)} website={place.website} />
+        <DetailFooter
+          lastChecked={calendarDate(place.lastChecked)}
+          website={place.website}
+          reportHref={`${path}/report`}
+        />
       </main>
     </>
   );
