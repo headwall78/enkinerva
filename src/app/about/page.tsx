@@ -7,10 +7,13 @@ import { CollectionShell } from "@/components/CollectionShell";
 import { DetailHeader } from "@/components/DetailHeader";
 import { MobileHeader } from "@/components/MobileHeader";
 import { NewTabNote } from "@/components/NewTabNote";
+import { PhotoStrip, photoStripImage } from "@/components/PhotoStrip";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Tag } from "@/components/Tag";
 import { externalLinkProps } from "@/lib/external-link";
 import { aboutItem, sections, SUGGEST_HREF, utilities } from "@/lib/nav";
+import coronaHeightsSutro from "../_images/corona-heights-sutro.jpg";
+import freewayThroughFence from "../_images/freeway-through-fence.jpg";
 import { AboutContents } from "./AboutContents";
 import royPortrait from "./roy-portrait.jpg";
 import { aboutSections, type AboutSectionId } from "./sections";
@@ -138,6 +141,17 @@ export default function AboutPage() {
           title="A field guide to the overlap."
           summary="For people who design and build for the web, whether that’s your job, part of your job, or where you’re heading."
         />
+        {/* Roy's photos (2026-12-30). One thing overlapping another, for the title; people, for
+            "Who it's for". The portrait below keeps its own colours. */}
+        <PhotoStrip>
+          <Image
+            {...photoStripImage}
+            src={freewayThroughFence}
+            alt="An empty freeway at dusk, seen through a chain-link fence."
+            fill
+            loading="eager"
+          />
+        </PhotoStrip>
 
         {/* Text widths are Figma's 640px, in characters so lines stay as long on phones. */}
         <Section id="what-this-is">
@@ -173,6 +187,14 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
+          <PhotoStrip>
+            <Image
+              {...photoStripImage}
+              src={coronaHeightsSutro}
+              alt="People gathered on a rocky hilltop, with Sutro Tower rising out of the fog behind them."
+              fill
+            />
+          </PhotoStrip>
         </Section>
 
         <Section id="what-gets-listed">
