@@ -231,6 +231,7 @@ async function GroupDetail({ params }: Pick<PageProps<"/groups/[slug]">, "params
 
         <DetailFooter
           lastChecked={calendarDate(group.lastChecked)}
+          thanksTo={group.thanksTo}
           website={group.website}
           reportHref={`${path}/report`}
         />

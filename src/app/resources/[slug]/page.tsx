@@ -203,6 +203,7 @@ async function ResourceDetail({ params }: Pick<PageProps<"/resources/[slug]">, "
 
         <DetailFooter
           lastChecked={calendarDate(resource.lastChecked)}
+          thanksTo={resource.thanksTo}
           website={resource.website}
           reportHref={`${path}/report`}
         />

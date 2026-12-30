@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { Button } from "@/components/Button";
 import { Callout } from "@/components/Callout";
 import { CollectionShell } from "@/components/CollectionShell";
 import { DetailHeader } from "@/components/DetailHeader";
@@ -9,7 +10,7 @@ import { NewTabNote } from "@/components/NewTabNote";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Tag } from "@/components/Tag";
 import { externalLinkProps } from "@/lib/external-link";
-import { aboutItem, sections, utilities } from "@/lib/nav";
+import { aboutItem, sections, SUGGEST_HREF, utilities } from "@/lib/nav";
 import { AboutContents } from "./AboutContents";
 import royPortrait from "./roy-portrait.jpg";
 import { aboutSections, type AboutSectionId } from "./sections";
@@ -242,13 +243,16 @@ export default function AboutPage() {
           </div>
         </Section>
 
-        {/* Figma has a red "Suggest an entry" button to a form that doesn't exist yet, so there's
-            no button and the copy says so (no dead links). Figma: "Send it in." */}
         <Section id="suggest-an-entry">
-          <p className="max-w-[53ch] font-body text-large">
-            Know an event, group, place, company or resource that passes the test? A form to send
-            it in is coming soon. Every suggestion is checked before it’s listed.
-          </p>
+          <div className="flex flex-col items-start gap-small @2xl:flex-row @2xl:items-center @2xl:justify-between @2xl:gap-medium">
+            <p className="max-w-[53ch] font-body text-large">
+              Know an event, group, place, company or resource that passes the test? Send it in.
+              Every suggestion is checked before it’s listed.
+            </p>
+            <div className="shrink-0">
+              <Button text="Suggest an entry" href={SUGGEST_HREF} />
+            </div>
+          </div>
         </Section>
 
         <Section id="how-this-site-was-built" variant="band">

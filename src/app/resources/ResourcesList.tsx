@@ -110,6 +110,7 @@ export function ResourcesList({ resources, variant, selectedSlug }: ResourcesLis
             setQuery("");
             setHeading(null);
           }}
+          kind="resource"
           gutter={gutter}
         />
       )}

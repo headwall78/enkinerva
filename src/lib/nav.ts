@@ -14,6 +14,11 @@ export const RESOURCES_HREF = "/resources";
 export const ABOUT_HREF = "/about";
 export const SUGGEST_HREF = "/suggest";
 
+/** The Suggest form with this type already picked, for links from its collection. */
+export function suggestHref(kind: EntryKind): string {
+  return `${SUGGEST_HREF}?kind=${kind}`;
+}
+
 export const sections: NavItem[] = [
   { id: "events", label: "Events", href: EVENTS_HREF, icon: "calendar" },
   { id: "groups", label: "Groups", href: GROUPS_HREF, icon: "users" },
@@ -43,6 +48,8 @@ export const utilities: NavItem[] = [searchItem, aboutItem];
 /** Footer's second column. */
 export const sitePages: NavItem[] = [
   { id: "about", label: "About", href: ABOUT_HREF },
-  { id: "report", label: "Report a change", href: null },
+  // Figma says "Report a change". A report is about one entry, so that link is on each entry's
+  // page instead (Roy, 2026-12-29).
+  { id: "suggest", label: "Suggest an entry", href: SUGGEST_HREF },
   { id: "how-built", label: "How this was built", href: `${ABOUT_HREF}#how-this-site-was-built` },
 ];

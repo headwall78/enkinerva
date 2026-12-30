@@ -120,6 +120,7 @@ export function EventsList({ events, now, variant, selectedSlug }: EventsListPro
             setQuery("");
             setKind(null);
           }}
+          kind="event"
           gutter={gutter}
         />
       )}

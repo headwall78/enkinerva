@@ -74,6 +74,7 @@ export function GroupsList({ groups, variant, selectedSlug }: GroupsListProps) {
           heading={`Nothing matches “${query.trim()}”.`}
           hint="Search looks at group names and summaries."
           onClear={() => setQuery("")}
+          kind="group"
           gutter={gutter}
         />
       )}

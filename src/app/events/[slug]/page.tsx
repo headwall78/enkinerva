@@ -245,6 +245,7 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
 
         <DetailFooter
           lastChecked={calendarDate(event.lastChecked)}
+          thanksTo={event.thanksTo}
           website={event.website}
           reportHref={`${path}/report`}
         />

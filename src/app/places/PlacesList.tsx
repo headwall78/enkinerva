@@ -115,6 +115,7 @@ export function PlacesList({ places, variant, selectedSlug }: PlacesListProps) {
             setQuery("");
             setKind(null);
           }}
+          kind="place"
           gutter={gutter}
         />
       )}

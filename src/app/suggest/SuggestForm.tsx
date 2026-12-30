@@ -155,11 +155,18 @@ function KindChips({ value, error }: KindChipsProps) {
   );
 }
 
-/** /suggest?kind=group starts with Group picked: used by links from the other collections. */
+/**
+ * /suggest?kind=group starts with Group picked: used by links from the other collections. The page
+ * keeps its state between visits, so following another collection's link picks again (the key
+ * remakes the chips); what was typed in the other fields stays.
+ */
 function KindChipsFromAddress({ value, error }: KindChipsProps) {
-  const asked = useSearchParams().get("kind");
-  const kind = entryKinds.find((option) => option.value === asked)?.value;
-  return <KindChips value={value || kind} error={error} />;
+  const inAddress = useSearchParams().get("kind");
+  const asked = entryKinds.find((option) => option.value === inAddress)?.value;
+  const [picked, setPicked] = useState(asked);
+  // Only a new request picks again: coming back by a plain /suggest link keeps the last choice.
+  if (asked && asked !== picked) setPicked(asked);
+  return <KindChips key={picked} value={value || picked} error={error} />;
 }
 
 function Thanks({ kind, name, link }: SentSuggestion) {
