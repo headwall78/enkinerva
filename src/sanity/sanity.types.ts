@@ -1374,6 +1374,48 @@ export type TOPICS_QUERY_RESULT = Array<{
   summary: string | null;
 }>;
 
+// Source: ../src/sanity/queries.ts
+// Variable: SITEMAP_QUERY
+// Query: {  "entries": *[    _type in ["event", "group", "place", "company", "resource"] && defined(slug.current)    && (_type != "event" || coalesce(endDate, startDate) >= $now)  ] | order(_type asc, slug.current asc) {    _type,    "slug": slug.current,    _updatedAt,    "topicSlugs": topics[]->slug.current  },  "topics": *[_type == "topic" && defined(slug.current)] | order(slug.current asc) {    "slug": slug.current,    _updatedAt  }}
+export type SITEMAP_QUERY_RESULT = {
+  entries: Array<
+    | {
+        _type: "company";
+        slug: string;
+        _updatedAt: string;
+        topicSlugs: Array<string | null> | null;
+      }
+    | {
+        _type: "event";
+        slug: string;
+        _updatedAt: string;
+        topicSlugs: Array<string | null> | null;
+      }
+    | {
+        _type: "group";
+        slug: string;
+        _updatedAt: string;
+        topicSlugs: Array<string | null> | null;
+      }
+    | {
+        _type: "place";
+        slug: string;
+        _updatedAt: string;
+        topicSlugs: Array<string | null> | null;
+      }
+    | {
+        _type: "resource";
+        slug: string;
+        _updatedAt: string;
+        topicSlugs: Array<string | null> | null;
+      }
+  >;
+  topics: Array<{
+    slug: string;
+    _updatedAt: string;
+  }>;
+};
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -1396,6 +1438,7 @@ declare global {
     '\n  *[_type == "resource" && defined(slug.current)].slug.current\n': RESOURCE_SLUGS_QUERY_RESULT;
     '\n  *[_type in ["event", "group", "place", "company", "resource"] && _type == $kind && slug.current == $slug][0] {\n    _id,\n    name,\n    lastChecked\n  }\n': REPORT_ENTRY_QUERY_RESULT;
     '\n  *[_type == "topic" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    summary\n  }\n': TOPICS_QUERY_RESULT;
+    '{\n  "entries": *[\n    _type in ["event", "group", "place", "company", "resource"] && defined(slug.current)\n    && (_type != "event" || coalesce(endDate, startDate) >= $now)\n  ] | order(_type asc, slug.current asc) {\n    _type,\n    "slug": slug.current,\n    _updatedAt,\n    "topicSlugs": topics[]->slug.current\n  },\n  "topics": *[_type == "topic" && defined(slug.current)] | order(slug.current asc) {\n    "slug": slug.current,\n    _updatedAt\n  }\n}': SITEMAP_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

@@ -3,9 +3,7 @@ import { MobileHeader } from "@/components/MobileHeader";
 import { MobileTabBar } from "@/components/MobileTabBar";
 import { sections, utilities } from "@/lib/nav";
 import { getCompaniesList } from "@/sanity/company";
-import { getEventsList } from "@/sanity/event";
-import { getGroupsList } from "@/sanity/group";
-import { ThisWeekPanel } from "../_components/ThisWeekPanel";
+import { CollectionStart } from "../_components/CollectionStart";
 import { CompaniesList } from "./CompaniesList";
 
 export const metadata: Metadata = {
@@ -13,14 +11,10 @@ export const metadata: Metadata = {
   description: "Bay Area companies where design engineering visibly happens.",
 };
 
-// /companies. As the other lists: on desktop nothing is selected, so the panel shows "This
-// week"; on mobile it is the list itself, with the tab bar.
+// /companies. As /events: on desktop the panel is the category's own opening page; on mobile it is the
+// list itself, with the tab bar.
 export default async function CompaniesPage() {
-  const [{ companies }, { events, now }, { groups }] = await Promise.all([
-    getCompaniesList(),
-    getEventsList(),
-    getGroupsList(),
-  ]);
+  const { companies } = await getCompaniesList();
 
   return (
     <>
@@ -32,7 +26,7 @@ export default async function CompaniesPage() {
         <MobileTabBar sections={sections} selected="companies" />
       </div>
 
-      <ThisWeekPanel events={events} now={now} path="/companies" groups={groups} />
+      <CollectionStart kind="company" />
     </>
   );
 }

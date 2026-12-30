@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SiteLink } from "./SiteLink";
 
 /**
  * Hero next up: the landing hero cell for the next event.
@@ -24,11 +25,11 @@ export type HeroNextUpProps = {
 
 export function HeroNextUp({ date, title, meta, href, linkText = "View event" }: HeroNextUpProps) {
   return (
-    <a
+    <SiteLink
       href={href}
-      className="flex items-center gap-xtiny bg-background-primary px-xxsmall py-tiny text-text-primary no-underline lg:h-full lg:flex-col lg:items-stretch lg:justify-between lg:gap-none lg:p-small"
+      className="flex items-center gap-xtiny bg-background-primary px-xxsmall py-tiny text-text-primary no-underline lg:h-full lg:flex-col lg:items-stretch lg:justify-between lg:gap-none lg:p-small shorter:gap-xtiny shorter:py-xxsmall"
     >
-      <div className="flex min-w-0 flex-1 items-center gap-xtiny lg:flex-none lg:flex-col lg:items-stretch lg:gap-tiny">
+      <div className="flex min-w-0 flex-1 items-center gap-xtiny lg:flex-none lg:flex-col lg:items-stretch lg:gap-tiny shorter:gap-xtiny">
         <div className="flex shrink-0 items-center gap-xtiny font-heading text-label uppercase text-accent-primary">
           <span aria-hidden="true" className="size-xtiny shrink-0 rounded-full bg-accent-primary" />
           <span>Next up</span>
@@ -36,10 +37,10 @@ export function HeroNextUp({ date, title, meta, href, linkText = "View event" }:
             ·
           </span>
         </div>
-        <div className="shrink-0 font-heading text-label uppercase text-accent-primary lg:text-h2 lg:normal-case lg:text-text-primary">
+        <div className="shrink-0 font-heading text-label uppercase text-accent-primary lg:text-h2 shorter:text-h4 lg:normal-case lg:text-text-primary">
           {date}
         </div>
-        <div className="min-w-0 truncate font-heading text-h6 lg:whitespace-normal lg:text-h5">
+        <div className="min-w-0 truncate font-heading text-h6 lg:whitespace-normal lg:text-h5 shorter:text-h6">
           {title}
         </div>
         <div className="hidden font-body text-small text-text-secondary lg:block">{meta}</div>
@@ -48,6 +49,6 @@ export function HeroNextUp({ date, title, meta, href, linkText = "View event" }:
         <span className="hidden lg:block">{linkText}</span>
         <span aria-hidden="true">→</span>
       </div>
-    </a>
+    </SiteLink>
   );
 }

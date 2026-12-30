@@ -43,6 +43,13 @@ export function useSending<Sent>(
     };
   }, [isSent, onLeaveAfterSending]);
 
+  /** For a link on the thank-you to this same page: nothing is left, so it starts afresh itself. */
+  const startAgain = () => {
+    left.current = true;
+    onLeaveAfterSending();
+    window.scrollTo(0, 0);
+  };
+
   return {
     state,
     values: "values" in state ? state.values : noValues,
@@ -50,6 +57,7 @@ export function useSending<Sent>(
     offline,
     problem,
     thanks,
+    startAgain,
     formProps: {
       action,
       // The browser's own error bubbles show one at a time and look different everywhere. The

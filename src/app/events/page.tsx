@@ -3,8 +3,7 @@ import { MobileHeader } from "@/components/MobileHeader";
 import { MobileTabBar } from "@/components/MobileTabBar";
 import { sections, utilities } from "@/lib/nav";
 import { getEventsList } from "@/sanity/event";
-import { getGroupsList } from "@/sanity/group";
-import { ThisWeekPanel } from "../_components/ThisWeekPanel";
+import { CollectionStart } from "../_components/CollectionStart";
 import { EventsList } from "./EventsList";
 
 export const metadata: Metadata = {
@@ -13,11 +12,11 @@ export const metadata: Metadata = {
 };
 
 // /events. Two different screens from one URL, as in Figma:
-// - desktop: nothing selected yet, so the panel beside the list column shows "This week"
-//   (Design > "This week / Desktop", 10338:8136): Happening and Groups meeting so far.
+// - desktop: no event is open yet, so the panel beside the list column is the category's own
+//   opening page (CollectionStart).
 // - mobile: the list itself, with the tab bar ("Events / List / Mobile", 10340:8170).
 export default async function EventsPage() {
-  const [{ events, now }, { groups }] = await Promise.all([getEventsList(), getGroupsList()]);
+  const { events, now } = await getEventsList();
 
   return (
     <>
@@ -29,7 +28,7 @@ export default async function EventsPage() {
         <MobileTabBar sections={sections} selected="events" />
       </div>
 
-      <ThisWeekPanel events={events} now={now} path="/events" groups={groups} />
+      <CollectionStart kind="event" />
     </>
   );
 }

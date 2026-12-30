@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SiteLink } from "./SiteLink";
 
 /**
  * Card: a related entry (Where and who, Featured).
@@ -69,9 +70,9 @@ export function Card({ eyebrow, title, meta, href, onPress, surface = "default",
   }
   if (href) {
     return (
-      <a href={href} className={`${classes} no-underline ${hover}`}>
+      <SiteLink href={href} className={`${classes} no-underline ${hover}`}>
         {body}
-      </a>
+      </SiteLink>
     );
   }
   return <div className={classes}>{body}</div>;

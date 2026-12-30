@@ -10,7 +10,7 @@ import { MobileTabBar } from "@/components/MobileTabBar";
 import { SectionHeader } from "@/components/SectionHeader";
 import { TagLinks } from "@/components/TagLinks";
 import type { EntryRow } from "@/lib/guide";
-import { aboutItem, sections, SUGGEST_HREF, topicHref, topicLinks, utilities } from "@/lib/nav";
+import { aboutItem, sections, SUGGEST_HREF, topicLinks, utilities } from "@/lib/nav";
 import { getGuide } from "@/sanity/guide";
 import { getTopics } from "@/sanity/topic";
 import { entriesLine, relatedTopics, topicEntries } from "../topic";
@@ -79,7 +79,7 @@ const mainClasses = "@container mx-auto flex max-w-(--_sizes---max-width--xlarge
 function TopicFallback() {
   return (
     <main aria-busy="true" className={mainClasses}>
-      <DetailHeader breadcrumb="Topics" path="" title={<span className="invisible">Loading</span>} />
+      <DetailHeader breadcrumb="Topics" title={<span className="invisible">Loading</span>} />
     </main>
   );
 }
@@ -108,14 +108,13 @@ async function TopicColumn({ params }: Pick<Props, "params">) {
 async function TopicDetail({ params }: Pick<Props, "params">) {
   const page = await getTopicPage(params);
   if (!page) notFound();
-  const { topic, slug, groups, total, startHere, nextUp, related } = page;
+  const { topic, groups, total, startHere, nextUp, related } = page;
   const count = `${total} ${total === 1 ? "entry" : "entries"}`;
 
   return (
     <main className={mainClasses}>
       <DetailHeader
         breadcrumb={`Topics / ${topic.name}`}
-        path={topicHref(slug)}
         title={topic.name}
         summary={topic.summary}
       />

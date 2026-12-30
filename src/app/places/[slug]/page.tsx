@@ -75,7 +75,7 @@ const factLabels = [
 function PlaceDetailFallback() {
   return (
     <main aria-busy="true" className={mainClasses}>
-      <DetailHeader breadcrumb="Places" path="" title={<span className="invisible">Loading</span>} />
+      <DetailHeader breadcrumb="Places" title={<span className="invisible">Loading</span>} />
       <FactsGrid>
         {factLabels.map((label) => (
           <Fact key={label} label={label} />
@@ -106,11 +106,10 @@ async function PlaceDetail({ params }: Pick<PageProps<"/places/[slug]">, "params
 
   return (
     <>
-      <MobileHeader variant="detail" backLabel="Places" backHref={PLACES_HREF} path={path} />
+      <MobileHeader variant="detail" backLabel="Places" backHref={PLACES_HREF} />
       <main className={mainClasses}>
         <DetailHeader
           breadcrumb={kind ? `Places / ${kind}` : "Places"}
-          path={path}
           title={place.name}
           summary={place.summary}
         />

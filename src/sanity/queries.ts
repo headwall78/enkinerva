@@ -405,3 +405,23 @@ export const TOPICS_QUERY = defineQuery(`
     summary
   }
 `);
+
+/**
+ * Every entry and topic with a page, for /sitemap.xml. Ended events are left out, as in
+ * EVENTS_LIST_QUERY. `topicSlugs` says which topics have something to show.
+ */
+export const SITEMAP_QUERY = defineQuery(`{
+  "entries": *[
+    _type in ["event", "group", "place", "company", "resource"] && defined(slug.current)
+    && (_type != "event" || coalesce(endDate, startDate) >= $now)
+  ] | order(_type asc, slug.current asc) {
+    _type,
+    "slug": slug.current,
+    _updatedAt,
+    "topicSlugs": topics[]->slug.current
+  },
+  "topics": *[_type == "topic" && defined(slug.current)] | order(slug.current asc) {
+    "slug": slug.current,
+    _updatedAt
+  }
+}`);

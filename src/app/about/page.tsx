@@ -135,7 +135,6 @@ export default function AboutPage() {
       <main className="@container mx-auto flex max-w-(--_sizes---max-width--xlarge) flex-col gap-medium p-large">
         <DetailHeader
           breadcrumb="About"
-          path="/about"
           title="A field guide to the overlap."
           summary="For people who design and build for the web, whether that’s your job, part of your job, or where you’re heading."
         />

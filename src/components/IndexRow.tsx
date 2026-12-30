@@ -20,16 +20,18 @@ export type IndexRowProps = {
   count?: ReactNode;
   href: string;
   selected?: boolean;
+  /** Rows share the height of their column (the hero Index), instead of setting their own */
+  fill?: boolean;
   onClick?: () => void;
 };
 
-export function IndexRow({ number, title, count, href, selected = false, onClick }: IndexRowProps) {
+export function IndexRow({ number, title, count, href, selected = false, fill = false, onClick }: IndexRowProps) {
   return (
     <Link
       href={href}
       onClick={onClick}
       aria-current={selected ? "location" : undefined}
-      className={`relative flex items-center justify-between gap-tiny border-t-default border-border-primary px-small py-xxsmall text-text-primary no-underline hover:pattern-hatch ${selected ? "bg-background-secondary" : ""}`}
+      className={`relative flex items-center justify-between gap-tiny border-t-default border-border-primary px-small text-text-primary no-underline hover:pattern-hatch ${fill ? "flex-1 py-xxtiny" : "py-xxsmall"} ${selected ? "bg-background-secondary" : ""}`}
     >
       <span className="flex items-center gap-tiny">
         {number && (

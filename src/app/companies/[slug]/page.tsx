@@ -65,7 +65,7 @@ const factLabels = ["Kind", "Size", "Work style", "Area", "Site stack", "Signals
 function CompanyDetailFallback() {
   return (
     <main aria-busy="true" className={mainClasses}>
-      <DetailHeader breadcrumb="Companies" path="" title={<span className="invisible">Loading</span>} />
+      <DetailHeader breadcrumb="Companies" title={<span className="invisible">Loading</span>} />
       <FactsGrid>
         {factLabels.map((label) => (
           <Fact key={label} label={label} />
@@ -88,11 +88,10 @@ async function CompanyDetail({ params }: Pick<PageProps<"/companies/[slug]">, "p
 
   return (
     <>
-      <MobileHeader variant="detail" backLabel="Companies" backHref={COMPANIES_HREF} path={path} />
+      <MobileHeader variant="detail" backLabel="Companies" backHref={COMPANIES_HREF} />
       <main className={mainClasses}>
         <DetailHeader
           breadcrumb={kind ? `Companies / ${kind}` : "Companies"}
-          path={path}
           title={company.name}
           summary={company.summary}
         />

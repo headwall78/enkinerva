@@ -1,4 +1,6 @@
 import { BoxRow } from "@/components/BoxRow";
+import { Button } from "@/components/Button";
+import { Card } from "@/components/Card";
 import { HeroIndex } from "@/components/HeroIndex";
 import { MobileHeader } from "@/components/MobileHeader";
 import { HeroIntro } from "@/components/HeroIntro";
@@ -16,20 +18,22 @@ import {
   shortDate,
   timeOfDay,
 } from "@/sanity/format";
+import { guideEntries, highlights } from "@/lib/highlights";
 import { homeIndexRows } from "@/lib/home-index";
 import { aboutItem, EVENTS_HREF, sections, utilities } from "@/lib/nav";
+import { getGuide } from "@/sanity/guide";
 import { getHome } from "@/sanity/home";
 
 // The hero as Figma's "Home / Hero / Desktop" lays it out: cells on a Border/primary backing,
-// 2px gaps as the rules. Column ratios and row heights are the Figma frame's (718/359/359,
-// 358/478/240/358; 438 and 346px).
+// 2px gaps as the rules. Column and row ratios are the Figma frame's (718/359/359,
+// 358/478/240/358; 438 to 346), but the rows share the window's height, down to the scroll strip.
 // Next up, the Next 30 days stat and the Index counts come from Sanity.
 async function Hero() {
   const { nextUp, next30DaysCount, counts } = await getHome();
 
   return (
-    <div className="flex flex-col gap-rule border-y-default border-border-primary bg-border-primary">
-      <div className="grid grid-cols-[199fr_189fr] grid-rows-[auto_17.5rem] gap-rule lg:grid-cols-[2fr_1fr_1fr] lg:grid-rows-[minmax(27.375rem,auto)]">
+    <div className="flex min-h-(--shell-hero-height) flex-col gap-rule border-y-default border-border-primary bg-border-primary">
+      <div className="grid flex-[438_1_0px] grid-cols-[199fr_189fr] grid-rows-[auto_minmax(9rem,1fr)] gap-rule lg:grid-cols-[2fr_1fr_1fr] lg:grid-rows-[1fr]">
         <div className="col-span-2 lg:col-span-1">
           <HeroIntro
             eyebrow="Nº 01 / A field guide · Bay Area"
@@ -40,7 +44,8 @@ async function Hero() {
           />
         </div>
         <HeroMedia label="Image 01 · portrait 3:4" mobileLabel="Image 01" />
-        <div className="grid grid-rows-2 gap-rule">
+        {/* Equal halves; in a short window the stat takes only what its text needs. */}
+        <div className="grid grid-rows-[minmax(2.5rem,1fr)_minmax(min-content,1fr)] gap-rule shorter:grid-rows-[minmax(2.5rem,1fr)_auto] short-phone:grid-rows-[minmax(2.5rem,1fr)_auto]">
           <HeroMedia
             label="Pattern 01 · placeholder"
             mobileLabel="Pattern 01"
@@ -55,7 +60,7 @@ async function Hero() {
       </div>
       {/* grid-cols-1 is minmax(0, 1fr): keeps the column at screen width on mobile so a long
           Next up title truncates instead of widening the column off-screen. */}
-      <div className="grid grid-cols-1 gap-rule lg:min-h-[21.625rem] lg:grid-cols-[358fr_478fr_240fr_358fr]">
+      <div className="grid grid-cols-1 gap-rule lg:flex-[346_1_0px] lg:grid-cols-[358fr_478fr_240fr_358fr]">
         <div className="hidden lg:block">
           <HeroMedia label="Pattern 02 · placeholder" variant="accent" />
         </div>
@@ -92,33 +97,73 @@ async function Hero() {
   );
 }
 
-// The next five events, soonest first; the next one gets the Peach Date box. With none to show, the
-// section is left out: the hero's Next up cell already says so.
-async function ComingUp() {
-  const { upcoming } = await getHome();
-  if (upcoming.length === 0) return null;
+// The section under the hero: a way in (the Primary button), the next three events, then one entry
+// from each other collection as cards, so the guide doesn't look like an events list (Roy,
+// 2026-12-29). With no events coming up, that part is left out: the hero's Next up already says so.
+async function InsideTheGuide() {
+  const [{ upcoming, counts }, guide] = await Promise.all([getHome(), getGuide()]);
+  const { group, place, company, resource } = guideEntries(guide);
+  const others = [
+    { label: "Group", entry: highlights(group)[0], surface: "deep-teal" },
+    { label: "Place", entry: highlights(place)[0], surface: "foreground" },
+    { label: "Company", entry: highlights(company)[0], surface: "foreground" },
+    { label: "Resource", entry: highlights(resource)[0], surface: "default" },
+  ] as const;
+  const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
 
   return (
-    <section className="mx-auto flex max-w-[64rem] flex-col gap-xxsmall p-small lg:p-large">
-      <SectionHeader title="Coming up" />
-      <div className="flex flex-col [&>*+*]:-mt-xxxtiny">
-        {upcoming.map((event, index) =>
-          event.startDate ? (
-            <BoxRow
-              key={event._id}
-              name={event.name}
-              meta={joinMeta(
-                timeOfDay(event.startDate),
-                event.venueName ?? areaLabel(event.area),
-                costLabel(event.cost),
-              )}
-              href={`/events/${event.slug}`}
-              dateTop={monthShort(event.startDate)}
-              dateMain={dayOfMonth(event.startDate)}
-              highlight={index === 0}
-            />
-          ) : null,
-        )}
+    <section className="mx-auto flex max-w-[64rem] flex-col gap-medium p-small lg:p-large">
+      <div className="flex flex-col gap-small lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-tiny">
+          <h2 className="font-heading text-h2 text-text-primary">Inside the guide</h2>
+          <p className="max-w-[48ch] font-body text-regular text-text-secondary">
+            {total} entries: events, groups, places, companies and resources.
+          </p>
+        </div>
+        <Button text="Open the full guide" href={EVENTS_HREF} />
+      </div>
+
+      {upcoming.length > 0 && (
+        <div className="flex flex-col gap-xxsmall">
+          <SectionHeader title="Coming up" />
+          <div className="flex flex-col [&>*+*]:-mt-xxxtiny">
+            {upcoming.map((event, index) =>
+              event.startDate ? (
+                <BoxRow
+                  key={event._id}
+                  name={event.name}
+                  meta={joinMeta(
+                    timeOfDay(event.startDate),
+                    event.venueName ?? areaLabel(event.area),
+                    costLabel(event.cost),
+                  )}
+                  href={`/events/${event.slug}`}
+                  dateTop={monthShort(event.startDate)}
+                  dateMain={dayOfMonth(event.startDate)}
+                  highlight={index === 0}
+                />
+              ) : null,
+            )}
+          </div>
+        </div>
+      )}
+
+      <div className="flex flex-col gap-small">
+        <SectionHeader title="Not just events" variant="band" />
+        <div className="grid grid-cols-1 gap-small lg:grid-cols-2">
+          {others.map(({ label, entry, surface }) =>
+            entry ? (
+              <Card
+                key={entry.id}
+                eyebrow={joinMeta(label, entry.text.kindName)}
+                title={entry.name}
+                meta={entry.summary ?? entry.text.meta}
+                href={entry.href}
+                surface={surface}
+              />
+            ) : null,
+          )}
+        </div>
       </div>
     </section>
   );
@@ -127,7 +172,7 @@ async function ComingUp() {
 /**
  * The home page. Figma: Design > "Home / Hero / Desktop" (10333:6897) and "Home / Hero / Mobile"
  * (10333:6999). The top bar and footer come from the root layout. Figma's page ends at the hero;
- * Coming up is an addition, so "Scroll to open the guide" leads to something.
+ * Inside the guide is an addition, so "Scroll to open the guide" leads to something.
  */
 export default function HomePage() {
   return (
@@ -135,7 +180,7 @@ export default function HomePage() {
       <MobileHeader actions={utilities} />
       <main>
         <Hero />
-        <ComingUp />
+        <InsideTheGuide />
       </main>
     </>
   );

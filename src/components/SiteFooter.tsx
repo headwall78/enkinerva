@@ -29,7 +29,11 @@ function FooterLink({ item }: { item: NavItem }) {
   }
   return (
     <li>
-      <Link href={item.href} className="no-underline hover:underline">
+      {/* 24px tall on phones: the smallest comfortable tap (WCAG 2.5.8). */}
+      <Link
+        href={item.href}
+        className="flex min-h-small w-fit items-center no-underline hover:underline lg:min-h-0"
+      >
         {item.label}
       </Link>
     </li>
@@ -48,7 +52,7 @@ export function SiteFooter({ sections, sitePages }: SiteFooterProps) {
         </div>
         {/* Links */}
         <nav aria-label="Site" className="bg-background-primary p-xxsmall lg:p-small">
-          <ul className="grid grid-flow-col grid-rows-4 gap-x-medium gap-y-xtiny font-heading text-label uppercase text-text-primary lg:grid-rows-5 lg:gap-y-tiny">
+          <ul className="grid grid-flow-col grid-rows-4 gap-x-medium font-heading text-label uppercase text-text-primary lg:grid-rows-5 lg:gap-y-tiny">
             {[...sections, ...sitePages].map((item) => (
               <FooterLink key={`${item.id}-${item.label}`} item={item} />
             ))}
@@ -57,9 +61,10 @@ export function SiteFooter({ sections, sitePages }: SiteFooterProps) {
         {/* Accent tile, Peach fine: leftover space, no text */}
         <div aria-hidden="true" className="pattern-peach-fine" />
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-x-small gap-y-xtiny bg-background-primary p-xxsmall font-heading text-label uppercase lg:px-small">
+      {/* Slim (Roy, 2026-12-29): the link's 24px tap height sets it. */}
+      <div className="flex flex-wrap items-center justify-between gap-x-xtiny bg-background-primary px-xxsmall py-xxtiny font-heading text-label uppercase lg:px-small">
         <p className="text-text-secondary">© 2026 · A Bay Area field guide</p>
-        <a href="#top" className="text-text-primary no-underline hover:underline">
+        <a href="#top" className="flex min-h-small items-center gap-xtiny text-text-primary no-underline hover:underline">
           Back to top <span aria-hidden="true">↑</span>
         </a>
       </div>

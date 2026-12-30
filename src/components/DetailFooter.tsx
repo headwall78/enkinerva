@@ -1,5 +1,4 @@
-import { externalLinkProps } from "@/lib/external-link";
-import { NewTabNote } from "./NewTabNote";
+import { SiteLink } from "./SiteLink";
 
 /**
  * Detail footer: end of every detail page.
@@ -28,15 +27,14 @@ export function DetailFooter({ lastChecked, thanksTo, website, reportHref }: Det
       {(website || reportHref) && (
         <div className="flex flex-wrap gap-small text-text-primary">
           {website && (
-            <a href={website} {...externalLinkProps(website)} className="no-underline hover:underline">
+            <SiteLink href={website} className="no-underline hover:underline">
               Official site <span aria-hidden="true">↗</span>
-              <NewTabNote href={website} />
-            </a>
+            </SiteLink>
           )}
           {reportHref && (
-            <a href={reportHref} className="no-underline hover:underline">
+            <SiteLink href={reportHref} className="no-underline hover:underline">
               Report a change <span aria-hidden="true">→</span>
-            </a>
+            </SiteLink>
           )}
         </div>
       )}

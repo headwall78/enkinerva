@@ -12,9 +12,11 @@ import { Rail } from "./Rail";
  * window tall (--shell-pane-height, globals.css). The list scrolls on its own; overscroll-contain
  * keeps a scroll that reaches its end from moving the page. The page beside them scrolls the
  * window, so at its end the rail and list move up with it and the footer appears. The row is at
- * least one window tall, so the footer always starts below the fold.
+ * least one window tall, so the footer always starts below the fold, and
+ * nobody sees it jump when a page takes over from its shorter loading version.
  *
  * Below lg the rail and list column are hidden; each collection's mobile list is its own page.
+ * The row is still at least one screen tall there, for the same reason.
  * The list column can be left out, and then the page fills the width beside the rail (Search).
  * Navigation comes in as props, so the shell has no app-specific imports.
  */
@@ -35,7 +37,7 @@ export type CollectionShellProps = {
 
 export function CollectionShell({ sections, utilities, selected, listLabel, list, children }: CollectionShellProps) {
   return (
-    <div className="flex lg:min-h-(--shell-pane-height)">
+    <div className="flex min-h-svh lg:min-h-(--shell-pane-height)">
       <Rail sections={sections} utilities={utilities} selected={selected} />
       {list && (
         <aside

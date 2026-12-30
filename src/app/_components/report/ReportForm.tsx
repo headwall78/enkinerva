@@ -60,7 +60,6 @@ function OneReport({
   const entryHref = `${collection.href}/${slug}`;
   const header = {
     breadcrumb: `${collection.label} / ${name} / Report a change`,
-    path: `${entryHref}/report`,
   };
 
   if (state.status === "sent") {
@@ -75,7 +74,7 @@ function OneReport({
         <WhatYouSent kind={kind} {...state.sent} />
         <div className="flex flex-col gap-xxsmall @xl:flex-row">
           <Button text={`Back to ${name}`} href={entryHref} />
-          <Button text="Back to This week" href={EVENTS_HREF} variant="secondary" />
+          <Button text="Back to Events" href={EVENTS_HREF} variant="secondary" />
         </div>
       </div>
     );

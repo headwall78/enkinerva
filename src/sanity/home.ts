@@ -24,7 +24,7 @@ export async function getHome() {
 
   return {
     nextUp: data.events[0] ?? null,
-    upcoming: data.events.slice(0, 5),
+    upcoming: data.events.slice(0, 3),
     next30DaysCount: countStartingWithin(data.events, now, 30),
     counts: data.counts,
   };

@@ -85,6 +85,10 @@
   --text-h2--line-height: var(--_typography---h2--h2-line-height);
   --text-h2--letter-spacing: var(--_typography---h2--h2-letter-spacing);
   --text-h2--font-weight: var(--_typography---h2--h2-font-weight);
+  --text-h3: var(--_typography---h3--h3-font-size);
+  --text-h3--line-height: var(--_typography---h3--h3-line-height);
+  --text-h3--letter-spacing: var(--_typography---h3--h3-letter-spacing);
+  --text-h3--font-weight: var(--_typography---h3--h3-font-weight);
   --text-h4: var(--_typography---h4--h4-font-size);
   --text-h4--line-height: var(--_typography---h4--h4-line-height);
   --text-h4--letter-spacing: var(--_typography---h4--h4-letter-spacing);
@@ -132,6 +136,31 @@
     scroll-padding-top: var(--_sizes---shell--top-bar-height);
   }
 }
+
+/*
+ * The home hero fills the window under the header, scroll strip included, so the strip is always
+ * the last thing on the first screen (Roy, 2026-12-29). A minimum, not a fixed height: a window
+ * too short for the text makes the hero taller instead of cutting it off. svh on phones, so it
+ * doesn't resize when the browser's address bar slides away.
+ */
+:root {
+  --shell-hero-height: calc(100svh - var(--shell-mobile-header-height));
+}
+@media (width >= 62rem) {
+  :root {
+    --shell-hero-height: var(--shell-pane-height);
+  }
+}
+
+/*
+ * Windows too short for the hero at full size, in steps: first less padding, then smaller type,
+ * then the headline on one line. The heights are what's left under the browser's own bars, so a
+ * 1366x768 laptop lands in the last step. In this order: a later step overrides an earlier one.
+ */
+@custom-variant short (@media (width >= 62rem) and (height < 54rem));
+@custom-variant shorter (@media (width >= 62rem) and (height < 50rem));
+@custom-variant shortest (@media (width >= 62rem) and (height < 44rem));
+@custom-variant short-phone (@media (width < 62rem) and (height < 47rem));
 
 /*
  * Rail pattern panel: hides the vertical wordmark when the panel is too short to show all of

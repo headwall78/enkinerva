@@ -2,10 +2,8 @@ import type { Metadata } from "next";
 import { MobileHeader } from "@/components/MobileHeader";
 import { MobileTabBar } from "@/components/MobileTabBar";
 import { sections, utilities } from "@/lib/nav";
-import { getEventsList } from "@/sanity/event";
-import { getGroupsList } from "@/sanity/group";
 import { getResourcesList } from "@/sanity/resource";
-import { ThisWeekPanel } from "../_components/ThisWeekPanel";
+import { CollectionStart } from "../_components/CollectionStart";
 import { ResourcesList } from "./ResourcesList";
 
 export const metadata: Metadata = {
@@ -13,14 +11,10 @@ export const metadata: Metadata = {
   description: "Tools and reading for people who design and build for the web.",
 };
 
-// /resources. As the other lists: on desktop nothing is selected, so the panel shows "This
-// week"; on mobile it is the list itself, with the tab bar.
+// /resources. As /events: on desktop the panel is the category's own opening page; on mobile it is the
+// list itself, with the tab bar.
 export default async function ResourcesPage() {
-  const [{ resources }, { events, now }, { groups }] = await Promise.all([
-    getResourcesList(),
-    getEventsList(),
-    getGroupsList(),
-  ]);
+  const { resources } = await getResourcesList();
 
   return (
     <>
@@ -32,7 +26,7 @@ export default async function ResourcesPage() {
         <MobileTabBar sections={sections} selected="resources" />
       </div>
 
-      <ThisWeekPanel events={events} now={now} path="/resources" groups={groups} />
+      <CollectionStart kind="resource" />
     </>
   );
 }

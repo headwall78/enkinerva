@@ -3,7 +3,7 @@ import { CollectionShell } from "@/components/CollectionShell";
 import { DetailHeader } from "@/components/DetailHeader";
 import { MobileHeader } from "@/components/MobileHeader";
 import { MobileTabBar } from "@/components/MobileTabBar";
-import { aboutItem, SEARCH_HREF, sections, topicLinks, utilities } from "@/lib/nav";
+import { aboutItem, sections, topicLinks, utilities } from "@/lib/nav";
 import { getGuide } from "@/sanity/guide";
 import { getTopics } from "@/sanity/topic";
 import { guideTopics } from "./results";
@@ -25,7 +25,7 @@ export default async function SearchPage() {
     <CollectionShell sections={sections} utilities={[aboutItem]}>
       <MobileHeader actions={utilities} />
       <main className="@container mx-auto flex max-w-(--_sizes---max-width--xlarge) flex-col gap-medium p-large">
-        <DetailHeader breadcrumb="Search" path={SEARCH_HREF} title="Search the guide" />
+        <DetailHeader breadcrumb="Search" title="Search the guide" />
         <SearchGuide guide={guide} topics={topicLinks(guideTopics(guide, topics))} />
       </main>
       <MobileTabBar sections={sections} />

@@ -38,7 +38,7 @@ export function SuggestForm() {
 }
 
 function OneSuggestion({ onLeaveAfterSending }: { onLeaveAfterSending: () => void }) {
-  const { state, values, errors, offline, formProps, problem, thanks } = useSending(
+  const { state, values, errors, offline, formProps, problem, thanks, startAgain } = useSending(
     sendSuggestion,
     onLeaveAfterSending,
   );
@@ -46,7 +46,7 @@ function OneSuggestion({ onLeaveAfterSending }: { onLeaveAfterSending: () => voi
   if (state.status === "sent") {
     return (
       <div ref={thanks} tabIndex={-1} className="flex flex-col gap-medium outline-none">
-        <Thanks {...state.sent} />
+        <Thanks {...state.sent} onStartAgain={startAgain} />
       </div>
     );
   }
@@ -55,7 +55,6 @@ function OneSuggestion({ onLeaveAfterSending }: { onLeaveAfterSending: () => voi
     <>
       <DetailHeader
         breadcrumb={breadcrumb}
-        path={SUGGEST_HREF}
         title="Suggest an entry"
         summary="Know an event, group, place, company or resource that belongs here? Send it over. Roy reads suggestions about once a week."
       />
@@ -169,14 +168,13 @@ function KindChipsFromAddress({ value, error }: KindChipsProps) {
   return <KindChips key={picked} value={value || picked} error={error} />;
 }
 
-function Thanks({ kind, name, link }: SentSuggestion) {
+function Thanks({ kind, name, link, onStartAgain }: SentSuggestion & { onStartAgain: () => void }) {
   const kindLabel = entryKinds.find((option) => option.value === kind)?.label;
   return (
     <>
       <PatternTile label="Sent" />
       <DetailHeader
         breadcrumb={breadcrumb}
-        path={SUGGEST_HREF}
         title="Thanks for the suggestion"
         summary="Roy reads suggestions about once a week. If it fits what the guide covers, it shows up with a “Last checked” date. If you left an email, you’ll hear back either way."
       />
@@ -193,8 +191,8 @@ function Thanks({ kind, name, link }: SentSuggestion) {
         />
       </div>
       <div className="flex flex-col gap-xxsmall @xl:flex-row">
-        <Button text="Back to This week" href={EVENTS_HREF} />
-        <Button text="Suggest another" href={SUGGEST_HREF} variant="secondary" />
+        <Button text="Back to Events" href={EVENTS_HREF} />
+        <Button text="Suggest another" href={SUGGEST_HREF} variant="secondary" onNavigate={onStartAgain} />
       </div>
     </>
   );

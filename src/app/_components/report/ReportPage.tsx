@@ -32,7 +32,7 @@ export function ReportPage(props: Props) {
     <Suspense
       fallback={
         <main aria-busy="true" className={mainClasses}>
-          <DetailHeader breadcrumb={collections[props.kind].label} path="" title="Report a change" />
+          <DetailHeader breadcrumb={collections[props.kind].label} title="Report a change" />
         </main>
       }
     >
@@ -49,7 +49,7 @@ async function ReportForEntry({ kind, params }: Props) {
 
   return (
     <>
-      <MobileHeader variant="detail" backLabel={label} backHref={href} path={`${href}/…/report`} />
+      <MobileHeader variant="detail" backLabel={label} backHref={href} />
       <main className={mainClasses}>
         <ReportForm
           key={slug}

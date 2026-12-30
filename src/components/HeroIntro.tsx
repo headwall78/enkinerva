@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Button } from "./Button";
+import { SiteLink } from "./SiteLink";
 
 /**
  * Hero intro: the opening hero cell.
@@ -7,6 +8,8 @@ import { Button } from "./Button";
  *
  * Mobile: buttons stack full width and the secondary action becomes a text link.
  * Desktop (lg and up): fills its grid cell; text at the top, actions at the bottom.
+ * Short windows: less padding and smaller type; short phones drop the text link, which the
+ * header's info button repeats.
  */
 export type HeroIntroProps = {
   eyebrow: ReactNode;
@@ -29,13 +32,13 @@ export function HeroIntro({
   secondaryHref,
 }: HeroIntroProps) {
   return (
-    <div className="flex flex-col justify-between gap-large bg-background-primary px-xxsmall pt-small pb-xxsmall lg:h-full lg:gap-xxsmall lg:p-large">
-      <div className="flex flex-col gap-xxsmall">
+    <div className="flex flex-col justify-between gap-large bg-background-primary px-xxsmall pt-small pb-xxsmall lg:h-full lg:gap-xxsmall lg:p-large short:p-small shortest:p-xxsmall short-phone:gap-xxsmall short-phone:pt-xxsmall">
+      <div className="flex flex-col gap-xxsmall shortest:gap-xtiny short-phone:gap-tiny">
         <p className="font-heading text-label uppercase text-accent-primary">
           {eyebrow}
         </p>
-        <h1 className="m-none font-heading text-h1">{headline}</h1>
-        <p className="font-body text-small text-text-secondary lg:max-w-(--_sizes---max-width--medium) lg:text-large">
+        <h1 className="m-none font-heading text-h1 shorter:text-balance shorter:text-h2 shortest:text-h3">{headline}</h1>
+        <p className="font-body text-small text-text-secondary lg:max-w-(--_sizes---max-width--medium) lg:text-large shorter:text-regular">
           {intro}
         </p>
       </div>
@@ -46,12 +49,12 @@ export function HeroIntro({
             <div className="hidden lg:flex">
               <Button text={secondaryText} href={secondaryHref} variant="secondary" />
             </div>
-            <a
+            <SiteLink
               href={secondaryHref}
-              className="font-heading text-label uppercase text-link-primary lg:hidden"
+              className="font-heading text-label uppercase text-link-primary lg:hidden short-phone:hidden"
             >
               {secondaryText} →
-            </a>
+            </SiteLink>
           </>
         )}
       </div>

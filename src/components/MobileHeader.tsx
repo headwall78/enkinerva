@@ -7,13 +7,14 @@ import { Icon } from "./Icon";
  * Figma: Components (cauliflower) > Mobile header (10326:6862).
  *
  * - default: logo and the Search and About icon buttons, over the line pattern.
- * - detail: back link to the collection and the page's URL.
+ * - detail: back link to the collection. Figma also shows the page's address; it repeated the
+ *   breadcrumb under it, so it's gone (Roy, 2026-12-29).
  *
  * Icon buttons for pages that don't exist yet are dimmed and not links (same Soon rule as the
  * rail); their name is still announced, with "coming soon".
  */
 type DefaultProps = { variant?: "default"; actions: NavItem[] };
-type DetailProps = { variant: "detail"; backLabel: string; backHref: string; path: string };
+type DetailProps = { variant: "detail"; backLabel: string; backHref: string };
 export type MobileHeaderProps = DefaultProps | DetailProps;
 
 const shell =
@@ -30,9 +31,6 @@ export function MobileHeader(props: MobileHeaderProps) {
           <Icon name="arrow-left" />
           {props.backLabel}
         </Link>
-        <p className="min-w-0 truncate font-heading text-label-small uppercase text-text-secondary">
-          {props.path}
-        </p>
       </header>
     );
   }

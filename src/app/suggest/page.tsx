@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CollectionShell } from "@/components/CollectionShell";
 import { MobileHeader } from "@/components/MobileHeader";
-import { ABOUT_HREF, aboutItem, sections, SUGGEST_HREF } from "@/lib/nav";
+import { ABOUT_HREF, aboutItem, sections } from "@/lib/nav";
 import { AboutContents } from "../about/AboutContents";
 import { SuggestForm } from "./SuggestForm";
 
@@ -23,7 +23,7 @@ export default function SuggestPage() {
       listLabel="About contents"
       list={<AboutContents current="suggest-an-entry" />}
     >
-      <MobileHeader variant="detail" backLabel="About" backHref={ABOUT_HREF} path={SUGGEST_HREF} />
+      <MobileHeader variant="detail" backLabel="About" backHref={ABOUT_HREF} />
       <main className="@container mx-auto flex max-w-(--_sizes---max-width--xlarge) flex-col gap-medium p-large">
         <SuggestForm />
       </main>

@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { externalLinkProps } from "@/lib/external-link";
-import { NewTabNote } from "./NewTabNote";
+import { SiteLink } from "./SiteLink";
 
 /**
  * Button.
@@ -8,12 +7,14 @@ import { NewTabNote } from "./NewTabNote";
  * (`button_component`, variants Primary and Secondary).
  *
  * Colours come only from the component tokens (Button Primary/*, Button Secondary/*), so a
- * Theme mode swap recolours it with no extra classes. Links to other sites open in a new tab.
+ * Theme mode swap recolours it with no extra classes. SiteLink decides how the address opens.
  */
 export type ButtonProps = {
   text: ReactNode;
   href: string;
   variant?: "primary" | "secondary";
+  /** Runs when a page of this site opens in this tab. Client components only. */
+  onNavigate?: () => void;
 };
 
 const variantClasses = {
@@ -28,11 +29,10 @@ export function buttonClasses(variant: keyof typeof variantClasses): string {
   return `inline-flex items-center justify-center border-divider px-small py-tiny font-body text-regular no-underline focus-visible:focus-ring ${variantClasses[variant]}`;
 }
 
-export function Button({ text, href, variant = "primary" }: ButtonProps) {
+export function Button({ text, href, variant = "primary", onNavigate }: ButtonProps) {
   return (
-    <a href={href} {...externalLinkProps(href)} className={buttonClasses(variant)}>
+    <SiteLink href={href} className={buttonClasses(variant)} onNavigate={onNavigate}>
       {text}
-      <NewTabNote href={href} />
-    </a>
+    </SiteLink>
   );
 }

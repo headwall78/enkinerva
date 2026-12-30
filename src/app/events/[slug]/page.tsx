@@ -77,7 +77,7 @@ const mainClasses = "@container mx-auto flex max-w-(--_sizes---max-width--xlarge
 function EventDetailFallback() {
   return (
     <main aria-busy="true" className={mainClasses}>
-      <DetailHeader breadcrumb="Events" path="" title={<span className="invisible">Loading</span>} />
+      <DetailHeader breadcrumb="Events" title={<span className="invisible">Loading</span>} />
       <FactsGrid>
         {["Date", "Where", "Cost", "Angle", "Format", "Organizer", "Area", "Last checked"].map(
           (label) => (
@@ -112,11 +112,10 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
 
   return (
     <>
-      <MobileHeader variant="detail" backLabel="Events" backHref={EVENTS_HREF} path={path} />
+      <MobileHeader variant="detail" backLabel="Events" backHref={EVENTS_HREF} />
       <main className={mainClasses}>
         <DetailHeader
           breadcrumb={kind ? `Events / ${kind}` : "Events"}
-          path={path}
           title={event.name}
           summary={event.summary}
         />

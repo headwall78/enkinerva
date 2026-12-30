@@ -66,7 +66,7 @@ const factLabels = ["Kind", "Frequency", "Format", "Cost", "Angle", "Usually mee
 function GroupDetailFallback() {
   return (
     <main aria-busy="true" className={mainClasses}>
-      <DetailHeader breadcrumb="Groups" path="" title={<span className="invisible">Loading</span>} />
+      <DetailHeader breadcrumb="Groups" title={<span className="invisible">Loading</span>} />
       <FactsGrid>
         {factLabels.map((label) => (
           <Fact key={label} label={label} />
@@ -92,11 +92,10 @@ async function GroupDetail({ params }: Pick<PageProps<"/groups/[slug]">, "params
 
   return (
     <>
-      <MobileHeader variant="detail" backLabel="Groups" backHref={GROUPS_HREF} path={path} />
+      <MobileHeader variant="detail" backLabel="Groups" backHref={GROUPS_HREF} />
       <main className={mainClasses}>
         <DetailHeader
           breadcrumb={kind ? `Groups / ${kind}` : "Groups"}
-          path={path}
           title={group.name}
           summary={group.summary}
         />

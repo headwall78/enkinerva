@@ -62,7 +62,7 @@ const factLabels = ["Kind", "Pricing", "Author", "Angle", "Works with", "Area", 
 function ResourceDetailFallback() {
   return (
     <main aria-busy="true" className={mainClasses}>
-      <DetailHeader breadcrumb="Resources" path="" title={<span className="invisible">Loading</span>} />
+      <DetailHeader breadcrumb="Resources" title={<span className="invisible">Loading</span>} />
       <FactsGrid>
         {factLabels.map((label) => (
           <Fact key={label} label={label} />
@@ -85,11 +85,10 @@ async function ResourceDetail({ params }: Pick<PageProps<"/resources/[slug]">, "
 
   return (
     <>
-      <MobileHeader variant="detail" backLabel="Resources" backHref={RESOURCES_HREF} path={path} />
+      <MobileHeader variant="detail" backLabel="Resources" backHref={RESOURCES_HREF} />
       <main className={mainClasses}>
         <DetailHeader
           breadcrumb={kind ? `Resources / ${kind}` : "Resources"}
-          path={path}
           title={resource.name}
           summary={resource.summary}
         />
