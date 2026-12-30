@@ -17,7 +17,7 @@ I designed it in Figma and built it as a Next.js site, with Sanity for content a
 | **What** | A content site with a design system behind it: Figma → Next.js, with Webflow for tokens, Sanity for content, Vercel for hosting |
 | **My role** | Product idea, creative direction and every visual decision; directing and reviewing an AI-assisted build |
 | **Stack** | Figma · Webflow (Client-First) · Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · Sanity · Vercel |
-| **Live now** | Home page; events, groups, places, companies and resources, each with a list and detail pages; desktop and mobile layouts |
+| **Live now** | Home page; events, groups, places, companies and resources, each with a list and detail pages; About; desktop and mobile layouts |
 | **Built** | December 2026, and ongoing |
 
 ## What to look at
@@ -126,9 +126,9 @@ That way of working is the point: deciding what good looks like, writing it down
 
 ## Status and next steps
 
-- **Live:** home page; events list (grouped by month on desktop, by week on mobile, with search and kind filters), event pages and Add to calendar; groups list (grouped by kind, with search), group pages, and each group's next meetup read from its own calendar feed; places list (grouped by area, with search and kind chips on mobile) and place pages with a map, directions, and the events and groups that meet there; companies list (A–Z, with search across site stacks) and company pages with why each is listed, its public signals and companies that build the same way; resources list (under six headings, with search across topics and tools) and resource pages with pricing, author, what each works with, and a dated field note where I've tested it; event and group pages link to their place, and event pages to the group or company that runs them; a This week panel with what's on and who's meeting.
+- **Live:** home page; events list (grouped by month on desktop, by week on mobile, with search and kind filters), event pages and Add to calendar; groups list (grouped by kind, with search), group pages, and each group's next meetup read from its own calendar feed; places list (grouped by area, with search and kind chips on mobile) and place pages with a map, directions, and the events and groups that meet there; companies list (A–Z, with search across site stacks) and company pages with why each is listed, its public signals and companies that build the same way; resources list (under six headings, with search across topics and tools) and resource pages with pricing, author, what each works with, and a dated field note where I've tested it; event and group pages link to their place, and event pages to the group or company that runs them; a This week panel with what's on and who's meeting; an About page with what gets listed and how entries are checked.
 - **Placeholders:** the hero images and patterns marked "placeholder", and the sample events, groups, places, companies and resources currently in the CMS.
-- **Next:** site-wide search; filters; real photography; an animated transition from the home page into the guide.
+- **Next:** forms to suggest an entry and report a change; site-wide search; filters; real photography; an animated transition from the home page into the guide.
 
 ## Run it locally
 

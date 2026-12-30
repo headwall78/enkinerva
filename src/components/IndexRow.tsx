@@ -2,31 +2,51 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 /**
- * Index row: one line of the hero Index (Events 12 →).
- * Figma: Hero cell > Index row. Webflow: Molecules > Index row (`index-row_component`).
+ * Index row: one line of the hero Index (Events 12 →) or of the About contents (01 What this is →).
+ * Figma: Components (cauliflower) > Index row (10319:6869). Webflow: Molecules > Index row
+ * (`index-row_component`).
  *
  * Hover lays a fine hatch over the row. Webflow uses Background/secondary instead until
  * patterns can be set there (see the pattern utilities in globals.css).
+ * Selected (About contents: the section being read) gets the Foreground fill and the 6px green
+ * bar, like List row.
  */
 export type IndexRowProps = {
-  /** Content type name */
+  /** "01": the About contents number their rows */
+  number?: ReactNode;
+  /** Content type or section name */
   title: ReactNode;
   /** Live count of that type */
-  count: ReactNode;
+  count?: ReactNode;
   href: string;
+  selected?: boolean;
+  onClick?: () => void;
 };
 
-export function IndexRow({ title, count, href }: IndexRowProps) {
+export function IndexRow({ number, title, count, href, selected = false, onClick }: IndexRowProps) {
   return (
     <Link
       href={href}
-      className="flex items-center justify-between border-t-default border-border-primary px-small py-xxsmall text-text-primary no-underline hover:pattern-hatch"
+      onClick={onClick}
+      aria-current={selected ? "location" : undefined}
+      className={`relative flex items-center justify-between gap-tiny border-t-default border-border-primary px-small py-xxsmall text-text-primary no-underline hover:pattern-hatch ${selected ? "bg-background-secondary" : ""}`}
     >
-      <span className="font-heading text-h6">{title}</span>
+      <span className="flex items-center gap-tiny">
+        {number && (
+          <span className="font-heading text-label uppercase text-text-secondary">{number}</span>
+        )}
+        <span className="font-heading text-h6">{title}</span>
+      </span>
       <span className="flex gap-xtiny font-heading text-label uppercase text-text-secondary">
-        <span>{count}</span>
+        {count !== undefined && <span>{count}</span>}
         <span aria-hidden="true">→</span>
       </span>
+      {selected && (
+        <span
+          aria-hidden="true"
+          className="absolute -top-(--_sizes---border-width--default) bottom-0 left-0 w-[calc(var(--_sizes---border-width--default)*3)] bg-accent-primary"
+        />
+      )}
     </Link>
   );
 }

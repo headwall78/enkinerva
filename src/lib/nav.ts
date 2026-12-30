@@ -10,6 +10,7 @@ export const GROUPS_HREF = "/groups";
 export const PLACES_HREF = "/places";
 export const COMPANIES_HREF = "/companies";
 export const RESOURCES_HREF = "/resources";
+export const ABOUT_HREF = "/about";
 
 export const sections: NavItem[] = [
   { id: "events", label: "Events", href: EVENTS_HREF, icon: "calendar" },
@@ -23,14 +24,14 @@ export const sections: NavItem[] = [
 export const searchItem: NavItem = { id: "search", label: "Search", href: null, icon: "search" };
 
 /** About: at the bottom of the desktop rail, and in the mobile header. */
-export const aboutItem: NavItem = { id: "about", label: "About", href: null, icon: "info" };
+export const aboutItem: NavItem = { id: "about", label: "About", href: ABOUT_HREF, icon: "info" };
 
 /** Mobile header actions: Search, then About. */
 export const utilities: NavItem[] = [searchItem, aboutItem];
 
 /** Footer's second column. */
 export const sitePages: NavItem[] = [
-  { id: "about", label: "About", href: null },
+  { id: "about", label: "About", href: ABOUT_HREF },
   { id: "report", label: "Report a change", href: null },
-  { id: "how-built", label: "How this was built", href: null },
+  { id: "how-built", label: "How this was built", href: `${ABOUT_HREF}#how-this-site-was-built` },
 ];
