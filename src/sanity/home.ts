@@ -6,7 +6,7 @@ import { HOME_QUERY } from "./queries";
 /**
  * Data for the home page: the next events, and how many entries each section has.
  *
- * Cached: publishing in Sanity clears this cache straight away (through <SanityLive />).
+ * Cached: publishing in Sanity clears this cache (through <SanityLive /> and the webhook).
  * cacheLife("hours") adds a time limit as well, because "next up" also changes when an
  * event simply ends, and no publish happens then.
  */

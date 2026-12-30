@@ -5,8 +5,8 @@ import { EVENT_DETAIL_QUERY, EVENT_SLUGS_QUERY, EVENTS_LIST_QUERY } from "./quer
 /**
  * One event for /events/[slug], or null when no published event has that slug.
  *
- * Cached like the home page: a publish in Sanity clears it straight away (through
- * <SanityLive />), and cacheLife("hours") refreshes "More like this" as events end.
+ * Cached like the home page: a publish in Sanity clears it (through
+ * <SanityLive /> and the webhook), and cacheLife("hours") refreshes "More like this" as events end.
  */
 export async function getEvent(slug: string) {
   "use cache";

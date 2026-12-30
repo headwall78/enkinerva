@@ -14,10 +14,18 @@ const client = createClient({
 
 // sanityFetch caches each query result and tags it with the documents it read. <SanityLive />
 // (in the root layout) listens to Sanity's Live Content API and clears only the affected
-// cache entries when content is published, so the page updates without a rebuild.
-export const { sanityFetch, SanityLive } = defineLive({
+// cache entries when content is published, so open pages update without a rebuild.
+const live = defineLive({
   client,
   serverToken: readToken,
   browserToken: false,
   strict: true,
 });
+
+export const { SanityLive } = live;
+
+/** On everything read from Sanity, so the publish webhook can clear it all (decision 0011). */
+export const SANITY_CONTENT_TAG = "sanity-content";
+
+export const sanityFetch: typeof live.sanityFetch = (options) =>
+  live.sanityFetch({ ...options, tags: [...(options.tags ?? []), SANITY_CONTENT_TAG] });

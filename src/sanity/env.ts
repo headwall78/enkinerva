@@ -21,3 +21,7 @@ export const readToken = process.env.SANITY_API_READ_TOKEN;
 
 // Saves form submissions (submissions.ts). It can edit all content, so nothing else uses it.
 export const writeToken = process.env.SANITY_API_WRITE_TOKEN;
+
+// Shared with the webhook in sanity.io/manage, which signs its messages with it. Not required():
+// without it the site still works, and changes take up to about an hour to show.
+export const webhookSecret = process.env.SANITY_WEBHOOK_SECRET;
