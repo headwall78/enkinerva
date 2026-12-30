@@ -1,6 +1,6 @@
 # Plan: Published changes show at once
 
-*2026-12-29. Status: approved 2026-12-29, option A. Step 1 built.*
+*2026-12-29. Status: done 2026-12-29. Option A, approved by Roy.*
 
 ## Goal
 
@@ -55,8 +55,8 @@ Vercel stores saved copies its own way, so step 2 repeats this on the live site.
 ## Steps
 
 1. **Build it.** The label, the route and the build change. *Check:* a correctly signed message clears the copy; one with no signature, a wrong secret or an altered body is refused and clears nothing; a missing secret gives an error in the log and leaves the site working; every Sanity read carries the label; pages look the same as before. *Built 2026-12-29:* all of these hold in the production build on this computer; the pages were compared with the live site.
-2. **Connect it.** I generate the secret into `.env.local` without showing it. You copy it into Vercel, I push, then you create the webhook at sanity.io/manage; I'll give you each field to fill in. *Check, on the live site with no page open:* I change one topic's summary, confirm it shows on the next visit, change it back, and confirm that too. Then I send an unsigned message and confirm it's refused.
-3. **Close out.** Decision 0011, the README (its two "within about an hour" lines and the list of environment variables), and the process log.
+2. **Connect it.** I generate the secret into `.env.local` without showing it. You copy it into Vercel, I push, then you create the webhook at sanity.io/manage; I'll give you each field to fill in. *Check, on the live site with no page open:* I change one topic's summary, confirm it shows on the next visit, change it back, and confirm that too. Then I send an unsigned message and confirm it's refused. *Done 2026-12-29:* the changed summary and the restored one each showed on the first visit, 12 seconds after publishing, and forged messages were refused. The first try sent nothing because only Create was ticked in Sanity. Creating and deleting an entry weren't tested live.
+3. **Close out.** Decision 0011, the README (its two "within about an hour" lines and the list of environment variables), and the process log. *Done 2026-12-29.*
 
 ## Checks (definition of done)
 

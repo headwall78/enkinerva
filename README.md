@@ -47,7 +47,7 @@ flowchart LR
 - **The names match everywhere.** A Figma variable's code syntax is the CSS variable Webflow generates (`var(--_theme---background--primary)`), and Tailwind reads the same variables. A colour change is one edit in each tool, with no translating between naming schemes.
 - **Components go straight from Figma to code.** Each page is built from its Figma frame in React and Tailwind, at desktop and mobile sizes.
 - **Webflow holds the full set of tokens.** Its variables include line height, letter spacing and font weight, which Figma can't store as variables, plus a value for each breakpoint. `tokens.json` is read from them and checked against Figma.
-- **Sanity holds the content.** Publishing in the Studio updates the live site without a rebuild: in seconds while someone has the site open, otherwise within about an hour.
+- **Sanity holds the content.** Publishing in the Studio updates the live site in seconds, without a rebuild.
 
 ### Why not Webflow first?
 
@@ -82,7 +82,7 @@ Content lives in Sanity, a headless CMS. Editors fill in structured fields and t
 
 - **One document type per kind of content** (Event, Group, Place, Company and Resource, plus Stack and Topic, which they share; see the [data model](docs/data-model.md)), with references between them: a topic is written once, linked from every entry that has it, and gets a page that gathers them all, an event names the group or company that organizes it and the place it happens at, a group names where it usually meets, and a company's site stack and the tools a resource works with are the same Stack entries. A plain-text field stays as a fallback for venues not worth their own entry.
 - **Fields written for editors:** each one says what it does on the site ("Lists sort by this", "The event drops off the list once this has passed"), and the form is split into Content, Details and Internal tabs. Internal fields such as source notes never reach the site.
-- **Publish without a deploy:** an open page listens for published changes and refreshes in seconds. If nobody has the site open at the time, the saved copy is renewed within about an hour.
+- **Publish without a deploy:** when an editor publishes, Sanity tells the site to clear its saved copy, so the change shows on the next visit a few seconds later. Pages people already have open update by themselves ([decision 0011](docs/decisions/0011-publish-webhook.md)).
 - **Typed from the queries:** TypeGen reads the site's GROQ queries and writes TypeScript types, so the pages and the schema can't silently drift apart.
 - **Suggestions and corrections arrive in the same place:** what visitors send through the two forms waits in the Studio, visible only to people signed in, and nothing goes on the site until I add it.
 - **The schema is code** in [`studio/schemaTypes/`](studio/schemaTypes/), reviewed and versioned with the site.
@@ -90,7 +90,7 @@ Content lives in Sanity, a headless CMS. Editors fill in structured fields and t
 ## Engineering
 
 - **Token pipeline:** `npm run tokens` generates `src/styles/tokens.css` (desktop, tablet and mobile values, and the Inverse mode) from one JSON file, with no dependencies. `npm run tokens:check` fails if anyone edits the CSS by hand.
-- **Next.js 16 with Cache Components:** pages are prerendered and cached. Only the parts that depend on the current URL wait for it, and Sanity's live API refreshes cached content when an editor publishes.
+- **Next.js 16 with Cache Components:** pages are prerendered and cached. Only the parts that depend on the current URL wait for it. A signed webhook from Sanity clears the cached content when an editor publishes, and Sanity's live API updates pages that are already open.
 - **Typed content:** Sanity TypeGen writes TypeScript types from the GROQ queries themselves, so a schema change that breaks a page fails the type check.
 - **Time zones handled deliberately:** events are grouped by week and month in Bay Area time, wherever the visitor is, with unit tests for edge cases such as Sunday 11pm and New Year's Eve.
 - **Add to calendar:** each event has a standards-compliant `.ics` file (RFC 5545), prerendered with its page.
@@ -118,6 +118,7 @@ Each structural choice has a short record: the context, what was decided, why, a
 | [0008](docs/decisions/0008-calendar-feeds.md) | A group's next meetup comes from its public calendar feed |
 | [0009](docs/decisions/0009-place-map.md) | Place pages get a real map, loaded only when it's needed |
 | [0010](docs/decisions/0010-visitor-submissions.md) | What visitors send is saved privately in Sanity |
+| [0011](docs/decisions/0011-publish-webhook.md) | Publishing in Sanity clears the site's saved content |
 
 ## How this was built
 
@@ -152,6 +153,7 @@ npm run studio               # Sanity Studio on http://localhost:3333
 | `NEXT_PUBLIC_SANITY_DATASET` | Dataset name, `production` |
 | `SANITY_API_READ_TOKEN` | Server-only read token, for live content updates |
 | `SANITY_API_WRITE_TOKEN` | Server-only token with Editor access, for saving what visitors send. Needed only to send the forms |
+| `SANITY_WEBHOOK_SECRET` | Server-only secret shared with the Sanity webhook, so published changes show in seconds. Needed only on the live site |
 
 | Script | Does |
 |---|---|
