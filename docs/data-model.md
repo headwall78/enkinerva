@@ -176,7 +176,7 @@ Each collection is grouped the way its readers think about it, not all the same 
 
 ## Search filters per collection
 
-Each collection is searched and filtered on its own (decision 0002). Every list also has a quick text search on `name` and `summary`.
+Each collection is searched and filtered on its own (decision 0002). Every list also has a quick text search, with the same rules as the site-wide one (decision 0002 amendment): `name`, `summary`, `kind` and `topics` for all five, plus `area`, the venue or usual place, `neighborhood`, `address`, `whyListed`, `siteStack`, `detail`, `author` and `worksWith` where a type has them.
 
 | Collection | Filters |
 |---|---|

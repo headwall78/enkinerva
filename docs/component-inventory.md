@@ -56,7 +56,7 @@ The same pattern holds for every row below.
 | 14 | **Card** | Surface: Background, Foreground, Deep Teal · State: Default, Hover | Eyebrow, title (a reference's `name`), meta | Where and who, Featured |
 | 15 | **Callout** | Tone: Deep Teal (cream border), Foreground, Peach (navy text) | Eyebrow, text (`whyListed`, `testedNote`, the About test) | Company, Resource, About |
 | 16 | **Index row** | State: Default, Hover, Selected | Number, title, count | About contents, hero index |
-| 17 | **Search bar** | Size: Desktop, Mobile | Placeholder, Filters button | List column |
+| 17 | **Search bar** | Size: Desktop, Mobile | Placeholder, Filters button | List column. In code: `SearchField`, small in the lists and large on the search page (no Figma frame); no Filters button until the panel is designed |
 | 18 | **Pattern tile** | Pattern: Lines up, Lines down, Stripes, Grid, Image placeholder (Foreground surface only until Roy's patterns exist) | Label tab text | Hero cells, empty states, image placeholders, map |
 | 19 | **Empty state** | – | Tag, heading, body, actions slot | No results, no filter matches, no upcoming events |
 
@@ -108,7 +108,7 @@ Each component's Figma description ends with its content mapping; this table is 
 | Index row | Title → section or `kind`; Count → number of entries |
 | Hero cell | Next up → next Event (`startDate`, `name`, place); Stat → a live count |
 | Top bar | Status → site-level last checked date |
-| Search bar | Placeholder → current collection name; searches `name` and `summary` |
+| Search bar | Placeholder → current collection name, or an example on the search page; matching rules in `src/lib/search.ts` (decision 0002 amendment) |
 | Button | Label → fixed copy per placement; the link target is a CMS link field (`ticketUrl`, `joinUrl`, `careersUrl`, `website`) |
 | Form field, Checkbox, Form message | User input for the Suggest and Report forms, not CMS content |
 

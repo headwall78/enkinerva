@@ -40,7 +40,7 @@ Later: **Picks** (a short, opinionated weekly list or newsletter).
 |---|---|
 | Home: explorer | Like an IDE: a narrow **icon rail** of categories (Events, Groups, Places, Companies, Resources, then About; Search moved to the top bar on 2026-12-19), a **list column** with collapsible headings where grouping helps (each collection groups its own way: see "How lists are grouped" in data-model.md), and a **detail panel** showing the selected entry. With nothing selected, the detail panel shows "This week": upcoming events and featured entries. Selecting an entry updates the URL to that entry's own page. For browsing. |
 | Search (per collection) | Each collection is searched on its own (decision 0002): a quick search box and a Filters button at the top of the explorer's list column, with filters that fit that collection. An optional advanced page per collection (filter sidebar, list/table toggle, result count) is decided during design. For finding. |
-| Site-wide search | The rail's search icon: Webflow's built-in site search in version 1, a grouped custom search in the Next.js version |
+| Site-wide search | Search in the top bar and the phone header opens `/search`: results from all five collections as you type, grouped by collection (built 2026-12-29, decision 0002 amendment) |
 | Topic pages | `/topics/<slug>`: everything with that topic, grouped by collection |
 | Item pages | One template per collection (event, group, place, company, resource) |
 | About / curated by | Who runs it, how entries are chosen (from scope.md), how to suggest one |

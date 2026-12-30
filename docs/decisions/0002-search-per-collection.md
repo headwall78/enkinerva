@@ -24,3 +24,25 @@ Decision 0001 split content into one collection per type. The original plan had 
 ## Trade-off
 
 Webflow's built-in site search returns plain results (title and snippet), not grouped or filtered. That's acceptable for version 1; the Next.js version can replace it.
+
+## Amendment, 2026-12-29: how search works in the Next.js version
+
+*Roy took all three recommendations in the [search plan](../plans/2026-12-29-search.md). The original decision above is kept as the record of the plan.*
+
+- **Site-wide search is a page, `/search?q=…`,** opened from the top bar and the phone header. The search is in the address, so results can be shared and Back returns to them. An overlay would have opened faster but couldn't be shared, and would have needed its own handling for focus, Back and small phones.
+- **Results are grouped by collection,** using the parts of the Figma "Topic / Desktop" page, across the full width beside the rail. Figma has no search page.
+- **One set of matching rules for every search** (`src/lib/search.ts`). Each list had its own, from two fields to seven. Now every word typed has to match somewhere: name, summary, kind, place, area, topics or tools. Accents don't matter, and a plural finds the singular. An entry can't be found in one search and missed by the other.
+- **It runs in the browser,** on the lists each page already loads and caches. The whole guide was 31 entries, about 3 KB compressed, when this was built, so results are instant and there's no search service to run or pay for.
+- **An empty search in a list leads on:** "Search all collections" carries the typed words over.
+- **Results pages are hidden from search engines,** since they only repeat the entries.
+
+### When to revisit
+
+- **Several hundred entries:** the lists get too big to send with the page. Move the matching to the server; the page and its address stay the same.
+- **Topic pages:** once they exist, the topic buttons on the search page should link to them.
+- **Not built:** filters, the past-events archive (search covers upcoming events only), typo matching and highlighted words.
+
+### Worth remembering
+
+- Safari blocks a page that changes its address too often, so the address waits for a 0.3-second pause in typing.
+- An address change that lands while a link is opening cancels the link. Any press on the page therefore saves the address first.
