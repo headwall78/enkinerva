@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PortableText } from "next-sanity";
-import { Image } from "next-sanity/image";
 import { BoxRow } from "@/components/BoxRow";
 import { Button } from "@/components/Button";
 import { Callout } from "@/components/Callout";
@@ -16,7 +15,6 @@ import { Tag } from "@/components/Tag";
 import { TagLinks } from "@/components/TagLinks";
 import { COMPANIES_HREF, topicLinks } from "@/lib/nav";
 import { getCompany, getCompanySlugs } from "@/sanity/company";
-import { dataset, projectId } from "@/sanity/env";
 import {
   areaLabel,
   calendarDate,
@@ -30,6 +28,7 @@ import {
   joinMeta,
 } from "@/sanity/format";
 import { descriptionComponents } from "../../_components/description";
+import { EntryPhoto } from "../../_components/EntryPhoto";
 
 // Company detail page. Figma: Design > 03 > "Companies / Detail / Desktop" (10403:9955), the
 // panel beside the list column. Figma has no mobile Companies frame, so on phones it follows
@@ -95,6 +94,7 @@ async function CompanyDetail({ params }: Pick<PageProps<"/companies/[slug]">, "p
           title={company.name}
           summary={company.summary}
         />
+        <EntryPhoto image={company.image} />
 
         {/* Eight Facts in the Figma order. Kind on Deep Teal and Last checked on Peach, as on
             the other detail pages. Careers points at the button below rather than repeating
@@ -120,21 +120,6 @@ async function CompanyDetail({ params }: Pick<PageProps<"/companies/[slug]">, "p
             {company.website && (
               <Button text="Website" href={company.website} variant={company.careersUrl ? "secondary" : "primary"} />
             )}
-          </div>
-        )}
-
-        {company.image?.asset && (
-          <div className="relative aspect-video overflow-hidden bg-background-secondary">
-            <Image
-              src={company.image}
-              alt={company.image.alt ?? ""}
-              projectId={projectId}
-              dataset={dataset}
-              fill
-              sizes="(min-width: 64rem) 58rem, 100vw"
-              className="object-cover"
-              placeholder={company.image.asset.metadata?.lqip ? "blur" : "empty"}
-            />
           </div>
         )}
 

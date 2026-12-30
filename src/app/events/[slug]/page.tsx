@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PortableText } from "next-sanity";
-import { Image } from "next-sanity/image";
 import { BoxRow } from "@/components/BoxRow";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
@@ -14,7 +13,6 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { TagLinks } from "@/components/TagLinks";
 import { EVENTS_HREF, topicLinks } from "@/lib/nav";
 import { getEvent, getEventSlugs } from "@/sanity/event";
-import { dataset, projectId } from "@/sanity/env";
 import {
   angleLabel,
   areaLabel,
@@ -33,6 +31,7 @@ import {
 } from "@/sanity/format";
 import { getNextMeetup } from "@/sanity/group";
 import { descriptionComponents } from "../../_components/description";
+import { EntryPhoto } from "../../_components/EntryPhoto";
 
 // Event detail page. Figma: Design > 02 Events > "Events / Detail / Desktop" (10334:6867),
 // the Detail panel (10334:7058), and "Events / Detail / Mobile" (10340:8314). The left rail and
@@ -95,7 +94,6 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
   if (!event || !event.startDate) notFound();
 
   const kind = kindLabel(event.kind);
-  const hasImage = Boolean(event.image?.asset);
   const hasDescription = Boolean(event.description?.length);
   const topics = topicLinks(event.topics);
   const related = event.related.filter((item) => item.startDate);
@@ -119,6 +117,7 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
           title={event.name}
           summary={event.summary}
         />
+        <EntryPhoto image={event.image} />
 
         {/* Eight Facts, one per field, always in this order. Organizer is the group or company
             that runs it (the card below links to it); empty shows the hairline tile. */}
@@ -145,21 +144,6 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
             variant="secondary"
           />
         </div>
-
-        {hasImage && event.image && (
-          <div className="relative aspect-video overflow-hidden bg-background-secondary">
-            <Image
-              src={event.image}
-              alt={event.image.alt ?? ""}
-              projectId={projectId}
-              dataset={dataset}
-              fill
-              sizes="(min-width: 64rem) 58rem, 100vw"
-              className="object-cover"
-              placeholder={event.image.asset?.metadata?.lqip ? "blur" : "empty"}
-            />
-          </div>
-        )}
 
         {hasDescription && event.description && (
           <section className="flex flex-col gap-small border-t-default border-border-primary pt-small">

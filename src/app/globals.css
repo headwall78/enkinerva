@@ -306,6 +306,30 @@
     );
 }
 
+/*
+ * Halftone photo (HalftonePhoto): averages the photo with soft "/" stripes, then raises the
+ * contrast until every point is black or white. Black and white here are the mask, not colours:
+ * the component's colour layers replace both. Lines are 6px apart, measured like the patterns
+ * above: a whole number of pixels, or the lines come out uneven on standard screens.
+ */
+@utility halftone-lines {
+  --pattern-period: calc(0.375rem * 0.7071);
+  background-color: black;
+  filter: grayscale(1) contrast(9);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.5;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      black 0,
+      white calc(var(--pattern-period) / 2),
+      black var(--pattern-period)
+    );
+  }
+}
+
 @utility pattern-top-bar {
   /* Top bar and mobile header: "/" lines, 12px apart, 1px, Border/primary at 35% */
   --pattern-period: calc(0.75rem * 0.7071);

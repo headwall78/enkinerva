@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PortableText } from "next-sanity";
-import { Image } from "next-sanity/image";
 import { BoxRow } from "@/components/BoxRow";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
@@ -13,7 +12,6 @@ import { MobileHeader } from "@/components/MobileHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { TagLinks } from "@/components/TagLinks";
 import { GROUPS_HREF, topicLinks } from "@/lib/nav";
-import { dataset, projectId } from "@/sanity/env";
 import {
   angleLabel,
   areaLabel,
@@ -31,6 +29,7 @@ import {
 } from "@/sanity/format";
 import { getGroup, getGroupSlugs, getNextMeetup } from "@/sanity/group";
 import { descriptionComponents } from "../../_components/description";
+import { EntryPhoto } from "../../_components/EntryPhoto";
 
 // Group detail page. Figma: Design > 03 > "Groups / Detail / Desktop" (10403:9316), the panel
 // beside the list column. Figma has no mobile Groups frame, so on phones it follows
@@ -99,6 +98,7 @@ async function GroupDetail({ params }: Pick<PageProps<"/groups/[slug]">, "params
           title={group.name}
           summary={group.summary}
         />
+        <EntryPhoto image={group.image} />
 
         {/* Eight Facts in the Figma order. Kind on Deep Teal and Last checked on Peach, as the
             Date and Last checked facts on an event page. */}
@@ -139,21 +139,6 @@ async function GroupDetail({ params }: Pick<PageProps<"/groups/[slug]">, "params
               Updates on its own from the group&apos;s public calendar
             </p>
           </section>
-        )}
-
-        {group.image?.asset && (
-          <div className="relative aspect-video overflow-hidden bg-background-secondary">
-            <Image
-              src={group.image}
-              alt={group.image.alt ?? ""}
-              projectId={projectId}
-              dataset={dataset}
-              fill
-              sizes="(min-width: 64rem) 58rem, 100vw"
-              className="object-cover"
-              placeholder={group.image.asset.metadata?.lqip ? "blur" : "empty"}
-            />
-          </div>
         )}
 
         {group.description && group.description.length > 0 && (

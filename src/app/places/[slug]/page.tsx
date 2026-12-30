@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PortableText } from "next-sanity";
-import { Image } from "next-sanity/image";
 import { BoxRow } from "@/components/BoxRow";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
@@ -13,7 +12,6 @@ import { MobileHeader } from "@/components/MobileHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { TagLinks } from "@/components/TagLinks";
 import { PLACES_HREF, topicLinks } from "@/lib/nav";
-import { dataset, projectId } from "@/sanity/env";
 import {
   areaLabel,
   calendarDate,
@@ -30,6 +28,7 @@ import {
 import { getNextMeetup } from "@/sanity/group";
 import { getPlace, getPlaceSlugs } from "@/sanity/place";
 import { descriptionComponents } from "../../_components/description";
+import { EntryPhoto } from "../../_components/EntryPhoto";
 import { PlaceMap } from "./PlaceMap";
 
 // Place detail page. Figma: Design > 03 > "Places / Detail / Desktop" (10403:9636), the panel
@@ -113,6 +112,7 @@ async function PlaceDetail({ params }: Pick<PageProps<"/places/[slug]">, "params
           title={place.name}
           summary={place.summary}
         />
+        <EntryPhoto image={place.image} />
 
         {/* Eight Facts in the Figma order. Kind on Deep Teal and Last checked on Peach, as on
             the event and group pages. */}
@@ -141,21 +141,6 @@ async function PlaceDetail({ params }: Pick<PageProps<"/places/[slug]">, "params
             <SectionHeader title="Map" rightLabel={place.address ?? undefined} />
             <PlaceMap name={place.name ?? "Place"} lat={lat} lng={lng} />
           </section>
-        )}
-
-        {place.image?.asset && (
-          <div className="relative aspect-video overflow-hidden bg-background-secondary">
-            <Image
-              src={place.image}
-              alt={place.image.alt ?? ""}
-              projectId={projectId}
-              dataset={dataset}
-              fill
-              sizes="(min-width: 64rem) 58rem, 100vw"
-              className="object-cover"
-              placeholder={place.image.asset.metadata?.lqip ? "blur" : "empty"}
-            />
-          </div>
         )}
 
         {place.description && place.description.length > 0 && (

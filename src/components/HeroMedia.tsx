@@ -7,7 +7,7 @@ import { LabelTab } from "./LabelTab";
  * for Pattern 02. Webflow: Hero > Hero media (`hero-media_component`, variants Image,
  * Pattern and Accent).
  *
- * - image: X placeholder until real images exist; tab bottom-left.
+ * - image: the photo as a halftone, or an X placeholder without one; tab bottom-left.
  * - pattern: Peach with "/" lines; tab top-left.
  * - accent: navy with green "\" lines; tab top-left.
  * - note: an optional Peach tab in the top-right corner ("Field note Nº 1").
@@ -19,6 +19,8 @@ export type HeroMediaProps = {
   /** Optional Peach tab, top right */
   note?: ReactNode;
   variant?: "image" | "pattern" | "accent";
+  /** Image variant only: a HalftonePhoto */
+  photo?: ReactNode;
 };
 
 const variantClasses = {
@@ -28,11 +30,12 @@ const variantClasses = {
   accent: "justify-start bg-background-primary pattern-accent-lines pt-tiny pl-tiny lg:p-xxsmall",
 } as const;
 
-export function HeroMedia({ label, mobileLabel, note, variant = "image" }: HeroMediaProps) {
+export function HeroMedia({ label, mobileLabel, note, variant = "image", photo }: HeroMediaProps) {
   return (
     <div
-      className={`relative flex h-full flex-col items-start overflow-hidden ${variantClasses[variant]}`}
+      className={`relative isolate flex h-full flex-col items-start overflow-hidden ${variantClasses[variant]}`}
     >
+      {photo && <div className="absolute inset-0 -z-10">{photo}</div>}
       {mobileLabel ? (
         <>
           <span className="flex lg:hidden">

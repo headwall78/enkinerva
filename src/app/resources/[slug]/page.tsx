@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PortableText } from "next-sanity";
-import { Image } from "next-sanity/image";
 import { BoxRow } from "@/components/BoxRow";
 import { Button } from "@/components/Button";
 import { Callout } from "@/components/Callout";
@@ -14,7 +13,6 @@ import { MobileHeader } from "@/components/MobileHeader";
 import { SectionHeader } from "@/components/SectionHeader";
 import { TagLinks } from "@/components/TagLinks";
 import { RESOURCES_HREF, topicLinks } from "@/lib/nav";
-import { dataset, projectId } from "@/sanity/env";
 import {
   angleLabel,
   areaLabel,
@@ -27,6 +25,7 @@ import {
 } from "@/sanity/format";
 import { getResource, getResourceSlugs } from "@/sanity/resource";
 import { descriptionComponents } from "../../_components/description";
+import { EntryPhoto } from "../../_components/EntryPhoto";
 
 // Resource detail page. Figma: Design > 03 > "Resources / Detail / Desktop" (10403:10269), the
 // panel beside the list column. Figma has no mobile Resources frame, so on phones it follows
@@ -92,6 +91,7 @@ async function ResourceDetail({ params }: Pick<PageProps<"/resources/[slug]">, "
           title={resource.name}
           summary={resource.summary}
         />
+        <EntryPhoto image={resource.image} />
 
         {/* Eight Facts in the Figma order. Kind on Deep Teal and Last checked on Peach, as on
             the other detail pages. Untested is an empty tile, not "No": the site only says
@@ -115,21 +115,6 @@ async function ResourceDetail({ params }: Pick<PageProps<"/resources/[slug]">, "
             {resource.website && (
               <Button text="Website" href={resource.website} variant={resource.resourceUrl ? "secondary" : "primary"} />
             )}
-          </div>
-        )}
-
-        {resource.image?.asset && (
-          <div className="relative aspect-video overflow-hidden bg-background-secondary">
-            <Image
-              src={resource.image}
-              alt={resource.image.alt ?? ""}
-              projectId={projectId}
-              dataset={dataset}
-              fill
-              sizes="(min-width: 64rem) 58rem, 100vw"
-              className="object-cover"
-              placeholder={resource.image.asset.metadata?.lqip ? "blur" : "empty"}
-            />
           </div>
         )}
 

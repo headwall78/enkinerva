@@ -1,6 +1,8 @@
+import Image from "next/image";
 import { BoxRow } from "@/components/BoxRow";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
+import { HalftonePhoto } from "@/components/HalftonePhoto";
 import { HeroIndex } from "@/components/HeroIndex";
 import { MobileHeader } from "@/components/MobileHeader";
 import { HeroIntro } from "@/components/HeroIntro";
@@ -23,6 +25,8 @@ import { homeIndexRows } from "@/lib/home-index";
 import { aboutItem, EVENTS_HREF, sections, utilities } from "@/lib/nav";
 import { getGuide } from "@/sanity/guide";
 import { getHome } from "@/sanity/home";
+import missionStreetNight from "./_images/mission-street-night.jpg";
+import sutroTowerFog from "./_images/sutro-tower-fog.jpg";
 
 // The hero as Figma's "Home / Hero / Desktop" lays it out: cells on a Border/primary backing,
 // 2px gaps as the rules. Column and row ratios are the Figma frame's (718/359/359,
@@ -43,7 +47,23 @@ async function Hero() {
             secondaryHref={aboutItem.href}
           />
         </div>
-        <HeroMedia label="Image 01 · portrait 3:4" mobileLabel="Image 01" />
+        <HeroMedia
+          label="Image 01 · Sutro Tower"
+          mobileLabel="Image 01"
+          photo={
+            <HalftonePhoto>
+              {/* Held at the top, so a wide cell crops the hills rather than the tower. */}
+              <Image
+                src={sutroTowerFog}
+                alt="Sutro Tower rising out of the fog in San Francisco."
+                fill
+                sizes="(min-width: 62rem) 25vw, 51vw"
+                loading="eager"
+                className="object-cover object-top"
+              />
+            </HalftonePhoto>
+          }
+        />
         {/* Equal halves; in a short window the stat takes only what its text needs. */}
         <div className="grid grid-rows-[minmax(2.5rem,1fr)_minmax(min-content,1fr)] gap-rule shorter:grid-rows-[minmax(2.5rem,1fr)_auto] short-phone:grid-rows-[minmax(2.5rem,1fr)_auto]">
           <HeroMedia
@@ -65,7 +85,21 @@ async function Hero() {
           <HeroMedia label="Pattern 02 · placeholder" variant="accent" />
         </div>
         <div className="hidden lg:block">
-          <HeroMedia label="Image 02 · landscape" note="Field note Nº 1" />
+          <HeroMedia
+            label="Image 02 · Mission St"
+            note="Field note Nº 1"
+            photo={
+              <HalftonePhoto ink="peach">
+                <Image
+                  src={missionStreetNight}
+                  alt="Mission Street in San Francisco at night, empty under the streetlights."
+                  fill
+                  sizes="34vw"
+                  className="object-cover"
+                />
+              </HalftonePhoto>
+            }
+          />
         </div>
         {nextUp?.startDate ? (
           <HeroNextUp

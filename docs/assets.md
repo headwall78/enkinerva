@@ -105,6 +105,9 @@ Rive is on the Free plan: no Listeners (pointer input comes from the page throug
 | `enkinerva-user-flows` (portfolio graphic, 1920×1280; flows 1, 4 and 5 from FigJam) | Figma, rebuilt from the FigJam flows | Figma page "Portfolio (enkinerva)" | final | Roy's own | Upwork profile, case study |
 | `home-desktop`, `events-desktop`, `home-mobile` (README screenshots, 2026-12-15) | Playwright screenshots of enkinerva.vercel.app | `docs/images/` | final | Roy's own site; hero image cells are placeholders, events are test content | README |
 | `roy-portrait` (About page portrait, 1153×865, metadata removed) | Photo supplied by Roy, already edited | `src/app/about/roy-portrait.jpg` | final | Supplied by Roy for the site (2026-12-29) | About page |
+| `sutro-tower-fog` (hero Image 01, 720×880, greyscale) | Photo by Roy, cropped and prepared in code (sharp); the site draws the line halftone | `src/app/_images/` | final | Roy's own photo (supplied 2026-12-29), metadata removed | Home hero |
+| `mission-street-night` (hero Image 02, 1072×771, greyscale) | Same | `src/app/_images/` | final | Roy's own photo (supplied 2026-12-29), metadata removed | Home hero |
+| `mural-alley`, and the line, dot and dither comparisons | Photo by Roy; treatments made in code (sharp) | `drafts/images/` | draft | Roy's own photo, but it shows other artists' murals: check before it becomes final | Mockup only |
 | `sanity-studio-event` (README screenshot, 2026-12-15) | Playwright screenshot of enkinerva.sanity.studio, cropped to the editor | `docs/images/` | final | Roy's own content and schema, shown in Sanity's Studio UI | README |
 
 Record the tool, the plan, and for Draw Things the model (e.g. FLUX.1 [dev] is non-commercial; FLUX.1 [schnell] and SDXL are permissive).
