@@ -20,6 +20,12 @@ export function suggestHref(kind?: EntryKind): string {
   return kind ? `${SUGGEST_HREF}?kind=${kind}` : SUGGEST_HREF;
 }
 
+/** The site-wide search, already searching for these words. */
+export function searchHref(query: string): string {
+  const typed = query.trim();
+  return typed ? `${SEARCH_HREF}?q=${encodeURIComponent(typed)}` : SEARCH_HREF;
+}
+
 export const sections: NavItem[] = [
   { id: "events", label: "Events", href: EVENTS_HREF, icon: "calendar" },
   { id: "groups", label: "Groups", href: GROUPS_HREF, icon: "users" },
@@ -37,8 +43,8 @@ export const collections: Record<EntryKind, { label: string; href: string }> = {
   resource: { label: "Resources", href: RESOURCES_HREF },
 };
 
-/** Search: in the desktop top bar and the mobile header (not built yet). */
-export const searchItem: NavItem = { id: "search", label: "Search", href: null, icon: "search" };
+/** Site-wide search: in the desktop top bar and the mobile header. */
+export const searchItem: NavItem = { id: "search", label: "Search", href: SEARCH_HREF, icon: "search" };
 
 /** About: at the bottom of the desktop rail, and in the mobile header. */
 export const aboutItem: NavItem = { id: "about", label: "About", href: ABOUT_HREF, icon: "info" };

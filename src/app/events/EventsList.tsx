@@ -115,6 +115,7 @@ export function EventsList({ events, now, variant, selectedSlug }: EventsListPro
             setQuery("");
             setKind(null);
           }}
+          searched={query}
           kind="event"
           gutter={gutter}
         />

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { collections, sections, sitePages, suggestHref } from "./nav.ts";
+import { collections, searchHref, sections, sitePages, suggestHref, utilities } from "./nav.ts";
 import { entryKinds } from "./submission.ts";
 
 test("a collection's suggest link picks a type the form offers", () => {
@@ -18,4 +18,16 @@ test("every type of entry lives in one of the site's sections", () => {
 
 test("the footer has no dead ends", () => {
   for (const { label, href } of [...sections, ...sitePages]) assert.ok(href, label);
+});
+
+test("the mobile header has no dead ends", () => {
+  for (const { label, href } of utilities) assert.ok(href, label);
+});
+
+test("searchHref carries the typed words safely, and is the plain page with none", () => {
+  for (const typed of ["motion oakland", "c++ & 100% #1", "café"]) {
+    assert.equal(new URL(searchHref(typed), "https://example.com").searchParams.get("q"), typed);
+  }
+  assert.equal(searchHref("  motion "), "/search?q=motion");
+  assert.equal(searchHref("  "), "/search");
 });

@@ -8,7 +8,7 @@ import { PatternTile } from "@/components/PatternTile";
 import { SearchField } from "@/components/SearchField";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Tag } from "@/components/Tag";
-import { SEARCH_HREF } from "@/lib/nav";
+import { SEARCH_HREF, searchHref } from "@/lib/nav";
 import { type Guide, guideTopics, resultsLine, searchGuide } from "./results";
 
 /** Longer than any real search; keeps a pasted page of text out of the address. */
@@ -82,7 +82,7 @@ function Search({ guide }: { guide: Guide }) {
     // The pause can end after the visitor has moved on to another page.
     if (window.location.pathname !== SEARCH_HREF || next === written) return;
     setWritten(next);
-    window.history.replaceState(null, "", next ? `${SEARCH_HREF}?q=${encodeURIComponent(next)}` : SEARCH_HREF);
+    window.history.replaceState(null, "", searchHref(next));
   };
   const type = (text: string) => {
     setQuery(text);

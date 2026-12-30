@@ -100,6 +100,7 @@ export function CompaniesList({ companies, variant, selectedSlug }: CompaniesLis
             setQuery("");
             setKind(null);
           }}
+          searched={query}
           kind="company"
           gutter={gutter}
         />

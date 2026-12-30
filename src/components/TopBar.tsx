@@ -12,8 +12,8 @@ import type { NavItem } from "./NavItem";
  *
  * Stays at the top of the window while the page scrolls (Roy, 2026-12-19), so the rail and
  * list column can stick just under it at a full window's height, and Search is always in
- * reach. Search moved here from the rail; until its page exists it shows as Soon, like the
- * rail's unbuilt sections, and isn't a link.
+ * reach. Search moved here from the rail. An item without a page shows as Soon and isn't a
+ * link, like the rail's.
  */
 export type TopBarProps = {
   /** "Dec 1": the latest lastChecked of any entry */
