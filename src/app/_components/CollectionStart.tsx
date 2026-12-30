@@ -1,7 +1,9 @@
+import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import { BoxRow } from "@/components/BoxRow";
 import { Card } from "@/components/Card";
 import { DetailHeader } from "@/components/DetailHeader";
+import { PhotoStrip, photoStripImage } from "@/components/PhotoStrip";
 import { SectionHeader } from "@/components/SectionHeader";
 import { TagLinks } from "@/components/TagLinks";
 import { type EntryRow, position } from "@/lib/guide";
@@ -12,12 +14,20 @@ import { getEventsList } from "@/sanity/event";
 import { meetingThisWeek, weekRange } from "@/sanity/format";
 import { getGuide } from "@/sanity/guide";
 import { getTopics } from "@/sanity/topic";
+import bridgeAndCranes from "../_images/bridge-and-cranes.jpg";
+import elReyTheatre from "../_images/el-rey-theatre.jpg";
+import freewaySkylineDusk from "../_images/freeway-skyline-dusk.jpg";
+import muralAlley from "../_images/mural-alley.jpg";
+import oceanSunset from "../_images/ocean-sunset.jpg";
 
 /**
  * A category's opening page: the desktop panel beside its list when nothing is open. Each one has
  * its own words, its own picks and its own ending (Roy, 2026-12-29); before, all five showed the
  * same "This week" (Figma "This week / Desktop", 10338:8136), so every category began with the
  * same event.
+ *
+ * Under the title, one of Roy's photos of the Bay (2026-12-30). They set the scene for a whole
+ * category; an entry's own page only shows a photo of that entry.
  *
  * What has a date leads with dates (events, groups); the rest lead with cards. Every page closes
  * with a Peach band over one entry from each other collection (decision 0004: one band per page,
@@ -30,6 +40,7 @@ type Opening = {
   summary: string;
   /** On the Peach band */
   closing: string;
+  photo: { src: StaticImageData; alt: string };
 };
 
 const openings: Record<EntryKind, Opening> = {
@@ -38,30 +49,50 @@ const openings: Record<EntryKind, Opening> = {
     title: "What’s on next",
     summary: "The next few worth leaving the house for. The rest are in the list, by month.",
     closing: "Between events",
+    photo: {
+      src: elReyTheatre,
+      alt: "The white tower of the El Rey theatre in San Francisco, seen from the street.",
+    },
   },
   group: {
     eyebrow: "On repeat",
     title: "Find your people",
     summary: "Meetups, talk series and online communities that keep happening.",
     closing: "Between meetups",
+    photo: {
+      src: muralAlley,
+      alt: "An alley in San Francisco with murals on its garage doors and wires overhead.",
+    },
   },
   place: {
     eyebrow: "On the map",
     title: "Where it happens",
     summary: "Places to work, make things and meet, from quiet tables to big halls.",
     closing: "While you’re out",
+    photo: {
+      src: bridgeAndCranes,
+      alt: "Port cranes and the Bay Bridge across the water, with a dark tree in front.",
+    },
   },
   company: {
     eyebrow: "On the job",
     title: "Who builds like this",
     summary: "Companies where design engineering visibly happens. Each page says why it’s listed.",
     closing: "Outside the office",
+    photo: {
+      src: freewaySkylineDusk,
+      alt: "A freeway curving toward the San Francisco skyline at dusk.",
+    },
   },
   resource: {
     eyebrow: "On the shelf",
     title: "Worth keeping open",
     summary: "Tools, courses and reading for people who design and build for the web.",
     closing: "Away from the screen",
+    photo: {
+      src: oceanSunset,
+      alt: "Low sun on the Pacific, seen from a dark hillside.",
+    },
   },
 };
 
@@ -95,6 +126,10 @@ export async function CollectionStart({ kind }: { kind: EntryKind }) {
   return (
     <main className="@container mx-auto hidden max-w-(--_sizes---max-width--xlarge) flex-col gap-medium p-large lg:flex">
       <DetailHeader breadcrumb={opening.eyebrow} title={opening.title} summary={opening.summary} />
+      {/* Lazy (the default), so phones, where this page is hidden, never download it. */}
+      <PhotoStrip>
+        <Image {...photoStripImage} src={opening.photo.src} alt={opening.photo.alt} fill />
+      </PhotoStrip>
 
       {kind === "event" && (
         <>
