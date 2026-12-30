@@ -39,16 +39,16 @@ function FooterLink({ item }: { item: NavItem }) {
 export function SiteFooter({ sections, sitePages }: SiteFooterProps) {
   return (
     <footer className="flex flex-col gap-rule bg-border-primary pt-(--_sizes---border-width--default)">
-      <div className="grid grid-cols-[1fr_20%] gap-rule md:grid-cols-[1fr_auto_10%]">
+      <div className="grid grid-cols-[1fr_20%] gap-rule lg:grid-cols-[1fr_auto_10%]">
         {/* Poster */}
-        <div className="col-span-2 flex items-center justify-center bg-background-primary pattern-poster py-large md:col-span-1">
-          <p className="bg-background-primary px-xxsmall py-xxtiny font-heading text-h2 text-text-primary md:px-small">
+        <div className="col-span-2 flex items-center justify-center bg-background-primary pattern-poster py-large lg:col-span-1">
+          <p className="bg-background-primary px-xxsmall py-xxtiny font-heading text-h2 text-text-primary lg:px-small">
             enkinerva
           </p>
         </div>
         {/* Links */}
-        <nav aria-label="Site" className="bg-background-primary p-xxsmall md:p-small">
-          <ul className="grid grid-flow-col grid-rows-4 gap-x-medium gap-y-xtiny font-heading text-label uppercase text-text-primary md:grid-rows-5 md:gap-y-tiny">
+        <nav aria-label="Site" className="bg-background-primary p-xxsmall lg:p-small">
+          <ul className="grid grid-flow-col grid-rows-4 gap-x-medium gap-y-xtiny font-heading text-label uppercase text-text-primary lg:grid-rows-5 lg:gap-y-tiny">
             {[...sections, ...sitePages].map((item) => (
               <FooterLink key={`${item.id}-${item.label}`} item={item} />
             ))}
@@ -57,7 +57,7 @@ export function SiteFooter({ sections, sitePages }: SiteFooterProps) {
         {/* Accent tile, Peach fine: leftover space, no text */}
         <div aria-hidden="true" className="pattern-peach-fine" />
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-x-small gap-y-xtiny bg-background-primary p-xxsmall font-heading text-label uppercase md:px-small">
+      <div className="flex flex-wrap items-center justify-between gap-x-small gap-y-xtiny bg-background-primary p-xxsmall font-heading text-label uppercase lg:px-small">
         <p className="text-text-secondary">© 2026 · A Bay Area field guide</p>
         <a href="#top" className="text-text-primary no-underline hover:underline">
           Back to top <span aria-hidden="true">↑</span>

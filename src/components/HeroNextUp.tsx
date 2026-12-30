@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
  * Webflow: Hero > Hero next up (`hero-next_component`).
  *
  * Mobile: a one-line strip (dot, NEXT UP · date, title, arrow).
- * Desktop (md and up): the tall cell, filling its grid cell; the grid's 2px gaps draw the rules.
+ * Desktop (lg and up): the tall cell, filling its grid cell; the grid's 2px gaps draw the rules.
  * Same elements in both; only the layout changes.
  */
 export type HeroNextUpProps = {
@@ -26,26 +26,26 @@ export function HeroNextUp({ date, title, meta, href, linkText = "View event" }:
   return (
     <a
       href={href}
-      className="flex items-center gap-xtiny bg-background-primary px-xxsmall py-tiny text-text-primary no-underline md:h-full md:flex-col md:items-stretch md:justify-between md:gap-none md:p-small"
+      className="flex items-center gap-xtiny bg-background-primary px-xxsmall py-tiny text-text-primary no-underline lg:h-full lg:flex-col lg:items-stretch lg:justify-between lg:gap-none lg:p-small"
     >
-      <div className="flex min-w-0 flex-1 items-center gap-xtiny md:flex-none md:flex-col md:items-stretch md:gap-tiny">
+      <div className="flex min-w-0 flex-1 items-center gap-xtiny lg:flex-none lg:flex-col lg:items-stretch lg:gap-tiny">
         <div className="flex shrink-0 items-center gap-xtiny font-heading text-label uppercase text-accent-primary">
           <span aria-hidden="true" className="size-xtiny shrink-0 rounded-full bg-accent-primary" />
           <span>Next up</span>
-          <span aria-hidden="true" className="md:hidden">
+          <span aria-hidden="true" className="lg:hidden">
             ·
           </span>
         </div>
-        <div className="shrink-0 font-heading text-label uppercase text-accent-primary md:text-h2 md:normal-case md:text-text-primary">
+        <div className="shrink-0 font-heading text-label uppercase text-accent-primary lg:text-h2 lg:normal-case lg:text-text-primary">
           {date}
         </div>
-        <div className="min-w-0 truncate font-heading text-h6 md:whitespace-normal md:text-h5">
+        <div className="min-w-0 truncate font-heading text-h6 lg:whitespace-normal lg:text-h5">
           {title}
         </div>
-        <div className="hidden font-body text-small text-text-secondary md:block">{meta}</div>
+        <div className="hidden font-body text-small text-text-secondary lg:block">{meta}</div>
       </div>
       <div className="flex shrink-0 gap-xxtiny font-heading text-label uppercase">
-        <span className="hidden md:block">{linkText}</span>
+        <span className="hidden lg:block">{linkText}</span>
         <span aria-hidden="true">→</span>
       </div>
     </a>

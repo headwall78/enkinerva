@@ -57,7 +57,7 @@ export default function CompanyPage({ params }: PageProps<"/companies/[slug]">) 
   );
 }
 
-const mainClasses = "mx-auto flex max-w-(--_sizes---max-width--xlarge) flex-col gap-medium p-large";
+const mainClasses = "@container mx-auto flex max-w-(--_sizes---max-width--xlarge) flex-col gap-medium p-large";
 
 const factLabels = ["Kind", "Size", "Work style", "Area", "Site stack", "Signals", "Careers", "Last checked"];
 
@@ -115,7 +115,7 @@ async function CompanyDetail({ params }: Pick<PageProps<"/companies/[slug]">, "p
         {/* One Primary action per page (decision 0004): Careers when there's a careers link, as in
             Figma; otherwise Website takes its place. Each button shows only when its link exists. */}
         {(company.careersUrl || company.website) && (
-          <div className="flex flex-col gap-xxsmall md:flex-row">
+          <div className="flex flex-col gap-xxsmall @xl:flex-row">
             {company.careersUrl && <Button text="Careers" href={company.careersUrl} />}
             {company.website && (
               <Button text="Website" href={company.website} variant={company.careersUrl ? "secondary" : "primary"} />
@@ -165,7 +165,7 @@ async function CompanyDetail({ params }: Pick<PageProps<"/companies/[slug]">, "p
         {(stack.length > 0 || company.events.length > 0 || topics.length > 0) && (
           <section className="flex flex-col gap-small border-t-default border-border-primary pt-small">
             <SectionHeader title="Where and who" />
-            <div className="grid grid-cols-1 gap-small md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-small @xl:grid-cols-3">
               {stack.length > 0 && (
                 <Card
                   eyebrow="Site stack / Stack"

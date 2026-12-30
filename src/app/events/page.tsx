@@ -21,7 +21,7 @@ export default async function EventsPage() {
 
   return (
     <>
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <MobileHeader actions={utilities} />
         <main>
           <EventsList events={events} now={now} variant="page" />

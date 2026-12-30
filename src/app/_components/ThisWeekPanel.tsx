@@ -42,7 +42,7 @@ export function ThisWeekPanel({ events, now, path, groups }: ThisWeekPanelProps)
   const meeting = meetingThisWeek(groups, new Date(now));
 
   return (
-    <main className="mx-auto hidden max-w-(--_sizes---max-width--xlarge) flex-col gap-medium p-large md:flex">
+    <main className="mx-auto hidden max-w-(--_sizes---max-width--xlarge) flex-col gap-medium p-large lg:flex">
       <DetailHeader
         breadcrumb="Nothing selected"
         path={path}

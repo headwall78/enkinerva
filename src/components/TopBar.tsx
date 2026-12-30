@@ -7,7 +7,7 @@ import type { NavItem } from "./NavItem";
  * Figma: Components (cauliflower) > Top bar (10326:6760).
  *
  * Brand, status and Search sit on solid tabs over the line pattern, so text never sits on
- * lines. Status is the site-level lastChecked. Hidden below md, where the Mobile header takes
+ * lines. Status is the site-level lastChecked. Hidden below lg, where the Mobile header takes
  * over.
  *
  * Stays at the top of the window while the page scrolls (Roy, 2026-12-19), so the rail and
@@ -47,7 +47,7 @@ function SearchTab({ item }: { item: NavItem }) {
 
 export function TopBar({ lastChecked, search }: TopBarProps) {
   return (
-    <header className="sticky top-0 z-20 hidden h-(--_sizes---shell--top-bar-height) items-center justify-between gap-small border-b-default border-border-primary bg-background-primary pattern-top-bar px-small md:flex">
+    <header className="sticky top-0 z-20 hidden h-(--_sizes---shell--top-bar-height) items-center justify-between gap-small border-b-default border-border-primary bg-background-primary pattern-top-bar px-small lg:flex">
       <Link
         href="/"
         className="flex min-w-0 items-center gap-xxsmall bg-background-primary px-tiny py-xxtiny no-underline"

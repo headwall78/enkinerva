@@ -66,7 +66,7 @@ export function Rail({ sections, utilities, selected }: RailProps) {
   return (
     <nav
       aria-label="Sections"
-      className="hidden w-(--_sizes---shell--rail-width) shrink-0 border-r-default border-border-primary bg-background-primary md:block"
+      className="hidden w-(--_sizes---shell--rail-width) shrink-0 border-r-default border-border-primary bg-background-primary lg:block"
     >
       {/* overflow-y-auto only matters on very short windows, where the items outgrow the rail. */}
       <div className="sticky top-(--_sizes---shell--top-bar-height) flex h-(--shell-pane-height) flex-col overflow-y-auto">

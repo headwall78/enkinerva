@@ -100,9 +100,10 @@
 
   --radius-*: initial;
 
-  /* Webflow breakpoints: small = up to 767px, medium = up to 991px. Mobile-first here. */
+  /* Webflow breakpoints: small = up to 767px, medium = up to 991px. Mobile-first here.
+     The desktop layout starts at lg: at md the rail and list would leave the page about 154px. */
   --breakpoint-*: initial;
-  --breakpoint-md: 48rem;
+  --breakpoint-lg: 48rem;
   --breakpoint-lg: 62rem;
 }
 
@@ -119,7 +120,7 @@
 }
 
 /*
- * Desktop shell (md and up): the top bar stays at the top of the window, and the rail and list
+ * Desktop shell (lg and up): the top bar stays at the top of the window, and the rail and list
  * column stick just under it, each one window tall minus the top bar. Only the page beside them
  * scrolls the window, so the rail and list keep their place until the page's end, then scroll
  * away with it to show the footer. Anchor links stop below the top bar, not under it.
@@ -127,7 +128,7 @@
 :root {
   --shell-pane-height: calc(100dvh - var(--_sizes---shell--top-bar-height));
 }
-@media (width >= 48rem) {
+@media (width >= 62rem) {
   html {
     scroll-padding-top: var(--_sizes---shell--top-bar-height);
   }
@@ -162,7 +163,7 @@
       max(var(--_layout---spacing--small), env(safe-area-inset-bottom))
   );
 }
-@media (width < 48rem) {
+@media (width < 62rem) {
   body:has([data-mobile-tab-bar]) {
     padding-bottom: var(--shell-mobile-tab-bar-height);
   }

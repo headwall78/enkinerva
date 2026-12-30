@@ -24,7 +24,7 @@ export default async function CompaniesPage() {
 
   return (
     <>
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <MobileHeader actions={utilities} />
         <main>
           <CompaniesList companies={companies} variant="page" />

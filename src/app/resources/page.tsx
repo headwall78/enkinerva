@@ -24,7 +24,7 @@ export default async function ResourcesPage() {
 
   return (
     <>
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <MobileHeader actions={utilities} />
         <main>
           <ResourcesList resources={resources} variant="page" />

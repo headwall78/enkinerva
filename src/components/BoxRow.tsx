@@ -31,10 +31,10 @@ export function BoxRow({ name, meta, href, dateTop, dateMain, highlight = false 
   return (
     <a
       href={href}
-      className="group relative flex items-center border-default border-border-primary pr-xxsmall text-text-primary no-underline hover:z-1 hover:border-border-accent-alternate hover:bg-background-primary hover:pattern-hatch hover:theme-inverse md:pr-small"
+      className="group relative flex items-center border-default border-border-primary pr-xxsmall text-text-primary no-underline hover:z-1 hover:border-border-accent-alternate hover:bg-background-primary hover:pattern-hatch hover:theme-inverse lg:pr-small"
     >
       <DateBox top={dateTop} main={dateMain} highlight={highlight} />
-      <div className="flex min-w-0 flex-1 flex-col gap-xxtiny py-xxsmall pr-xtiny pl-xxsmall md:pl-small">
+      <div className="flex min-w-0 flex-1 flex-col gap-xxtiny py-xxsmall pr-xtiny pl-xxsmall lg:pl-small">
         <div className="font-heading text-h6">{name}</div>
         <div className="font-body text-small text-text-secondary">{meta}</div>
       </div>

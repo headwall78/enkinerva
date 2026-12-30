@@ -3,7 +3,7 @@ import type { NavItem } from "./NavItem";
 import { Icon } from "./Icon";
 
 /**
- * Mobile tab bar: bottom navigation on list pages below md.
+ * Mobile tab bar: bottom navigation on list pages below lg.
  * Figma: Components (cauliflower) > Mobile tab bar (10326:6863) and Tab item (10319:6742).
  *
  * Five sections, icon plus a one-word label. Selected: Foreground fill and a 4px green bar on
@@ -27,7 +27,7 @@ export function MobileTabBar({ sections, selected }: MobileTabBarProps) {
     <nav
       aria-label="Sections"
       data-mobile-tab-bar=""
-      className="fixed inset-x-0 bottom-0 z-10 border-t-default border-border-primary bg-background-primary pb-[max(var(--_layout---spacing--small),env(safe-area-inset-bottom))] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-10 border-t-default border-border-primary bg-background-primary pb-[max(var(--_layout---spacing--small),env(safe-area-inset-bottom))] lg:hidden"
     >
       <ul className="flex">
         {sections.map((item) => {

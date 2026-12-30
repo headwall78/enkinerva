@@ -21,11 +21,11 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <>
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <MobileHeader actions={utilities} />
       </div>
-      <main className="grid grid-cols-1 gap-rule bg-border-primary md:min-h-(--shell-pane-height) md:grid-cols-[7fr_5fr]">
-        <section className="flex flex-col justify-between gap-large bg-background-primary p-small md:p-large">
+      <main className="grid grid-cols-1 gap-rule bg-border-primary lg:min-h-(--shell-pane-height) lg:grid-cols-[7fr_5fr]">
+        <section className="flex flex-col justify-between gap-large bg-background-primary p-small lg:p-large">
           <div className="flex flex-col gap-xsmall">
             <p className="font-heading text-label uppercase text-accent-primary">Error 404 / not in the guide</p>
             <h1 className="font-heading text-h1 text-text-primary">Off the map.</h1>
@@ -33,7 +33,7 @@ export default function NotFound() {
               This page isn&rsquo;t in the guide. It may have moved, or the event may be over.
             </p>
           </div>
-          <div className="flex flex-col gap-xxsmall md:flex-row">
+          <div className="flex flex-col gap-xxsmall lg:flex-row">
             <Button text="Open the guide" href="/" />
           </div>
         </section>
@@ -41,7 +41,7 @@ export default function NotFound() {
         {/* Decorative: the Peach cell with its caption and the giant number. */}
         <div
           aria-hidden="true"
-          className="relative flex aspect-square flex-col justify-between overflow-hidden p-small pattern-peach-fine md:aspect-auto"
+          className="relative flex aspect-square flex-col justify-between overflow-hidden p-small pattern-peach-fine lg:aspect-auto"
         >
           <LabelTab text="You are here: nowhere" />
           <span className="font-heading text-display text-background-primary">404</span>

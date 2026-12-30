@@ -8,7 +8,7 @@ import { SelectedEventsList } from "./SelectedEventsList";
 // Event pages on desktop: the collection shell (rail, list column, page) with the events list in
 // the column. The list reads the URL to mark the open event, so it sits in Suspense: layouts are
 // shared shells under Partial Prefetching, and the fallback is the same list with nothing
-// selected. Below md the shell's rail and column are hidden; the mobile list is /events itself.
+// selected. Below lg the shell's rail and column are hidden; the mobile list is /events itself.
 export default async function EventsLayout({ children }: LayoutProps<"/events">) {
   const { events, now } = await getEventsList();
 

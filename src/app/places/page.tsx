@@ -24,7 +24,7 @@ export default async function PlacesPage() {
 
   return (
     <>
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <MobileHeader actions={utilities} />
         <main>
           <PlacesList places={places} variant="page" />

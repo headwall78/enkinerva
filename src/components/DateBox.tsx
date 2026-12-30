@@ -23,7 +23,7 @@ export type DateBoxProps = {
 export function DateBox({ top, main, highlight = false }: DateBoxProps) {
   return (
     <div
-      className={`flex w-[4.5rem] shrink-0 flex-col items-center justify-center gap-xxxtiny self-stretch border-r-default py-tiny md:w-[7rem] md:py-xxsmall ${highlight ? "border-border-accent-alternate bg-accent-alternate frame-accent-alternate" : "border-border-primary group-hover:border-border-accent-alternate group-hover:bg-accent-alternate group-hover:frame-accent-alternate"}`}
+      className={`flex w-[4.5rem] shrink-0 flex-col items-center justify-center gap-xxxtiny self-stretch border-r-default py-tiny lg:w-[7rem] lg:py-xxsmall ${highlight ? "border-border-accent-alternate bg-accent-alternate frame-accent-alternate" : "border-border-primary group-hover:border-border-accent-alternate group-hover:bg-accent-alternate group-hover:frame-accent-alternate"}`}
     >
       <div
         className={`text-center font-heading text-label uppercase ${highlight ? "text-background-primary" : "text-accent-primary group-hover:text-background-primary"}`}
@@ -31,7 +31,7 @@ export function DateBox({ top, main, highlight = false }: DateBoxProps) {
         {top}
       </div>
       <div
-        className={`font-heading text-h5 md:text-h4 ${highlight ? "text-background-primary" : "text-text-primary group-hover:text-background-primary"}`}
+        className={`font-heading text-h5 lg:text-h4 ${highlight ? "text-background-primary" : "text-text-primary group-hover:text-background-primary"}`}
       >
         {main}
       </div>

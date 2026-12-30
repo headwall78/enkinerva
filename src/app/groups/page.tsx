@@ -19,7 +19,7 @@ export default async function GroupsPage() {
 
   return (
     <>
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <MobileHeader actions={utilities} />
         <main>
           <GroupsList groups={groups} variant="page" />

@@ -23,9 +23,9 @@ export type HeroMediaProps = {
 
 const variantClasses = {
   image:
-    "justify-end bg-background-secondary pattern-image-placeholder pb-tiny pl-tiny md:p-xxsmall",
-  pattern: "justify-start bg-accent-alternate pattern-lines-up pt-tiny pl-tiny md:p-xxsmall",
-  accent: "justify-start bg-background-primary pattern-accent-lines pt-tiny pl-tiny md:p-xxsmall",
+    "justify-end bg-background-secondary pattern-image-placeholder pb-tiny pl-tiny lg:p-xxsmall",
+  pattern: "justify-start bg-accent-alternate pattern-lines-up pt-tiny pl-tiny lg:p-xxsmall",
+  accent: "justify-start bg-background-primary pattern-accent-lines pt-tiny pl-tiny lg:p-xxsmall",
 } as const;
 
 export function HeroMedia({ label, mobileLabel, note, variant = "image" }: HeroMediaProps) {
@@ -35,10 +35,10 @@ export function HeroMedia({ label, mobileLabel, note, variant = "image" }: HeroM
     >
       {mobileLabel ? (
         <>
-          <span className="flex md:hidden">
+          <span className="flex lg:hidden">
             <LabelTab text={mobileLabel} />
           </span>
-          <span className="hidden md:flex">
+          <span className="hidden lg:flex">
             <LabelTab text={label} />
           </span>
         </>
@@ -46,7 +46,7 @@ export function HeroMedia({ label, mobileLabel, note, variant = "image" }: HeroM
         <LabelTab text={label} />
       )}
       {note && (
-        <span className="absolute top-tiny right-tiny flex md:top-xxsmall md:right-xxsmall">
+        <span className="absolute top-tiny right-tiny flex lg:top-xxsmall lg:right-xxsmall">
           <LabelTab text={note} variant="peach" />
         </span>
       )}

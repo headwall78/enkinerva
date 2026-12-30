@@ -26,7 +26,7 @@ export function GroupHeading({ title, count, open, onToggle, controls }: GroupHe
       aria-expanded={open}
       aria-controls={controls}
       onClick={onToggle}
-      className="sticky top-(--shell-mobile-header-height) z-1 flex w-full cursor-pointer items-center justify-between border-b-default border-border-primary bg-background-primary px-small py-tiny text-left font-heading text-label uppercase text-text-primary md:static"
+      className="sticky top-(--shell-mobile-header-height) z-1 flex w-full cursor-pointer items-center justify-between border-b-default border-border-primary bg-background-primary px-small py-tiny text-left font-heading text-label uppercase text-text-primary lg:static"
     >
       <span>{title}</span>
       <span className="flex items-center gap-xtiny">

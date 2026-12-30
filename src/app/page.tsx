@@ -29,8 +29,8 @@ async function Hero() {
 
   return (
     <div className="flex flex-col gap-rule border-y-default border-border-primary bg-border-primary">
-      <div className="grid grid-cols-[199fr_189fr] grid-rows-[auto_17.5rem] gap-rule md:grid-cols-[2fr_1fr_1fr] md:grid-rows-[minmax(27.375rem,auto)]">
-        <div className="col-span-2 md:col-span-1">
+      <div className="grid grid-cols-[199fr_189fr] grid-rows-[auto_17.5rem] gap-rule lg:grid-cols-[2fr_1fr_1fr] lg:grid-rows-[minmax(27.375rem,auto)]">
+        <div className="col-span-2 lg:col-span-1">
           <HeroIntro
             eyebrow="Nº 01 / A field guide · Bay Area"
             headline="Build the web in the Bay."
@@ -55,11 +55,11 @@ async function Hero() {
       </div>
       {/* grid-cols-1 is minmax(0, 1fr): keeps the column at screen width on mobile so a long
           Next up title truncates instead of widening the column off-screen. */}
-      <div className="grid grid-cols-1 gap-rule md:min-h-[21.625rem] md:grid-cols-[358fr_478fr_240fr_358fr]">
-        <div className="hidden md:block">
+      <div className="grid grid-cols-1 gap-rule lg:min-h-[21.625rem] lg:grid-cols-[358fr_478fr_240fr_358fr]">
+        <div className="hidden lg:block">
           <HeroMedia label="Pattern 02 · placeholder" variant="accent" />
         </div>
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <HeroMedia label="Image 02 · landscape" note="Field note Nº 1" />
         </div>
         {nextUp?.startDate ? (
@@ -79,7 +79,7 @@ async function Hero() {
             linkText="Browse the guide"
           />
         )}
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <HeroIndex rows={homeIndexRows(sections, counts)} />
         </div>
       </div>
@@ -99,7 +99,7 @@ async function ComingUp() {
   if (upcoming.length === 0) return null;
 
   return (
-    <section className="mx-auto flex max-w-[64rem] flex-col gap-xxsmall p-small md:p-large">
+    <section className="mx-auto flex max-w-[64rem] flex-col gap-xxsmall p-small lg:p-large">
       <SectionHeader title="Coming up" />
       <div className="flex flex-col [&>*+*]:-mt-xxxtiny">
         {upcoming.map((event, index) =>

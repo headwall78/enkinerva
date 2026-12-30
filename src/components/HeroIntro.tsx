@@ -6,7 +6,7 @@ import { Button } from "./Button";
  * Figma: Hero cell, Cell=Intro. Webflow: Hero > Hero intro (`hero-intro_component`).
  *
  * Mobile: buttons stack full width and the secondary action becomes a text link.
- * Desktop (md and up): fills its grid cell; text at the top, actions at the bottom.
+ * Desktop (lg and up): fills its grid cell; text at the top, actions at the bottom.
  */
 export type HeroIntroProps = {
   eyebrow: ReactNode;
@@ -29,26 +29,26 @@ export function HeroIntro({
   secondaryHref,
 }: HeroIntroProps) {
   return (
-    <div className="flex flex-col justify-between gap-large bg-background-primary px-xxsmall pt-small pb-xxsmall md:h-full md:gap-xxsmall md:p-large">
+    <div className="flex flex-col justify-between gap-large bg-background-primary px-xxsmall pt-small pb-xxsmall lg:h-full lg:gap-xxsmall lg:p-large">
       <div className="flex flex-col gap-xxsmall">
         <p className="font-heading text-label uppercase text-accent-primary">
           {eyebrow}
         </p>
         <h1 className="m-none font-heading text-h1">{headline}</h1>
-        <p className="font-body text-small text-text-secondary md:max-w-(--_sizes---max-width--medium) md:text-large">
+        <p className="font-body text-small text-text-secondary lg:max-w-(--_sizes---max-width--medium) lg:text-large">
           {intro}
         </p>
       </div>
-      <div className="flex flex-col items-stretch gap-tiny md:flex-row md:items-center md:gap-xxsmall">
+      <div className="flex flex-col items-stretch gap-tiny lg:flex-row lg:items-center lg:gap-xxsmall">
         <Button text={primaryText} href={primaryHref} />
         {secondaryHref && (
           <>
-            <div className="hidden md:flex">
+            <div className="hidden lg:flex">
               <Button text={secondaryText} href={secondaryHref} variant="secondary" />
             </div>
             <a
               href={secondaryHref}
-              className="font-heading text-label uppercase text-link-primary md:hidden"
+              className="font-heading text-label uppercase text-link-primary lg:hidden"
             >
               {secondaryText} →
             </a>

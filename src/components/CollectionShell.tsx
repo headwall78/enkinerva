@@ -14,7 +14,7 @@ import { Rail } from "./Rail";
  * window, so at its end the rail and list move up with it and the footer appears. The row is at
  * least one window tall, so the footer always starts below the fold.
  *
- * Below md the rail and list column are hidden; each collection's mobile list is its own page.
+ * Below lg the rail and list column are hidden; each collection's mobile list is its own page.
  * Navigation comes in as props, so the shell has no app-specific imports.
  */
 export type CollectionShellProps = {
@@ -34,11 +34,11 @@ export type CollectionShellProps = {
 
 export function CollectionShell({ sections, utilities, selected, listLabel, list, children }: CollectionShellProps) {
   return (
-    <div className="flex md:min-h-(--shell-pane-height)">
+    <div className="flex lg:min-h-(--shell-pane-height)">
       <Rail sections={sections} utilities={utilities} selected={selected} />
       <aside
         aria-label={listLabel}
-        className="hidden w-(--_sizes---shell--list-width) shrink-0 border-r-default border-border-primary md:block"
+        className="hidden w-(--_sizes---shell--list-width) shrink-0 border-r-default border-border-primary lg:block"
       >
         <div className="sticky top-(--_sizes---shell--top-bar-height) max-h-(--shell-pane-height) overflow-y-auto overscroll-contain">
           {list}

@@ -57,7 +57,8 @@ export function Fact({ label, value, tone = "default" }: FactProps) {
 }
 
 /**
- * Facts grid: eight Facts, 4 columns on desktop, 2 on mobile.
+ * Facts grid: eight Facts, 4 columns on desktop, 2 on mobile. The count follows the grid's own
+ * width (a container query), not the window's, because the rail and list take 518px of it.
  * Figma: Components (cauliflower) > Facts grid (10326:6986).
  *
  * Figma overlaps the cells by -2px so neighbouring borders merge; here the cells sit on a
@@ -66,8 +67,10 @@ export function Fact({ label, value, tone = "default" }: FactProps) {
  */
 export function FactsGrid({ children }: { children: ReactNode }) {
   return (
-    <dl className="grid grid-cols-2 gap-rule border-default border-border-primary bg-border-primary md:grid-cols-4">
-      {children}
-    </dl>
+    <div className="@container">
+      <dl className="grid grid-cols-2 gap-rule border-default border-border-primary bg-border-primary @xl:grid-cols-4">
+        {children}
+      </dl>
+    </div>
   );
 }

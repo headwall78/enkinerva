@@ -3,7 +3,7 @@ import type { NavItem } from "./NavItem";
 import { Icon } from "./Icon";
 
 /**
- * Mobile header: fixed to the top of the screen below md.
+ * Mobile header: fixed to the top of the screen below lg.
  * Figma: Components (cauliflower) > Mobile header (10326:6862).
  *
  * - default: logo and the Search and About icon buttons, over the line pattern.
@@ -17,7 +17,7 @@ type DetailProps = { variant: "detail"; backLabel: string; backHref: string; pat
 export type MobileHeaderProps = DefaultProps | DetailProps;
 
 const shell =
-  "sticky top-0 z-10 flex items-center justify-between gap-xtiny border-b-default border-border-primary bg-background-primary px-xxsmall py-xtiny md:hidden";
+  "sticky top-0 z-10 flex items-center justify-between gap-xtiny border-b-default border-border-primary bg-background-primary px-xxsmall py-xtiny lg:hidden";
 
 export function MobileHeader(props: MobileHeaderProps) {
   if (props.variant === "detail") {

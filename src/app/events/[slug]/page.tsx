@@ -70,7 +70,7 @@ export default function EventPage({ params }: PageProps<"/events/[slug]">) {
 }
 
 // The page's main column. The mobile header sits above it, full width.
-const mainClasses = "mx-auto flex max-w-(--_sizes---max-width--xlarge) flex-col gap-medium p-large";
+const mainClasses = "@container mx-auto flex max-w-(--_sizes---max-width--xlarge) flex-col gap-medium p-large";
 
 // Same shape as the page (header, then the Facts grid) so nothing jumps when it arrives.
 // Eight empty Facts: the hairline tiles double as the loading state.
@@ -137,8 +137,8 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
         {/* Get tickets is the page's one Primary action (decision 0004), shown only when there
             is a ticket link. Add to calendar is always there and stays Secondary even on its own:
             Primary is kept for the ticket action. Full width and stacked on mobile (flex-col
-            stretches the buttons), side by side from md. */}
-        <div className="flex flex-col gap-xxsmall md:flex-row">
+            stretches the buttons), side by side once the column is wide enough. */}
+        <div className="flex flex-col gap-xxsmall @xl:flex-row">
           {event.ticketUrl && <Button text="Get tickets" href={event.ticketUrl} />}
           <Button
             text="Add to calendar"
@@ -174,7 +174,7 @@ async function EventDetail({ params }: Pick<PageProps<"/events/[slug]">, "params
         {(event.venueName || organizer || topics.length > 0) && (
           <section className="flex flex-col gap-small border-t-default border-border-primary pt-small">
             <SectionHeader title="Where and who" />
-            <div className="grid grid-cols-1 gap-small md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-small @xl:grid-cols-3">
               {event.venueName && (
                 <Card
                   eyebrow="Venue / Place"
