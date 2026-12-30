@@ -103,7 +103,6 @@
   /* Webflow breakpoints: small = up to 767px, medium = up to 991px. Mobile-first here.
      The desktop layout starts at lg: at md the rail and list would leave the page about 154px. */
   --breakpoint-*: initial;
-  --breakpoint-lg: 48rem;
   --breakpoint-lg: 62rem;
 }
 
@@ -187,6 +186,16 @@
 }
 @utility border-divider {
   border-width: var(--_sizes---border-width--divider);
+}
+/* Keyboard focus on buttons, checkboxes and chips. Text fields use a green border instead. */
+@utility focus-ring {
+  outline: var(--_sizes---focus--width) solid var(--_theme---system--focus-state);
+  outline-offset: var(--_sizes---focus--offset);
+}
+/* Form controls: when an error link jumps to one, leave room above it for its label and, on
+   phones, the header that sticks to the top. */
+@utility scroll-mt-field {
+  scroll-margin-top: calc(var(--shell-mobile-header-height) + var(--_layout---spacing--xlarge));
 }
 /* Hero grid: cells sit on a Border/primary backing and the 2px gaps draw the rules */
 @utility gap-rule {

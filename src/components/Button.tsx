@@ -23,13 +23,14 @@ const variantClasses = {
     "bg-button-secondary-background border-button-secondary-text text-button-secondary-text hover:bg-button-secondary-background-hover",
 } as const;
 
+/** Shared with SubmitButton, so a button that sends a form looks the same as one that's a link. */
+export function buttonClasses(variant: keyof typeof variantClasses): string {
+  return `inline-flex items-center justify-center border-divider px-small py-tiny font-body text-regular no-underline focus-visible:focus-ring ${variantClasses[variant]}`;
+}
+
 export function Button({ text, href, variant = "primary" }: ButtonProps) {
   return (
-    <a
-      href={href}
-      {...externalLinkProps(href)}
-      className={`inline-flex items-center justify-center border-divider px-small py-tiny font-body text-regular no-underline ${variantClasses[variant]}`}
-    >
+    <a href={href} {...externalLinkProps(href)} className={buttonClasses(variant)}>
       {text}
       <NewTabNote href={href} />
     </a>
