@@ -1,5 +1,5 @@
 import ICAL from "ical.js";
-import { SITE_TIME_ZONE } from "../sanity/format.ts";
+import { bayAreaMidnight, bayAreaToUtc, nextDay } from "./bay-time.ts";
 
 /**
  * The next meetup in a group's public calendar (.ics) feed.
@@ -135,43 +135,4 @@ function instant(time: ICAL.Time): number {
 function calendarDay(time: ICAL.Time) {
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${time.year}-${pad(time.month)}-${pad(time.day)}`;
-}
-
-function nextDay(day: string) {
-  const [y, m, d] = day.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
-}
-
-function bayAreaMidnight(day: string) {
-  const [y, m, d] = day.split("-").map(Number);
-  return bayAreaToUtc(y, m, d, 0, 0, 0);
-}
-
-/** Wall-clock time in San Francisco to UTC milliseconds, across daylight saving changes. */
-function bayAreaToUtc(year: number, month: number, day: number, hour: number, minute: number, second: number) {
-  const wall = Date.UTC(year, month - 1, day, hour, minute, second);
-  // Two passes: the offset at the guessed instant can differ near a daylight saving change.
-  let utc = wall - offsetAt(wall);
-  utc = wall - offsetAt(utc);
-  return utc;
-}
-
-const zoneParts = new Intl.DateTimeFormat("en-US", {
-  timeZone: SITE_TIME_ZONE,
-  hourCycle: "h23",
-  year: "numeric",
-  month: "numeric",
-  day: "numeric",
-  hour: "numeric",
-  minute: "numeric",
-  second: "numeric",
-});
-
-/** San Francisco's offset from UTC at an instant, in milliseconds (negative: behind UTC). */
-function offsetAt(utcMs: number) {
-  const parts = Object.fromEntries(
-    zoneParts.formatToParts(new Date(utcMs)).map((part) => [part.type, Number(part.value)]),
-  );
-  const asIfUtc = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
-  return asIfUtc - Math.floor(utcMs / 1000) * 1000;
 }

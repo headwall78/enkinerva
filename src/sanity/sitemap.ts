@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { upcomingParams } from "@/lib/bay-time";
 import { sanityFetch } from "./live";
 import { SITEMAP_QUERY } from "./queries";
 
@@ -12,7 +13,7 @@ export async function getSitemapContent() {
 
   const { data } = await sanityFetch({
     query: SITEMAP_QUERY,
-    params: { now: new Date().toISOString() },
+    params: upcomingParams(new Date()),
     perspective: "published",
     stega: false,
   });

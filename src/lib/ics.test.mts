@@ -31,6 +31,13 @@ test("no end date: no DTEND, so calendars show it at its start time", () => {
   assert.ok(!out.some((line) => line.startsWith("DTEND")));
 });
 
+test("time not announced: whole days, so calendars don't show a made-up time", () => {
+  const out = lines(eventToIcs({ ...base, allDay: { start: "2027-05-25", end: "2027-05-27" } }));
+  assert.ok(out.includes("DTSTART;VALUE=DATE:20270525"));
+  assert.ok(out.includes("DTEND;VALUE=DATE:20270528"), "DTEND is the day after the last day");
+  assert.ok(!out.some((line) => /^DT(START|END):/.test(line)));
+});
+
 test("text is escaped and empty fields are left out", () => {
   const out = lines(
     eventToIcs({

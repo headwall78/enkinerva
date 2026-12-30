@@ -9,26 +9,34 @@ import { defineQuery } from "next-sanity";
 // (HOME_QUERY -> HOME_QUERY_RESULT in sanity.types.ts).
 
 /**
+ * The filter for events that aren't over. `$now` and `$today` come from upcomingParams
+ * (src/lib/bay-time.ts). When the time isn't announced, the one typed in the Studio means
+ * nothing, so the event stays until its last day is over in San Francisco.
+ */
+const EVENT_NOT_OVER = `coalesce(endDate, startDate) >= select(timeNotAnnounced == true => $today, $now)`;
+
+/**
  * Home page: every event that hasn't ended, soonest first, plus the Index counts.
  * An event without an end date counts as ended once it starts. `counts` keys are the section ids
  * in src/lib/nav.ts, and each count uses the same filter as that section's list, so the number
  * always matches the page it links to.
  */
 export const HOME_QUERY = defineQuery(`{
-  "events": *[_type == "event" && defined(slug.current) && coalesce(endDate, startDate) >= $now]
+  "events": *[_type == "event" && defined(slug.current) && ${EVENT_NOT_OVER}]
     | order(startDate asc) {
       _id,
       name,
       "slug": slug.current,
       startDate,
       endDate,
+      timeNotAnnounced,
       "venueName": coalesce(venue->name, venueText),
       area,
       cost,
       kind
     },
   "counts": {
-    "events": count(*[_type == "event" && defined(slug.current) && coalesce(endDate, startDate) >= $now]),
+    "events": count(*[_type == "event" && defined(slug.current) && ${EVENT_NOT_OVER}]),
     "groups": count(*[_type == "group" && defined(slug.current)]),
     "places": count(*[_type == "place" && defined(slug.current)]),
     "companies": count(*[_type == "company" && defined(slug.current)]),
@@ -41,7 +49,7 @@ export const HOME_QUERY = defineQuery(`{
  * soonest first. Summary is fetched for the list's search, which matches name and summary.
  */
 export const EVENTS_LIST_QUERY = defineQuery(`
-  *[_type == "event" && defined(slug.current) && coalesce(endDate, startDate) >= $now]
+  *[_type == "event" && defined(slug.current) && ${EVENT_NOT_OVER}]
     | order(startDate asc) {
       _id,
       name,
@@ -78,6 +86,7 @@ export const EVENT_DETAIL_QUERY = defineQuery(`
     kind,
     startDate,
     endDate,
+    timeNotAnnounced,
     "venueName": coalesce(venue->name, venueText),
     area,
     cost,
@@ -96,7 +105,7 @@ export const EVENT_DETAIL_QUERY = defineQuery(`
     "organizer": organizer->{ _type, name, "slug": slug.current, frequency, calendarFeedUrl, whyListed },
     "related": *[
       _type == "event" && _id != ^._id && defined(slug.current)
-      && coalesce(endDate, startDate) >= $now
+      && ${EVENT_NOT_OVER}
     ] | order(count((topics[]._ref)[@ in ^.^.topics[]._ref]) desc, startDate asc) [0...3] {
       _id,
       name,
@@ -168,7 +177,7 @@ export const GROUP_DETAIL_QUERY = defineQuery(`
     "topics": topics[]->{ _id, name, "slug": slug.current },
     "upcoming": *[
       _type == "event" && organizer._ref == ^._id && defined(slug.current)
-      && coalesce(endDate, startDate) >= $now
+      && ${EVENT_NOT_OVER}
     ] | order(startDate asc) [0] { _id, name, "slug": slug.current, startDate, endDate },
     "related": *[_type == "group" && _id != ^._id && defined(slug.current)]
       | order(count((topics[]._ref)[@ in ^.^.topics[]._ref]) desc, select(kind == ^.kind => 1, 0) desc, name asc)
@@ -231,7 +240,7 @@ export const PLACE_DETAIL_QUERY = defineQuery(`
     "topics": topics[]->{ _id, name, "slug": slug.current },
     "events": *[
       _type == "event" && venue._ref == ^._id && defined(slug.current)
-      && coalesce(endDate, startDate) >= $now
+      && ${EVENT_NOT_OVER}
     ] | order(startDate asc) [0...3] { _id, name, "slug": slug.current, startDate, endDate },
     "groups": *[_type == "group" && usualPlace._ref == ^._id && defined(slug.current)]
       | order(name asc) [0...3] { _id, name, "slug": slug.current, frequency, calendarFeedUrl },
@@ -296,7 +305,7 @@ export const COMPANY_DETAIL_QUERY = defineQuery(`
     "topics": topics[]->{ _id, name, "slug": slug.current },
     "events": *[
       _type == "event" && organizer._ref == ^._id && defined(slug.current)
-      && coalesce(endDate, startDate) >= $now
+      && ${EVENT_NOT_OVER}
     ] | order(startDate asc) [0...3] {
       _id, name, "slug": slug.current, startDate, endDate, "venueName": coalesce(venue->name, venueText)
     },
@@ -413,7 +422,7 @@ export const TOPICS_QUERY = defineQuery(`
 export const SITEMAP_QUERY = defineQuery(`{
   "entries": *[
     _type in ["event", "group", "place", "company", "resource"] && defined(slug.current)
-    && (_type != "event" || coalesce(endDate, startDate) >= $now)
+    && (_type != "event" || ${EVENT_NOT_OVER})
   ] | order(_type asc, slug.current asc) {
     _type,
     "slug": slug.current,

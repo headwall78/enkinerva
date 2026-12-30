@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { upcomingParams } from "@/lib/bay-time";
 import { nextMeetup, type Meetup } from "@/lib/next-meetup";
 import { sanityFetch } from "./live";
 import { GROUP_DETAIL_QUERY, GROUP_SLUGS_QUERY, GROUPS_LIST_QUERY } from "./queries";
@@ -64,7 +65,7 @@ export async function getGroup(slug: string) {
 
   const { data } = await sanityFetch({
     query: GROUP_DETAIL_QUERY,
-    params: { slug, now: new Date().toISOString() },
+    params: { slug, ...upcomingParams(new Date()) },
     perspective: "published",
     stega: false,
   });

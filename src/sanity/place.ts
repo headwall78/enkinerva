@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { upcomingParams } from "@/lib/bay-time";
 import { sanityFetch } from "./live";
 import { PLACE_DETAIL_QUERY, PLACE_SLUGS_QUERY, PLACES_LIST_QUERY } from "./queries";
 import type { PLACES_LIST_QUERY_RESULT } from "./sanity.types";
@@ -32,7 +33,7 @@ export async function getPlace(slug: string) {
 
   const { data } = await sanityFetch({
     query: PLACE_DETAIL_QUERY,
-    params: { slug, now: new Date().toISOString() },
+    params: { slug, ...upcomingParams(new Date()) },
     perspective: "published",
     stega: false,
   });

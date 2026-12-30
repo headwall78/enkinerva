@@ -18,6 +18,7 @@ import {
   dateRange,
   dateSpan,
   dayOfMonth,
+  eventTime,
   directionsUrl,
   formatLabel,
   frequencyLabel,
@@ -444,4 +445,12 @@ test("calendarMonth: the month of a date field, which must not slip to the day b
   assert.equal(calendarMonth("2026-12-01"), "Dec 2026");
   assert.equal(calendarMonth("2027-01-31"), "Jan 2027");
   assert.equal(calendarMonth(null), undefined);
+});
+
+test("eventTime: the start time, or nothing when it hasn't been announced", () => {
+  const startDate = "2027-02-18T02:00:00.000Z";
+  assert.equal(eventTime({ startDate, timeNotAnnounced: null }), "6:00 pm");
+  assert.equal(eventTime({ startDate, timeNotAnnounced: false }), "6:00 pm");
+  assert.equal(eventTime({ startDate, timeNotAnnounced: true }), undefined);
+  assert.equal(eventTime({ startDate: null, timeNotAnnounced: null }), undefined);
 });

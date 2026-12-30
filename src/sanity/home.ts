@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { upcomingParams } from "@/lib/bay-time";
 import { countStartingWithin } from "./format";
 import { sanityFetch } from "./live";
 import { HOME_QUERY } from "./queries";
@@ -17,7 +18,7 @@ export async function getHome() {
   const now = new Date();
   const { data } = await sanityFetch({
     query: HOME_QUERY,
-    params: { now: now.toISOString() },
+    params: upcomingParams(now),
     perspective: "published",
     stega: false,
   });

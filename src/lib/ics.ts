@@ -1,6 +1,8 @@
 // Builds an iCalendar (.ics) file for one event (RFC 5545), the format Apple Calendar, Google
-// Calendar and Outlook all import. Plain TypeScript with no imports, so `node --test` runs
-// ics.test.mts directly and the function can move to a Webflow code component unchanged.
+// Calendar and Outlook all import. Plain TypeScript, so `node --test` runs ics.test.mts
+// directly.
+
+import { nextDay } from "./bay-time.ts";
 
 export type IcsEvent = {
   /** Stable and globally unique: calendars use it to update rather than duplicate the event */
@@ -10,6 +12,8 @@ export type IcsEvent = {
   start: string;
   /** Omitted: the event has a start time only (RFC 5545 allows a DTSTART-only event) */
   end?: string | null;
+  /** Bay Area calendar days ("2027-05-25"), when the time isn't announced. Replaces start and end. */
+  allDay?: { start: string; end: string };
   location?: string | null;
   description?: string | null;
   url?: string | null;
@@ -56,6 +60,18 @@ function fold(line: string): string {
   return parts.join("\r\n ");
 }
 
+/** All-day events end on the day after their last day (RFC 5545: DTEND is not included). */
+function dates({ start, end, allDay }: IcsEvent): Array<string | null> {
+  if (allDay) {
+    const compact = (day: string) => day.replaceAll("-", "");
+    return [
+      `DTSTART;VALUE=DATE:${compact(allDay.start)}`,
+      `DTEND;VALUE=DATE:${compact(nextDay(allDay.end))}`,
+    ];
+  }
+  return [`DTSTART:${utc(new Date(start))}`, end ? `DTEND:${utc(new Date(end))}` : null];
+}
+
 export function eventToIcs(event: IcsEvent): string {
   const lines = [
     "BEGIN:VCALENDAR",
@@ -66,8 +82,7 @@ export function eventToIcs(event: IcsEvent): string {
     "BEGIN:VEVENT",
     `UID:${event.uid}`,
     `DTSTAMP:${utc(event.stamp)}`,
-    `DTSTART:${utc(new Date(event.start))}`,
-    event.end ? `DTEND:${utc(new Date(event.end))}` : null,
+    ...dates(event),
     `SUMMARY:${escapeText(event.title)}`,
     event.location ? `LOCATION:${escapeText(event.location)}` : null,
     event.description ? `DESCRIPTION:${escapeText(event.description)}` : null,

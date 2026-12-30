@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { upcomingParams } from "@/lib/bay-time";
 import { sanityFetch } from "./live";
 import { COMPANIES_LIST_QUERY, COMPANY_DETAIL_QUERY, COMPANY_SLUGS_QUERY } from "./queries";
 import type { COMPANIES_LIST_QUERY_RESULT } from "./sanity.types";
@@ -32,7 +33,7 @@ export async function getCompany(slug: string) {
 
   const { data } = await sanityFetch({
     query: COMPANY_DETAIL_QUERY,
-    params: { slug, now: new Date().toISOString() },
+    params: { slug, ...upcomingParams(new Date()) },
     perspective: "published",
     stega: false,
   });

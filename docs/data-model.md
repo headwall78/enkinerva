@@ -47,6 +47,7 @@ One-off events, announced well in advance (conferences, design weeks, single eve
 | `angle` | Option: Design-leaning, Build-leaning, Both | `string` list | See `docs/scope.md`. Filterable. |
 | `startDate` | Date (with time) | `datetime` | Lists sort by this |
 | `endDate` | Date (with time) | `datetime` | Optional; multi-day events. Used to hide the event once it is over. |
+| `timeNotAnnounced` | – | `boolean` | Added 2026-12-30, for events that publish their dates before their times. When on, the site shows only the dates, the calendar file is all-day, and the event stays listed until its last day is over in San Francisco |
 | `cost` | Option: Free, Paid, Mixed | `string` list | The Cost fact shows only the option for now (Roy, 2026-12-06). A plain-text price line ("$350 · students $90") is parked for later. |
 | `format` | Option: In person, Online, Hybrid | `string` list | |
 | `ticketUrl` | Link | `url` | Registration or tickets |

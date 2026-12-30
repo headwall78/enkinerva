@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { bayDate } from "@/lib/bay-time";
 import { eventToIcs } from "@/lib/ics";
 import { siteUrl } from "@/lib/site";
 import { getEvent, getEventSlugs } from "@/sanity/event";
@@ -28,6 +29,9 @@ async function getCalendarFile(slug: Promise<string>) {
     title: event.name,
     start: event.startDate,
     end: event.endDate,
+    allDay: event.timeNotAnnounced
+      ? { start: bayDate(event.startDate), end: bayDate(event.endDate ?? event.startDate) }
+      : undefined,
     // A linked Place gives a street address, which calendar apps can map; commas, not the
     // site's " · ", because that's how apps parse an address. Otherwise name plus area.
     location: event.venue?.address

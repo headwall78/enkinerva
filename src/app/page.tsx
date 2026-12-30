@@ -15,10 +15,10 @@ import {
   areaLabel,
   costLabel,
   dayOfMonth,
+  eventTime,
   joinMeta,
   monthShort,
   shortDate,
-  timeOfDay,
 } from "@/sanity/format";
 import { guideEntries, highlights } from "@/lib/highlights";
 import { homeIndexRows } from "@/lib/home-index";
@@ -167,7 +167,7 @@ async function InsideTheGuide() {
                   key={event._id}
                   name={event.name}
                   meta={joinMeta(
-                    timeOfDay(event.startDate),
+                    eventTime(event),
                     event.venueName ?? areaLabel(event.area),
                     costLabel(event.cost),
                   )}

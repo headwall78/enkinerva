@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { upcomingParams } from "@/lib/bay-time";
 import { sanityFetch } from "./live";
 import { EVENT_DETAIL_QUERY, EVENT_SLUGS_QUERY, EVENTS_LIST_QUERY } from "./queries";
 
@@ -14,7 +15,7 @@ export async function getEvent(slug: string) {
 
   const { data } = await sanityFetch({
     query: EVENT_DETAIL_QUERY,
-    params: { slug, now: new Date().toISOString() },
+    params: { slug, ...upcomingParams(new Date()) },
     perspective: "published",
     stega: false,
   });
@@ -46,12 +47,12 @@ export async function getEventsList() {
 
   // Returned with the events: "This week" is counted from the moment the list was fetched,
   // and a component outside the cache can't read the clock during prerendering.
-  const now = new Date().toISOString();
+  const params = upcomingParams(new Date());
   const { data } = await sanityFetch({
     query: EVENTS_LIST_QUERY,
-    params: { now },
+    params,
     perspective: "published",
     stega: false,
   });
-  return { events: data, now };
+  return { events: data, now: params.now };
 }

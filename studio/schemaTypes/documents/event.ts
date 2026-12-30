@@ -52,6 +52,16 @@ export const event = defineType({
     }),
 
     defineField({
+      name: 'timeNotAnnounced',
+      title: 'Time not announced',
+      type: 'boolean',
+      group: 'content',
+      description:
+        'Switch on when only the dates are known. Pick any time above: the site shows just the dates, and lists the event until its last day is over. Switch off once you enter the real time.',
+      initialValue: false,
+    }),
+
+    defineField({
       name: 'venue',
       type: 'reference',
       group: 'content',

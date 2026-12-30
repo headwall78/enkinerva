@@ -121,6 +121,11 @@ export function timeOfDay(iso: string): string {
   return part(new Date(iso), { hour: "numeric", minute: "2-digit" }).toLowerCase();
 }
 
+/** "6:30 pm" for an event, or nothing when its time hasn't been announced: Box row meta */
+export function eventTime(event: { startDate: string | null; timeNotAnnounced: boolean | null }) {
+  return event.startDate && !event.timeNotAnnounced ? timeOfDay(event.startDate) : undefined;
+}
+
 /** "2026-12": the Bay Area calendar month a moment falls in */
 export function monthKey(date: Date): string {
   const year = part(date, { year: "numeric" });
