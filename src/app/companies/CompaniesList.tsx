@@ -5,11 +5,11 @@ import { CollectionListHeader } from "@/components/CollectionListHeader";
 import { ListRow } from "@/components/ListRow";
 import { NoMatches } from "@/components/NoMatches";
 import { Tag } from "@/components/Tag";
+import { matches, searchWords, companyText } from "@/lib/search";
 import {
   companyKindLabel,
   companyKindShort,
   companyKindValues,
-  companyMatches,
   companyNumbers,
   joinMeta,
   locationLine,
@@ -49,9 +49,9 @@ export function CompaniesList({ companies, variant, selectedSlug }: CompaniesLis
     [companies],
   );
 
-  const needle = query.trim().toLowerCase();
+  const words = searchWords(query);
   const shown = ordered.filter(
-    (company) => (isColumn || !kind || company.kind === kind) && companyMatches(company, needle),
+    (company) => (isColumn || !kind || company.kind === kind) && matches(companyText(company), words),
   );
 
   return (
@@ -94,8 +94,8 @@ export function CompaniesList({ companies, variant, selectedSlug }: CompaniesLis
 
       {companies.length > 0 && shown.length === 0 && (
         <NoMatches
-          heading={`Nothing matches${needle ? ` “${query.trim()}”` : " that kind"}.`}
-          hint="Search looks at company names, summaries, why they're listed, neighborhoods and site stacks."
+          heading={`Nothing matches${words.length ? ` “${query.trim()}”` : " that kind"}.`}
+          hint="Search looks at company names, summaries, why they're listed, kinds, locations, topics and site stacks."
           onClear={() => {
             setQuery("");
             setKind(null);

@@ -6,12 +6,12 @@ import { GroupHeading } from "@/components/GroupHeading";
 import { ListRow } from "@/components/ListRow";
 import { NoMatches } from "@/components/NoMatches";
 import { Tag } from "@/components/Tag";
+import { matches, searchWords, resourceText } from "@/lib/search";
 import {
   groupResources,
   joinMeta,
   resourceHeadingFor,
   resourceKindShort,
-  resourceMatches,
   resourceNumbers,
   resourcePricingLabel,
 } from "@/sanity/format";
@@ -45,11 +45,11 @@ export function ResourcesList({ resources, variant, selectedSlug }: ResourcesLis
   // Headings that have at least one resource: one chip each on mobile.
   const headings = useMemo(() => groupResources(resources), [resources]);
 
-  const needle = query.trim().toLowerCase();
+  const words = searchWords(query);
   const groups = groupResources(
     resources.filter(
       (resource) =>
-        (isColumn || !heading || resourceHeadingFor(resource.kind) === heading) && resourceMatches(resource, needle),
+        (isColumn || !heading || resourceHeadingFor(resource.kind) === heading) && matches(resourceText(resource), words),
     ),
   );
 
@@ -104,7 +104,7 @@ export function ResourcesList({ resources, variant, selectedSlug }: ResourcesLis
 
       {resources.length > 0 && groups.length === 0 && (
         <NoMatches
-          heading={`Nothing matches${needle ? ` “${query.trim()}”` : " that kind"}.`}
+          heading={`Nothing matches${words.length ? ` “${query.trim()}”` : " that kind"}.`}
           hint="Search looks at names, summaries, authors, kinds, topics and what each one works with."
           onClear={() => {
             setQuery("");

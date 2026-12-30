@@ -505,25 +505,6 @@ export function companyNumbers<T extends Named>(companies: T[]): Map<string, str
   return runningNumbers(ordered);
 }
 
-type Searchable = {
-  name: string | null;
-  summary: string | null;
-  whyListed: string | null;
-  neighborhood: string | null;
-  stack: Array<string | null> | null;
-};
-
-/**
- * Whether a company matches the list search: name, summary, why it's listed, neighborhood or any
- * site stack tool ("webflow" finds every Webflow company). `needle` is already lower case.
- */
-export function companyMatches(company: Searchable, needle: string): boolean {
-  if (!needle) return true;
-  return [company.name, company.summary, company.whyListed, company.neighborhood, ...(company.stack ?? [])].some(
-    (text) => text?.toLowerCase().includes(needle),
-  );
-}
-
 // The five public signals, sizes and work styles (studio/schemaTypes/documents/company.ts).
 const companySignals: Record<string, string> = {
   hires: "Hires for these roles",
@@ -648,31 +629,4 @@ export function groupResources<T extends Resourced>(resources: T[]): ListGroup<T
 /** The running number in each resource's Date box, down the whole list, as placeNumbers. */
 export function resourceNumbers<T extends Resourced>(resources: T[]): Map<string, string> {
   return runningNumbers(groupResources(resources).flatMap((group) => group.items));
-}
-
-type SearchableResource = {
-  name: string | null;
-  summary: string | null;
-  detail: string | null;
-  author: string | null;
-  kind: string | null;
-  topics: Array<string | null> | null;
-  worksWith: Array<string | null> | null;
-};
-
-/**
- * Whether a resource matches the list search: name, summary, detail, author, kind ("newsletter"),
- * any topic or anything it works with. `needle` is already lower case.
- */
-export function resourceMatches(resource: SearchableResource, needle: string): boolean {
-  if (!needle) return true;
-  return [
-    resource.name,
-    resource.summary,
-    resource.detail,
-    resource.author,
-    resourceKindLabel(resource.kind),
-    ...(resource.topics ?? []),
-    ...(resource.worksWith ?? []),
-  ].some((text) => text?.toLowerCase().includes(needle));
 }

@@ -52,7 +52,8 @@ export const EVENTS_LIST_QUERY = defineQuery(`
       "venueName": coalesce(venue->name, venueText),
       area,
       angle,
-      cost
+      cost,
+      "topics": topics[]->name
     }
 `);
 
@@ -127,7 +128,8 @@ export const GROUPS_LIST_QUERY = defineQuery(`
     area,
     angle,
     cost,
-    calendarFeedUrl
+    calendarFeedUrl,
+    "topics": topics[]->name
   }
 `);
 
@@ -186,7 +188,8 @@ export const PLACES_LIST_QUERY = defineQuery(`
     address,
     area,
     cost,
-    featured
+    featured,
+    "topics": topics[]->name
   }
 `);
 
@@ -249,7 +252,8 @@ export const COMPANIES_LIST_QUERY = defineQuery(`
     kind,
     neighborhood,
     area,
-    "stack": siteStack[]->name
+    "stack": siteStack[]->name,
+    "topics": topics[]->name
   }
 `);
 

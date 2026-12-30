@@ -5,6 +5,7 @@ import { CollectionListHeader } from "@/components/CollectionListHeader";
 import { GroupHeading } from "@/components/GroupHeading";
 import { ListRow } from "@/components/ListRow";
 import { NoMatches } from "@/components/NoMatches";
+import { matches, searchWords, groupText } from "@/lib/search";
 import { angleLabel, areaLabel, frequencyLabel, groupByKind, joinMeta, meetupDate } from "@/sanity/format";
 import type { GroupListItem } from "@/sanity/group";
 
@@ -34,13 +35,8 @@ export function GroupsList({ groups, variant, selectedSlug }: GroupsListProps) {
   const isColumn = variant === "column";
   const gutter = isColumn ? "p-small" : "px-xxsmall pt-small pb-xxsmall";
 
-  const needle = query.trim().toLowerCase();
-  const shown = groups.filter(
-    (group) =>
-      !needle ||
-      group.name?.toLowerCase().includes(needle) ||
-      group.summary?.toLowerCase().includes(needle),
-  );
+  const words = searchWords(query);
+  const shown = groups.filter((group) => matches(groupText(group), words));
   const kinds = groupByKind(shown);
 
   const toggle = (key: string) =>
@@ -72,7 +68,7 @@ export function GroupsList({ groups, variant, selectedSlug }: GroupsListProps) {
       {groups.length > 0 && shown.length === 0 && (
         <NoMatches
           heading={`Nothing matches “${query.trim()}”.`}
-          hint="Search looks at group names and summaries."
+          hint="Search looks at group names, summaries, kinds, places and topics."
           onClear={() => setQuery("")}
           kind="group"
           gutter={gutter}

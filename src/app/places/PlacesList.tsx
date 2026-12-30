@@ -6,6 +6,7 @@ import { GroupHeading } from "@/components/GroupHeading";
 import { ListRow } from "@/components/ListRow";
 import { NoMatches } from "@/components/NoMatches";
 import { Tag } from "@/components/Tag";
+import { matches, searchWords, placeText } from "@/lib/search";
 import {
   areaLabel,
   groupByArea,
@@ -49,15 +50,9 @@ export function PlacesList({ places, variant, selectedSlug }: PlacesListProps) {
     [places],
   );
 
-  const needle = query.trim().toLowerCase();
+  const words = searchWords(query);
   const shown = places.filter(
-    (place) =>
-      (isColumn || !kind || place.kind === kind) &&
-      (!needle ||
-        place.name?.toLowerCase().includes(needle) ||
-        place.summary?.toLowerCase().includes(needle) ||
-        place.neighborhood?.toLowerCase().includes(needle) ||
-        place.address?.toLowerCase().includes(needle)),
+    (place) => (isColumn || !kind || place.kind === kind) && matches(placeText(place), words),
   );
   const areas = groupByArea(shown);
 
@@ -109,8 +104,8 @@ export function PlacesList({ places, variant, selectedSlug }: PlacesListProps) {
 
       {places.length > 0 && shown.length === 0 && (
         <NoMatches
-          heading={`Nothing matches${needle ? ` “${query.trim()}”` : " that kind"}.`}
-          hint="Search looks at place names, summaries, neighborhoods and addresses."
+          heading={`Nothing matches${words.length ? ` “${query.trim()}”` : " that kind"}.`}
+          hint="Search looks at place names, summaries, kinds, addresses, areas and topics."
           onClear={() => {
             setQuery("");
             setKind(null);

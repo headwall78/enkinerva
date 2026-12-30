@@ -7,6 +7,7 @@ import { LabelTab } from "@/components/LabelTab";
 import { ListRow } from "@/components/ListRow";
 import { NoMatches } from "@/components/NoMatches";
 import { Tag } from "@/components/Tag";
+import { matches, searchWords, eventText } from "@/lib/search";
 import {
   angleLabel,
   areaLabel,
@@ -56,14 +57,8 @@ export function EventsList({ events, now, variant, selectedSlug }: EventsListPro
     [events],
   );
 
-  const needle = query.trim().toLowerCase();
-  const shown = events.filter(
-    (event) =>
-      (!kind || event.kind === kind) &&
-      (!needle ||
-        event.name?.toLowerCase().includes(needle) ||
-        event.summary?.toLowerCase().includes(needle)),
-  );
+  const words = searchWords(query);
+  const shown = events.filter((event) => (!kind || event.kind === kind) && matches(eventText(event), words));
   const groups = isColumn ? groupByMonth(shown) : groupByWhen(shown, new Date(now));
 
   const toggle = (key: string) =>
@@ -114,8 +109,8 @@ export function EventsList({ events, now, variant, selectedSlug }: EventsListPro
 
       {events.length > 0 && shown.length === 0 && (
         <NoMatches
-          heading={`Nothing matches${needle ? ` “${query.trim()}”` : " that kind"}.`}
-          hint="Search looks at event names and summaries."
+          heading={`Nothing matches${words.length ? ` “${query.trim()}”` : " that kind"}.`}
+          hint="Search looks at event names, summaries, kinds, places and topics."
           onClear={() => {
             setQuery("");
             setKind(null);

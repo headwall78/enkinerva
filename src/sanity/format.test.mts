@@ -8,7 +8,6 @@ import {
   calendarMonth,
   companyKindLabel,
   companyKindShort,
-  companyMatches,
   companySignalLabel,
   companySignalsCount,
   companySizeLabel,
@@ -43,7 +42,6 @@ import {
   resourceHeadingFor,
   resourceKindLabel,
   resourceKindShort,
-  resourceMatches,
   resourceNumbers,
   resourcePricingLabel,
   shortDate,
@@ -336,20 +334,6 @@ test("companyNumbers: A–Z, ignoring case, two digits", () => {
   assert.deepEqual([...numbers], [["a", "01"], ["q", "02"], ["t", "03"]]);
 });
 
-test("companyMatches: name, summary, why listed, neighborhood and stack, any case", () => {
-  const arbor = company("a", "Arbor Labs", {
-    summary: "Planning software for parks",
-    whyListed: "Ships its component library in public",
-    neighborhood: "SoMa",
-    stack: ["Next.js", "Astro"],
-  });
-  for (const needle of ["arbor", "parks", "component library", "soma", "next.js", "astro"]) {
-    assert.equal(companyMatches(arbor, needle), true, needle);
-  }
-  assert.equal(companyMatches(arbor, "webflow"), false);
-  assert.equal(companyMatches(arbor, ""), true);
-});
-
 test("locationLine: neighborhood, area, either alone, or nothing", () => {
   assert.equal(locationLine("SoMa", "sf"), "SoMa, San Francisco");
   assert.equal(locationLine(null, "east-bay"), "East Bay");
@@ -438,21 +422,6 @@ test("resourceNumbers: counted down the whole grouped list", () => {
     resource("a", "Article", "article"),
   ]);
   assert.deepEqual([...numbers], [["a", "01"], ["t", "02"], ["c", "03"]]);
-});
-
-test("resourceMatches: name, summary, detail, author, kind, topics and works with, any case", () => {
-  const notes = resource("n", "Interface Notes", "newsletter", {
-    summary: "One detail a week",
-    detail: "Weekly email",
-    author: "Imogen",
-    topics: ["Prototyping"],
-    worksWith: ["Next.js"],
-  });
-  for (const needle of ["interface", "one detail", "email", "imogen", "newsletter", "prototyping", "next.js"]) {
-    assert.equal(resourceMatches(notes, needle), true, needle);
-  }
-  assert.equal(resourceMatches(notes, "webflow"), false);
-  assert.equal(resourceMatches(notes, ""), true);
 });
 
 test("calendarMonth: the month of a date field, which must not slip to the day before", () => {

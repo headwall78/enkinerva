@@ -644,7 +644,7 @@ export type HOME_QUERY_RESULT = {
 
 // Source: ../src/sanity/queries.ts
 // Variable: EVENTS_LIST_QUERY
-// Query: *[_type == "event" && defined(slug.current) && coalesce(endDate, startDate) >= $now]    | order(startDate asc) {      _id,      name,      "slug": slug.current,      summary,      kind,      startDate,      "venueName": coalesce(venue->name, venueText),      area,      angle,      cost    }
+// Query: *[_type == "event" && defined(slug.current) && coalesce(endDate, startDate) >= $now]    | order(startDate asc) {      _id,      name,      "slug": slug.current,      summary,      kind,      startDate,      "venueName": coalesce(venue->name, venueText),      area,      angle,      cost,      "topics": topics[]->name    }
 export type EVENTS_LIST_QUERY_RESULT = Array<{
   _id: string;
   name: string | null;
@@ -670,6 +670,7 @@ export type EVENTS_LIST_QUERY_RESULT = Array<{
     | null;
   angle: "both" | "build" | "design" | null;
   cost: "free" | "mixed" | "paid" | null;
+  topics: Array<string | null> | null;
 }>;
 
 // Source: ../src/sanity/queries.ts
@@ -811,7 +812,7 @@ export type SITE_LAST_CHECKED_QUERY_RESULT = string | null;
 
 // Source: ../src/sanity/queries.ts
 // Variable: GROUPS_LIST_QUERY
-// Query: *[_type == "group" && defined(slug.current)] | order(name asc) {    _id,    name,    "slug": slug.current,    summary,    kind,    frequency,    "usualPlaceName": coalesce(usualPlace->name, usualPlaceText),    area,    angle,    cost,    calendarFeedUrl  }
+// Query: *[_type == "group" && defined(slug.current)] | order(name asc) {    _id,    name,    "slug": slug.current,    summary,    kind,    frequency,    "usualPlaceName": coalesce(usualPlace->name, usualPlaceText),    area,    angle,    cost,    calendarFeedUrl,    "topics": topics[]->name  }
 export type GROUPS_LIST_QUERY_RESULT = Array<{
   _id: string;
   name: string | null;
@@ -845,6 +846,7 @@ export type GROUPS_LIST_QUERY_RESULT = Array<{
   angle: "both" | "build" | "design" | null;
   cost: "free" | "mixed" | "paid" | null;
   calendarFeedUrl: string | null;
+  topics: Array<string | null> | null;
 }>;
 
 // Source: ../src/sanity/queries.ts
@@ -975,7 +977,7 @@ export type GROUP_SLUGS_QUERY_RESULT = Array<string>;
 
 // Source: ../src/sanity/queries.ts
 // Variable: PLACES_LIST_QUERY
-// Query: *[_type == "place" && defined(slug.current)] | order(name asc) {    _id,    name,    "slug": slug.current,    summary,    kind,    neighborhood,    address,    area,    cost,    featured  }
+// Query: *[_type == "place" && defined(slug.current)] | order(name asc) {    _id,    name,    "slug": slug.current,    summary,    kind,    neighborhood,    address,    area,    cost,    featured,    "topics": topics[]->name  }
 export type PLACES_LIST_QUERY_RESULT = Array<{
   _id: string;
   name: string | null;
@@ -994,6 +996,7 @@ export type PLACES_LIST_QUERY_RESULT = Array<{
     | null;
   cost: "buy-something" | "day-pass" | "free" | "membership" | null;
   featured: boolean | null;
+  topics: Array<string | null> | null;
 }>;
 
 // Source: ../src/sanity/queries.ts
@@ -1106,7 +1109,7 @@ export type PLACE_DETAIL_QUERY_RESULT = {
 
 // Source: ../src/sanity/queries.ts
 // Variable: COMPANIES_LIST_QUERY
-// Query: *[_type == "company" && defined(slug.current)] | order(name asc) {    _id,    name,    "slug": slug.current,    summary,    whyListed,    kind,    neighborhood,    area,    "stack": siteStack[]->name  }
+// Query: *[_type == "company" && defined(slug.current)] | order(name asc) {    _id,    name,    "slug": slug.current,    summary,    whyListed,    kind,    neighborhood,    area,    "stack": siteStack[]->name,    "topics": topics[]->name  }
 export type COMPANIES_LIST_QUERY_RESULT = Array<{
   _id: string;
   name: string | null;
@@ -1124,6 +1127,7 @@ export type COMPANIES_LIST_QUERY_RESULT = Array<{
     | "south-bay"
     | null;
   stack: Array<string | null> | null;
+  topics: Array<string | null> | null;
 }>;
 
 // Source: ../src/sanity/queries.ts
@@ -1354,17 +1358,17 @@ export type REPORT_ENTRY_QUERY_RESULT = {
 declare global {
   interface SanityQueries {
     '{\n  "events": *[_type == "event" && defined(slug.current) && coalesce(endDate, startDate) >= $now]\n    | order(startDate asc) {\n      _id,\n      name,\n      "slug": slug.current,\n      startDate,\n      endDate,\n      "venueName": coalesce(venue->name, venueText),\n      area,\n      cost,\n      kind\n    },\n  "counts": {\n    "events": count(*[_type == "event" && defined(slug.current) && coalesce(endDate, startDate) >= $now]),\n    "groups": count(*[_type == "group" && defined(slug.current)]),\n    "places": count(*[_type == "place" && defined(slug.current)]),\n    "companies": count(*[_type == "company" && defined(slug.current)]),\n    "resources": count(*[_type == "resource" && defined(slug.current)])\n  }\n}': HOME_QUERY_RESULT;
-    '\n  *[_type == "event" && defined(slug.current) && coalesce(endDate, startDate) >= $now]\n    | order(startDate asc) {\n      _id,\n      name,\n      "slug": slug.current,\n      summary,\n      kind,\n      startDate,\n      "venueName": coalesce(venue->name, venueText),\n      area,\n      angle,\n      cost\n    }\n': EVENTS_LIST_QUERY_RESULT;
+    '\n  *[_type == "event" && defined(slug.current) && coalesce(endDate, startDate) >= $now]\n    | order(startDate asc) {\n      _id,\n      name,\n      "slug": slug.current,\n      summary,\n      kind,\n      startDate,\n      "venueName": coalesce(venue->name, venueText),\n      area,\n      angle,\n      cost,\n      "topics": topics[]->name\n    }\n': EVENTS_LIST_QUERY_RESULT;
     '\n  *[_type == "event" && defined(slug.current)].slug.current\n': EVENT_SLUGS_QUERY_RESULT;
     '\n  *[_type == "event" && slug.current == $slug][0] {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    startDate,\n    endDate,\n    "venueName": coalesce(venue->name, venueText),\n    area,\n    cost,\n    angle,\n    format,\n    ticketUrl,\n    website,\n    lastChecked,\n    thanksTo,\n    description,\n    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },\n    "topics": topics[]->{ _id, name, "slug": slug.current },\n    "venue": venue->{ name, "slug": slug.current, neighborhood, address },\n    // A Group or a Company (one field, two types): _type says which page to link to, and each\n    // brings its own meta line (a group\'s frequency and feed, a company\'s whyListed).\n    "organizer": organizer->{ _type, name, "slug": slug.current, frequency, calendarFeedUrl, whyListed },\n    "related": *[\n      _type == "event" && _id != ^._id && defined(slug.current)\n      && coalesce(endDate, startDate) >= $now\n    ] | order(count((topics[]._ref)[@ in ^.^.topics[]._ref]) desc, startDate asc) [0...3] {\n      _id,\n      name,\n      "slug": slug.current,\n      startDate,\n      "venueName": coalesce(venue->name, venueText),\n      area,\n      cost,\n      kind\n    }\n  }\n': EVENT_DETAIL_QUERY_RESULT;
     "\n  *[defined(lastChecked)] | order(lastChecked desc)[0].lastChecked\n": SITE_LAST_CHECKED_QUERY_RESULT;
-    '\n  *[_type == "group" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    frequency,\n    "usualPlaceName": coalesce(usualPlace->name, usualPlaceText),\n    area,\n    angle,\n    cost,\n    calendarFeedUrl\n  }\n': GROUPS_LIST_QUERY_RESULT;
+    '\n  *[_type == "group" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    frequency,\n    "usualPlaceName": coalesce(usualPlace->name, usualPlaceText),\n    area,\n    angle,\n    cost,\n    calendarFeedUrl,\n    "topics": topics[]->name\n  }\n': GROUPS_LIST_QUERY_RESULT;
     '\n  *[_type == "group" && slug.current == $slug][0] {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    frequency,\n    "usualPlaceName": coalesce(usualPlace->name, usualPlaceText),\n    area,\n    angle,\n    cost,\n    format,\n    joinUrl,\n    calendarFeedUrl,\n    website,\n    lastChecked,\n    thanksTo,\n    description,\n    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },\n    "usualPlace": usualPlace->{ name, "slug": slug.current, neighborhood },\n    "topics": topics[]->{ _id, name, "slug": slug.current },\n    "upcoming": *[\n      _type == "event" && organizer._ref == ^._id && defined(slug.current)\n      && coalesce(endDate, startDate) >= $now\n    ] | order(startDate asc) [0] { _id, name, "slug": slug.current, startDate, endDate },\n    "related": *[_type == "group" && _id != ^._id && defined(slug.current)]\n      | order(count((topics[]._ref)[@ in ^.^.topics[]._ref]) desc, select(kind == ^.kind => 1, 0) desc, name asc)\n      [0...3] { _id, name, "slug": slug.current, kind, frequency, "usualPlaceName": coalesce(usualPlace->name, usualPlaceText), area, cost }\n  }\n': GROUP_DETAIL_QUERY_RESULT;
     '\n  *[_type == "group" && defined(slug.current)].slug.current\n': GROUP_SLUGS_QUERY_RESULT;
-    '\n  *[_type == "place" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    neighborhood,\n    address,\n    area,\n    cost,\n    featured\n  }\n': PLACES_LIST_QUERY_RESULT;
+    '\n  *[_type == "place" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    neighborhood,\n    address,\n    area,\n    cost,\n    featured,\n    "topics": topics[]->name\n  }\n': PLACES_LIST_QUERY_RESULT;
     '\n  *[_type == "place" && defined(slug.current)].slug.current\n': PLACE_SLUGS_QUERY_RESULT;
     '\n  *[_type == "place" && slug.current == $slug][0] {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    neighborhood,\n    address,\n    location,\n    area,\n    cost,\n    laptopFriendly,\n    hostsEvents,\n    nearestTransit,\n    website,\n    lastChecked,\n    thanksTo,\n    description,\n    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },\n    "topics": topics[]->{ _id, name, "slug": slug.current },\n    "events": *[\n      _type == "event" && venue._ref == ^._id && defined(slug.current)\n      && coalesce(endDate, startDate) >= $now\n    ] | order(startDate asc) [0...3] { _id, name, "slug": slug.current, startDate, endDate },\n    "groups": *[_type == "group" && usualPlace._ref == ^._id && defined(slug.current)]\n      | order(name asc) [0...3] { _id, name, "slug": slug.current, frequency, calendarFeedUrl },\n    "related": *[_type == "place" && _id != ^._id && defined(slug.current)]\n      | order(\n          select(defined(location) && defined(^.location) => geo::distance(location, ^.location), 1e12) asc,\n          name asc\n        )\n      [0...3] { _id, name, "slug": slug.current, kind, neighborhood, area, cost }\n  }\n': PLACE_DETAIL_QUERY_RESULT;
-    '\n  *[_type == "company" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    whyListed,\n    kind,\n    neighborhood,\n    area,\n    "stack": siteStack[]->name\n  }\n': COMPANIES_LIST_QUERY_RESULT;
+    '\n  *[_type == "company" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    whyListed,\n    kind,\n    neighborhood,\n    area,\n    "stack": siteStack[]->name,\n    "topics": topics[]->name\n  }\n': COMPANIES_LIST_QUERY_RESULT;
     '\n  *[_type == "company" && slug.current == $slug][0] {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    whyListed,\n    neighborhood,\n    area,\n    size,\n    workStyle,\n    signals,\n    "stack": siteStack[]->name,\n    siteNotes,\n    careersUrl,\n    website,\n    lastChecked,\n    thanksTo,\n    description,\n    image { alt, crop, hotspot, asset->{ _id, url, metadata { lqip } } },\n    "topics": topics[]->{ _id, name, "slug": slug.current },\n    "events": *[\n      _type == "event" && organizer._ref == ^._id && defined(slug.current)\n      && coalesce(endDate, startDate) >= $now\n    ] | order(startDate asc) [0...3] {\n      _id, name, "slug": slug.current, startDate, endDate, "venueName": coalesce(venue->name, venueText)\n    },\n    "related": *[_type == "company" && _id != ^._id && defined(slug.current)]\n      | order(\n          (\n            coalesce(count((siteStack[]._ref)[@ in ^.^.siteStack[]._ref]), 0)\n            + coalesce(count((topics[]._ref)[@ in ^.^.topics[]._ref]), 0)\n          ) desc,\n          name asc\n        )\n      [0...3] { _id, name, "slug": slug.current, kind, neighborhood, area, size, workStyle }\n  }\n': COMPANY_DETAIL_QUERY_RESULT;
     '\n  *[_type == "company" && defined(slug.current)].slug.current\n': COMPANY_SLUGS_QUERY_RESULT;
     '\n  *[_type == "resource" && defined(slug.current)] | order(name asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    summary,\n    kind,\n    detail,\n    pricing,\n    author,\n    featured,\n    "topics": topics[]->name,\n    "worksWith": worksWith[]->name\n  }\n': RESOURCES_LIST_QUERY_RESULT;
