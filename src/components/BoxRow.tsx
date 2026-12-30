@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+import { externalLinkProps } from "@/lib/external-link";
 import { DateBox } from "./DateBox";
+import { NewTabNote } from "./NewTabNote";
 
 /**
  * Box row: boxed link row (More like this, This week, Next up, Start here).
@@ -17,7 +19,7 @@ export type BoxRowProps = {
   name: ReactNode;
   /** what or when · where · cost */
   meta: ReactNode;
-  /** The entry's page */
+  /** The entry's page; an address on another site opens in a new tab */
   href: string;
   /** Date box top: month, weekday or kind */
   dateTop: ReactNode;
@@ -31,6 +33,7 @@ export function BoxRow({ name, meta, href, dateTop, dateMain, highlight = false 
   return (
     <a
       href={href}
+      {...externalLinkProps(href)}
       className="group relative flex items-center border-default border-border-primary pr-xxsmall text-text-primary no-underline hover:z-1 hover:border-border-accent-alternate hover:bg-background-primary hover:pattern-hatch hover:theme-inverse lg:pr-small"
     >
       <DateBox top={dateTop} main={dateMain} highlight={highlight} />
@@ -41,6 +44,7 @@ export function BoxRow({ name, meta, href, dateTop, dateMain, highlight = false 
       <div aria-hidden="true" className="shrink-0 font-heading text-label">
         →
       </div>
+      <NewTabNote href={href} />
     </a>
   );
 }

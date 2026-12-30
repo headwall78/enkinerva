@@ -5,8 +5,10 @@ import { Callout } from "@/components/Callout";
 import { CollectionShell } from "@/components/CollectionShell";
 import { DetailHeader } from "@/components/DetailHeader";
 import { MobileHeader } from "@/components/MobileHeader";
+import { NewTabNote } from "@/components/NewTabNote";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Tag } from "@/components/Tag";
+import { externalLinkProps } from "@/lib/external-link";
 import { aboutItem, sections, utilities } from "@/lib/nav";
 import { AboutContents } from "./AboutContents";
 import royPortrait from "./roy-portrait.jpg";
@@ -63,7 +65,19 @@ const checks = [
   ],
 ];
 
-const outsideLink = "text-text-primary no-underline hover:underline";
+/** Link to another site, with the ↗. */
+function OutsideLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a
+      href={href}
+      {...externalLinkProps(href)}
+      className="text-text-primary no-underline hover:underline"
+    >
+      {children} <span aria-hidden="true">↗</span>
+      <NewTabNote href={href} />
+    </a>
+  );
+}
 
 function Section({
   id,
@@ -214,23 +228,15 @@ export default function AboutPage() {
             <div className="flex flex-col gap-tiny bg-background-primary p-small @xl:p-medium">
               <p className="font-heading text-label uppercase text-accent-primary">Curated by</p>
               <h3 className="font-heading text-h4">Roy</h3>
-              {/* DRAFT for Roy: his bio, in his words (Figma leaves it open). */}
+              {/* Roy's own details and wording direction (2026-12-29); no tech here on purpose. */}
               <p className="font-body text-regular text-text-secondary">
-                I’m a Webflow developer and designer. I design and build sites visually, then wire
-                up the technical side: CMS, React and Next.js. I made this guide because everything
-                for people who do both was scattered.
+                I’m a web designer and developer, and I’m passionate about both: designing things
+                and building them. I’m a Bay Area native, I went to SF State, and I’m the best skier
+                on the mountain.
               </p>
               <p className="flex flex-wrap gap-small font-heading text-label uppercase">
-                <a href="https://www.headwall.io" rel="noopener noreferrer" className={outsideLink}>
-                  Website <span aria-hidden="true">↗</span>
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/headwall"
-                  rel="noopener noreferrer"
-                  className={outsideLink}
-                >
-                  LinkedIn <span aria-hidden="true">↗</span>
-                </a>
+                <OutsideLink href="https://www.headwall.io">Website</OutsideLink>
+                <OutsideLink href="https://www.linkedin.com/in/headwall">LinkedIn</OutsideLink>
               </p>
             </div>
           </div>
@@ -256,13 +262,9 @@ export default function AboutPage() {
             brief and reviewed each stage before approving the next.
           </p>
           <p className="font-heading text-label uppercase">
-            <a
-              href="https://github.com/headwall78/enkinerva#how-this-was-built"
-              rel="noopener noreferrer"
-              className={outsideLink}
-            >
-              Read the build notes on GitHub <span aria-hidden="true">↗</span>
-            </a>
+            <OutsideLink href="https://github.com/headwall78/enkinerva#how-this-was-built">
+              Read the build notes on GitHub
+            </OutsideLink>
           </p>
         </Section>
       </main>

@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { externalLinkProps } from "@/lib/external-link";
+import { NewTabNote } from "./NewTabNote";
 
 /**
  * Button.
@@ -6,7 +8,7 @@ import type { ReactNode } from "react";
  * (`button_component`, variants Primary and Secondary).
  *
  * Colours come only from the component tokens (Button Primary/*, Button Secondary/*), so a
- * Theme mode swap recolours it with no extra classes.
+ * Theme mode swap recolours it with no extra classes. Links to other sites open in a new tab.
  */
 export type ButtonProps = {
   text: ReactNode;
@@ -25,9 +27,11 @@ export function Button({ text, href, variant = "primary" }: ButtonProps) {
   return (
     <a
       href={href}
+      {...externalLinkProps(href)}
       className={`inline-flex items-center justify-center border-divider px-small py-tiny font-body text-regular no-underline ${variantClasses[variant]}`}
     >
       {text}
+      <NewTabNote href={href} />
     </a>
   );
 }

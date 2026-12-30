@@ -1,3 +1,6 @@
+import { externalLinkProps } from "@/lib/external-link";
+import { NewTabNote } from "./NewTabNote";
+
 /**
  * Detail footer: end of every detail page.
  * Figma: Components (cauliflower) > Detail footer (10326:6987).
@@ -22,8 +25,9 @@ export function DetailFooter({ lastChecked, website, reportHref }: DetailFooterP
       {(website || reportHref) && (
         <div className="flex flex-wrap gap-small text-text-primary">
           {website && (
-            <a href={website} className="no-underline hover:underline" rel="noopener noreferrer">
+            <a href={website} {...externalLinkProps(website)} className="no-underline hover:underline">
               Official site <span aria-hidden="true">↗</span>
+              <NewTabNote href={website} />
             </a>
           )}
           {reportHref && (

@@ -77,12 +77,13 @@ export function Rail({ sections, utilities, selected }: RailProps) {
         </ul>
         {/* Pattern panel: fills the leftover height; the wordmark sits on a solid tab. On short
             windows the panel is shorter than the wordmark, so only the lines show (globals.css,
-            rail-panel), rather than a cropped word. */}
+            rail-panel), rather than a cropped word. The writing mode turns the padding too: px is
+            the ends of the word, py its sides (Roy, 2026-12-29: narrower sides, longer ends). */}
         <div
           aria-hidden="true"
           className="rail-panel flex min-h-xlarge flex-1 items-center justify-center overflow-hidden pattern-rail"
         >
-          <span className="rail-wordmark bg-background-primary px-xtiny py-xxsmall font-heading text-h4 text-text-primary [writing-mode:vertical-rl]">
+          <span className="rail-wordmark bg-background-primary px-tiny py-xxtiny font-heading text-h4 text-text-primary [writing-mode:vertical-rl]">
             enkinerva
           </span>
         </div>

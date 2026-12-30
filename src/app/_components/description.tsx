@@ -1,4 +1,6 @@
 import type { PortableTextComponents } from "next-sanity";
+import { externalLinkProps } from "@/lib/external-link";
+import { NewTabNote } from "@/components/NewTabNote";
 
 /**
  * How a description (Portable Text) renders on a detail page: Text/Large paragraphs at the same
@@ -10,8 +12,9 @@ export const descriptionComponents: PortableTextComponents = {
   },
   marks: {
     link: ({ children, value }) => (
-      <a href={value?.href} className="underline" rel="noopener noreferrer">
+      <a href={value?.href} {...externalLinkProps(value?.href)} className="underline">
         {children}
+        <NewTabNote href={value?.href} />
       </a>
     ),
   },
