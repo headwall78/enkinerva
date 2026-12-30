@@ -136,3 +136,5 @@ A plain list of what was drafted, what Roy changed and why. For Roy's own use an
 2026-12-30: Link arrows drawn instead of typed. The web fonts don't include → or ↗, so Safari borrowed one half the size of Chrome's. Found by Claude in a check with Safari's engine; Roy asked for the icon and approved it from a before and after.
 
 2026-12-30: Link preview image, for when a link to the site is shared. Claude mocked up two, El Rey in peach and Sutro Tower in cream, and recommended El Rey; Roy chose Sutro Tower, and wants the peach El Rey used somewhere later. The lines are twice as far apart as on the site, because previews are shown small.
+
+2026-12-30: Events rule widened by Roy after Claude researched real entries: single evening talks count, and so do online-only events that are important enough and connected to the Bay Area, judged one by one. Accessibility added as the fourth topic. The Events and About pages reworded to match; Claude suggested the lines, and Roy asked for a plainer one on About and picked it.

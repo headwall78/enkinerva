@@ -8,7 +8,7 @@ import { EventsList } from "./EventsList";
 
 export const metadata: Metadata = {
   title: "Events · enkinerva",
-  description: "Big, well-announced design and front-end events in the Bay Area.",
+  description: "Design and front-end events in the Bay Area, from conferences to evening talks.",
 };
 
 // /events. Two different screens from one URL, as in Figma:

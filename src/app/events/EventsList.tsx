@@ -78,7 +78,7 @@ export function EventsList({ events, now, variant, selectedSlug }: EventsListPro
         eyebrow="01 / Collection"
         title="Events"
         countLabel={`${events.length} upcoming`}
-        description="Big, well-announced events only. Reviewed weekly."
+        description="Worth planning ahead for. Reviewed weekly."
         searchLabel="Search events"
         query={query}
         onQueryChange={setQuery}
@@ -171,9 +171,9 @@ function NoUpcoming({ gutter }: { gutter: string }) {
       <div className="h-xlarge border-default border-border-primary p-tiny pattern-hairline">
         <LabelTab text="Quiet stretch" />
       </div>
-      <p className="font-heading text-h5 text-text-primary">No big events on the calendar right now.</p>
+      <p className="font-heading text-h5 text-text-primary">Nothing on the calendar right now.</p>
       <p className="font-body text-small text-text-secondary">
-        Big events get announced in waves. Check back soon.
+        Events get announced in waves. Check back soon.
       </p>
     </div>
   );

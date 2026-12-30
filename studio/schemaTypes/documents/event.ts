@@ -2,7 +2,7 @@ import {defineField, defineType} from 'sanity'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {areaOptions, sharedFields, sharedGroups} from '../shared/shared-fields'
 
-// Big one-off events, announced well in advance (docs/data-model.md, "Event").
+// One-off events, announced well in advance (docs/data-model.md, "Event").
 // `venue` points to a Place; `venueText` stays for venues without their own entry.
 // `organizer` points to the Group or Company that runs it (one field, two types).
 export const event = defineType({

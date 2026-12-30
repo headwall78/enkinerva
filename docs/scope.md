@@ -1,6 +1,6 @@
 # Scope: who the site is for and what gets listed
 
-*Status: agreed with Roy, 2026-12-02.*
+*Status: agreed with Roy, 2026-12-02. Events rule widened 2026-12-30 (evening talks, some online events).*
 
 ## The line on the site
 
@@ -43,7 +43,7 @@ No skill-level tag: level is too hard to judge reliably from the outside.
 
 | Type | Rule |
 |---|---|
-| **Events** | Big, announced well in advance, and a real share of the program passes the test above. Reviewed about weekly. |
+| **Events** | Announced well in advance, and a real share of the program passes the test above. Conferences and design weeks, and single evening talks too. Online-only events when they're important enough and connected to the Bay Area in some way; Roy judges each one. Reviewed about weekly. |
 | **Groups** | Recurring, active within the last few months, and a real share of the content passes the test. |
 | **Places** | Actually used by this community (for working, making or events). |
 | **Resources** | Passes the test above and is something Roy would point a person in this field to. Not limited to the Bay Area. Free or open-source preferred; paid is fine when clearly marked. Roy's own testing notes are added where he has used it. |

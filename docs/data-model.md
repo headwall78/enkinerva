@@ -39,7 +39,7 @@ Submission (private) ──entry──▶ Event, Group, Place, Company or Resour
 
 ## Event
 
-Big one-off events only, announced well in advance (conferences, design weeks, notable talks). Reviewed about weekly.
+One-off events, announced well in advance (conferences, design weeks, single evening talks). Which ones qualify: docs/scope.md. Reviewed about weekly.
 
 | Field | Webflow type | Sanity type | Notes |
 |---|---|---|---|

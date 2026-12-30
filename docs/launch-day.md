@@ -18,7 +18,7 @@ The order matters. The samples go last before the announcement, because an empty
 
 1. [ ] **Back up Sanity.** Export the whole dataset first, because deleting is permanent. The file stays out of the repo: it includes people's form submissions.
 2. [ ] **Delete the 31 samples:** 4 events, 6 groups, 6 places, 6 companies, 9 resources. Their IDs start with `event-test-` or contain `-sample-`, so a real entry can't be caught by mistake. Delete in that order: Sanity won't delete a place while an event or group still points to it.
-3. [ ] **Keep** the three topics (Design systems, Motion, Prototyping) and the four site stacks (Astro, Framer, Next.js, Webflow). Real entries will use them.
+3. [ ] **Keep** the four topics (Accessibility, Design systems, Motion, Prototyping) and the four site stacks (Astro, Framer, Next.js, Webflow). Real entries will use them.
 4. [ ] **Clear the leftovers, if Roy says so:** two unpublished test drafts (an event and a topic), the screenshot the draft event uses, and the "test" form submission.
 5. [ ] **Look at the live site.** The publish webhook should clear the saved pages within seconds. Check the home page, all five lists, a topic and search, on a phone and a desktop. An old sample link should say "Off the map", and `/sitemap.xml` should list only real pages.
 6. [ ] **Add `robots.txt`** (`src/app/robots.ts`): everything allowed, plus the address of the sitemap. Search and the report forms are *not* blocked there. They already tell Google not to list them, and Google has to be able to open a page to read that.

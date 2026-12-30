@@ -17,7 +17,7 @@ export type CollectionListHeaderProps = {
   title: string;
   /** "4 upcoming", "6 groups" */
   countLabel: string;
-  /** Column only: "Big, well-announced events only. Reviewed weekly." */
+  /** Column only: "Worth planning ahead for. Reviewed weekly." */
   description: string;
   /** "Search events": the field's label and placeholder */
   searchLabel: string;

@@ -26,7 +26,7 @@ Scope is deliberately narrow: design engineering in the Bay Area, not all of tec
 
 **Content (about 60 entries at launch)**
 
-- **Events:** big one-off events only (conferences, design weeks, notable talks), announced well in advance. Roy reviews them about weekly; past events hide automatically and move to an archive.
+- **Events:** one-off events (conferences, design weeks, single evening talks), announced well in advance. Online-only ones when they matter and connect to the Bay Area (docs/scope.md). Roy reviews them about weekly; past events hide automatically and move to an archive.
 - **Groups:** recurring meetups, talk series, communities
 - **Places:** coworking, maker spaces, laptop-friendly cafés, event venues
 - **Companies:** Bay Area companies where design engineering visibly happens, each with a one-line reason it's listed, the public signals behind it, and how its site is built
@@ -79,7 +79,7 @@ On mobile, "This week" becomes the home screen behind the logo, because there is
 
 ## Not in scope
 
-- Small one-off events (only big, well-announced ones are listed)
+- One-off events that aren't announced well in advance
 - All of tech, or a national directory
 - A jobs board (companies link to their own career pages)
 - User accounts

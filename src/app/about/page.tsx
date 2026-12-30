@@ -53,7 +53,7 @@ const titles = [
 ];
 
 const rules = [
-  ["Events", "Big, announced well in advance, and a real share of the program passes the test."],
+  ["Events", "Announced well ahead, and mostly about designing or building interfaces."],
   ["Groups", "Recurring, active in the last few months, and mostly on topic."],
   ["Places", "Actually used by this community, for working, making or events."],
   ["Companies", "Bay Area presence plus at least one public signal, and a one-line reason it’s listed."],
