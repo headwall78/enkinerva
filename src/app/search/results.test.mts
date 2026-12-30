@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { type Guide, guideTopics, resultsLine, searchGuide } from "./results.ts";
+import type { Guide } from "../../lib/guide.ts";
+import { guideTopics, resultsLine, searchGuide } from "./results.ts";
 
 // Only the fields the results read; the real entries carry a few more.
 const guide = {

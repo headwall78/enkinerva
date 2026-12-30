@@ -16,6 +16,7 @@ import {
   costLabel,
   countStartingWithin,
   dateRange,
+  dateSpan,
   dayOfMonth,
   directionsUrl,
   formatLabel,
@@ -28,6 +29,7 @@ import {
   groupByWhen,
   joinMeta,
   locationLine,
+  meetupShortDate,
   meetupDate,
   meetingThisWeek,
   monthKey,
@@ -101,6 +103,20 @@ test("dateRange collapses shared month and year", () => {
   assert.equal(dateRange("2026-11-30T18:00:00.000Z", "2026-12-02T18:00:00.000Z"), "Nov 30 – Dec 2, 2026");
   // Same-day end (a long evening) reads as one date.
   assert.equal(dateRange(start, "2026-12-13T05:00:00.000Z"), "Dec 12, 2026");
+});
+
+test("dateSpan is the range without its year", () => {
+  const start = "2026-12-13T02:00:00.000Z"; // Dec 12 in San Francisco
+  assert.equal(dateSpan(start), "Dec 12");
+  assert.equal(dateSpan(start, null), "Dec 12");
+  assert.equal(dateSpan(start, "2026-12-13T05:00:00.000Z"), "Dec 12");
+  assert.equal(dateSpan(start, "2026-12-15T02:00:00.000Z"), "Dec 12–14");
+  assert.equal(dateSpan("2026-12-30T18:00:00.000Z", "2027-01-02T18:00:00.000Z"), "Dec 30 – Jan 2");
+});
+
+test("meetupShortDate reads as text, all-day dates on their own day", () => {
+  assert.equal(meetupShortDate({ start: "2027-01-08", allDay: true }), "Jan 8");
+  assert.equal(meetupShortDate({ start: "2027-01-09T03:00:00.000Z", allDay: false }), "Jan 8");
 });
 
 test("calendarDate reads a date-only value as that calendar day in any time zone", () => {

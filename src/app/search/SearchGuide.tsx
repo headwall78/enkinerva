@@ -8,8 +8,9 @@ import { PatternTile } from "@/components/PatternTile";
 import { SearchField } from "@/components/SearchField";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Tag } from "@/components/Tag";
+import type { Guide } from "@/lib/guide";
 import { SEARCH_HREF, searchHref } from "@/lib/nav";
-import { type Guide, guideTopics, resultsLine, searchGuide } from "./results";
+import { guideTopics, resultsLine, searchGuide } from "./results";
 
 /** Longer than any real search; keeps a pasted page of text out of the address. */
 const MAX_LENGTH = 100;

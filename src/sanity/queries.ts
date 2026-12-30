@@ -49,11 +49,14 @@ export const EVENTS_LIST_QUERY = defineQuery(`
       summary,
       kind,
       startDate,
+      endDate,
       "venueName": coalesce(venue->name, venueText),
       area,
       angle,
       cost,
-      "topics": topics[]->name
+      featured,
+      "topics": topics[]->name,
+      "topicSlugs": topics[]->slug.current
     }
 `);
 
@@ -129,7 +132,9 @@ export const GROUPS_LIST_QUERY = defineQuery(`
     angle,
     cost,
     calendarFeedUrl,
-    "topics": topics[]->name
+    featured,
+    "topics": topics[]->name,
+    "topicSlugs": topics[]->slug.current
   }
 `);
 
@@ -189,7 +194,8 @@ export const PLACES_LIST_QUERY = defineQuery(`
     area,
     cost,
     featured,
-    "topics": topics[]->name
+    "topics": topics[]->name,
+    "topicSlugs": topics[]->slug.current
   }
 `);
 
@@ -252,8 +258,10 @@ export const COMPANIES_LIST_QUERY = defineQuery(`
     kind,
     neighborhood,
     area,
+    featured,
     "stack": siteStack[]->name,
-    "topics": topics[]->name
+    "topics": topics[]->name,
+    "topicSlugs": topics[]->slug.current
   }
 `);
 
@@ -326,6 +334,7 @@ export const RESOURCES_LIST_QUERY = defineQuery(`
     author,
     featured,
     "topics": topics[]->name,
+    "topicSlugs": topics[]->slug.current,
     "worksWith": worksWith[]->name
   }
 `);
@@ -381,5 +390,18 @@ export const REPORT_ENTRY_QUERY = defineQuery(`
     _id,
     name,
     lastChecked
+  }
+`);
+
+/**
+ * Every topic, A–Z. A topic page finds its own here and its related topics among the rest; its
+ * entries come from the five lists above, which carry `topicSlugs` for that.
+ */
+export const TOPICS_QUERY = defineQuery(`
+  *[_type == "topic" && defined(slug.current)] | order(name asc) {
+    _id,
+    name,
+    "slug": slug.current,
+    summary
   }
 `);

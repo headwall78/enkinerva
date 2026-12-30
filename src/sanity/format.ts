@@ -155,6 +155,19 @@ export function dateRange(startIso: string, endIso?: string | null): string {
 }
 
 /**
+ * "Dec 12–14": dateRange without the year, for a list row, where upcoming dates are close enough
+ * not to need it.
+ */
+export function dateSpan(startIso: string, endIso?: string | null): string {
+  const start = shortDate(startIso);
+  const end = endIso ? shortDate(endIso) : start;
+  if (end === start) return start;
+  const [startMonth] = start.split(" ");
+  const [endMonth, endDay] = end.split(" ");
+  return startMonth === endMonth ? `${start}–${endDay}` : `${start} – ${end}`;
+}
+
+/**
  * "Dec 1, 2026": a Sanity `date` field (Last checked). A date-only value has no time zone,
  * and `new Date("2026-12-01")` is UTC midnight, which is Nov 30 in San Francisco. Formatting
  * it in UTC keeps the calendar day the editor picked.
@@ -329,6 +342,12 @@ export function meetupDate(
   const utc = (options: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat("en-US", { timeZone: "UTC", ...options }).format(new Date(next.start));
   return { top: utc(topOptions), main: utc({ day: "2-digit" }) };
+}
+
+/** "Jan 8": a next meetup in a line of text. */
+export function meetupShortDate(next: { start: string; allDay: boolean }): string {
+  const { top, main } = meetupDate(next);
+  return `${top} ${Number(main)}`;
 }
 
 /** The Bay Area day number of a next meetup; an all-day date is its own calendar day. */

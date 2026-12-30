@@ -114,7 +114,7 @@ Bay Area companies where design engineering visibly happens. Listing rules are i
 
 | Collection | Fields | Used by |
 |---|---|---|
-| **Topic** | `name`, `slug`, `color` (optional) | Event, Group, Place, Company, Resource |
+| **Topic** | `name`, `slug`, `summary` (optional: the line under the name on its page), `color` (optional, not built) | Event, Group, Place, Company, Resource |
 | **Stack** | `name`, `slug`, `website` | Company (`siteStack`), Resource (`worksWith`). Built 2026-12-23 |
 | **Signal** | `name`, `slug`, `description` | Company (`signals`). A fixed list of five, kept as a collection only because Webflow option fields are single-choice. **Not a document type in Sanity** (2026-12-22): Sanity stores several values from a fixed list directly, so the five wordings live in the schema and there is nothing to manage. |
 
