@@ -498,7 +498,7 @@ input[type="search"]::-webkit-search-cancel-button {
 @property --intro-reveal {
   syntax: "<number>";
   inherits: false;
-  initial-value: 1;
+  initial-value: 0;
 }
 @property --intro-tower-edge {
   syntax: "<length>";
@@ -542,6 +542,11 @@ html.intro-play .sutro-intro[data-playing] {
 .sutro-intro__frame {
   isolation: isolate;
   overflow: hidden;
+}
+/* The picture waits, hidden, until the animation has set its first frame: before that it would
+   sit at full size, unmasked, in the top-left corner. Only the navy cover shows meanwhile. */
+.sutro-intro:not([data-playing]) .sutro-intro__frame {
+  visibility: hidden;
 }
 .sutro-intro__halftone {
   overflow: hidden;
