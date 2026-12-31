@@ -76,7 +76,7 @@ export const company = defineType({
       name: 'neighborhood',
       type: 'string',
       group: 'content',
-      description: 'e.g. "SoMa, San Francisco", "Oakland". Shown under the name in lists.',
+      description: 'Just the neighborhood, e.g. "SoMa" or "Uptown": the city comes from Area. Leave empty if unknown. Shown under the name in lists.',
     }),
 
     sharedFields.image,
