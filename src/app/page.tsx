@@ -50,6 +50,7 @@ async function Hero() {
         <HeroMedia
           label="Image 01 · Sutro Tower"
           mobileLabel="Image 01"
+          introTarget
           photo={
             <HalftonePhoto>
               {/* Held at the top, so a wide cell crops the hills rather than the tower. */}

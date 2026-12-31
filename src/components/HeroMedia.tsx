@@ -21,6 +21,8 @@ export type HeroMediaProps = {
   variant?: "image" | "pattern" | "accent";
   /** Image variant only: a HalftonePhoto */
   photo?: ReactNode;
+  /** The cell the Sutro Tower intro lands on (lib/intro-runtime.ts). One per page. */
+  introTarget?: boolean;
 };
 
 const variantClasses = {
@@ -30,10 +32,18 @@ const variantClasses = {
   accent: "justify-start bg-background-primary pattern-accent-lines pt-tiny pl-tiny lg:p-xxsmall",
 } as const;
 
-export function HeroMedia({ label, mobileLabel, note, variant = "image", photo }: HeroMediaProps) {
+export function HeroMedia({
+  label,
+  mobileLabel,
+  note,
+  variant = "image",
+  photo,
+  introTarget,
+}: HeroMediaProps) {
   return (
     <div
       className={`relative isolate flex h-full flex-col items-start overflow-hidden ${variantClasses[variant]}`}
+      data-intro-target={introTarget ? "" : undefined}
     >
       {photo && <div className="absolute inset-0 -z-10">{photo}</div>}
       {mobileLabel ? (

@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { Courier_Prime, IBM_Plex_Mono } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
+import { InlineScript } from "@/components/InlineScript";
 import { TopBar } from "@/components/TopBar";
+import { introLayers } from "./_images/intro";
+import { INTRO_SCENE } from "@/lib/intro-geometry";
+import { introBodyScript, introScript } from "@/lib/intro-script";
 import { searchItem, sections, sitePages } from "@/lib/nav";
 import { siteUrl } from "@/lib/site";
 import { SanityLive } from "@/sanity/live";
@@ -38,11 +42,31 @@ async function SiteTopBar() {
   return <TopBar lastChecked={calendarDay(lastChecked)} search={searchItem} />;
 }
 
+// The Sutro Tower intro's two inline scripts (lib/intro-script.ts), built once.
+const introHeadScript = introScript(Object.values(introLayers).map((layer) => layer.src));
+const introStartScript = introBodyScript({
+  layers: { plate: introLayers.plate.src, tower: introLayers.tower.src, fog: introLayers.fog.src },
+  scene: INTRO_SCENE,
+  tower: { x: 1056, y: 520, width: 119, height: 581 },
+  readyBudgetMs: 1500,
+});
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${ibmPlexMono.variable} ${courierPrime.variable} antialiased`}>
+    // suppressHydrationWarning: the intro script below may add a class before React loads.
+    <html
+      lang="en"
+      className={`${ibmPlexMono.variable} ${courierPrime.variable} antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Decides before the first paint whether the Sutro Tower intro plays (lib/intro-script.ts). */}
+        <InlineScript html={introHeadScript} />
+      </head>
       {/* id="top": the footer's Back to top link. */}
       <body id="top">
+        {/* Starts the intro, if this visit plays it, before the rest of the page is read. */}
+        <InlineScript html={introStartScript} />
         <SiteTopBar />
         {children}
         <SiteFooter sections={sections} sitePages={sitePages} />
