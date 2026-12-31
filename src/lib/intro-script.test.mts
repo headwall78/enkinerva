@@ -96,3 +96,54 @@ test("introBodyScript: if the intro breaks, the page shows", () => {
   assert.doesNotThrow(() => new Function("document", bodyScript)(document));
   assert.deepEqual(removed, [INTRO_CLASS]);
 });
+
+test("playIntro: the crop is still animating when the overlay goes, and goes before it's cancelled", async () => {
+  // Chrome can drop a clip-path for one frame when its animation ends or is cancelled, which
+  // flashed the whole picture over the page.
+  type Played = { keyframes: Keyframe[]; end: number; finish: () => void };
+  const played: Played[] = [];
+  const log: string[] = [];
+  const classes = new Set([INTRO_CLASS]);
+  const element = () => ({
+    style: { setProperty() {} },
+    dataset: {},
+    appendChild() {},
+    decode: async () => {},
+    remove: () => void log.push("removed"),
+    setAttribute() {},
+    animate(keyframes: Keyframe[], timing: { delay: number; duration: number }) {
+      let finish = () => {};
+      const finished = new Promise<void>((resolve) => (finish = resolve));
+      played.push({ keyframes, end: timing.delay + timing.duration, finish });
+      return { finished, cancel: () => void log.push("cancelled") };
+    },
+  });
+  const document = {
+    readyState: "complete",
+    fonts: { ready: Promise.resolve() },
+    body: element(),
+    documentElement: {
+      clientWidth: 1500,
+      clientHeight: 845,
+      classList: { contains: (c: string) => classes.has(c), remove: (c: string) => void classes.delete(c) },
+    },
+    createElement: element,
+    querySelector: () => ({ getBoundingClientRect: () => ({ x: 750, y: 70, width: 375, height: 405 }) }),
+  };
+  const window = { scrollY: 0, addEventListener() {}, removeEventListener() {} };
+  const settle = () => new Promise((resolve) => setImmediate(resolve));
+
+  new Function("document", "window", "setTimeout", bodyScript)(document, window, () => 0);
+  await settle();
+
+  const crop = played.find((a) => "clipPath" in a.keyframes[0]);
+  const last = played.at(-1);
+  assert.ok(crop && last && crop !== last);
+  assert.ok(crop.end > last.end + 1000, `crop ends at ${crop.end} ms, the intro at ${last.end} ms`);
+  assert.equal(crop.keyframes.at(-1)?.clipPath, crop.keyframes.at(-2)?.clipPath);
+
+  last.finish();
+  await settle();
+  assert.equal(log[0], "removed");
+  assert.equal(classes.size, 0);
+});

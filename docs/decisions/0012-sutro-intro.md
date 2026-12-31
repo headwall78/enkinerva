@@ -32,5 +32,6 @@ Option 3.
 
 - **The largest paint on the home page becomes the intro's picture on a first visit.** Lighthouse, simulated phone: LCP 1.2 s → 2.4 s (still "good", under 2.5 s), score 100 → 98. Desktop stays at 100. A slow phone in real use skips the intro at 1.5 s rather than wait for it.
 - **Safari's engine draws the stripes differently** for every box size, so in Safari the last 150 ms crossfade onto the real photo shimmers slightly (in Chrome the two are near-identical). Fixing it would mean a second stripe layer just for the cell, which would put a faint rectangle on the full-screen picture.
+- **The crop animation never ends on its own.** Chrome sometimes (about 1 visit in 15 in recordings) drops a `clip-path` for one frame when its animation ends, which flashed the uncropped picture over the page. So the crop holds its final position until the overlay is removed.
 - **The fog drifts left, not right** as in After Effects, and settles where it is in the photo. Drifting right would have shown its cut edge on wide screens at the start, or jumped back at the handover.
 - **About 2 KB more on every page**, compressed: the start script lives in the shared layout so it runs before anything paints, and simply stops on other pages.

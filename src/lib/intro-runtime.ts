@@ -41,6 +41,8 @@ export function playIntro(config: IntroConfig, makeGeometry: typeof introGeometr
     shrink: { delay: 1000, duration: 750, easing: "cubic-bezier(0.8, 0, 0.15, 1)" },
     backdropOut: { delay: 1450, duration: 400, easing: "cubic-bezier(0.5, 0, 0.4, 1)" },
     frameOut: { delay: 1850, duration: 150, easing: "linear" },
+    /** How long the frame's crop stays put after the shrink: well past the end (see start). */
+    cropHold: 5000,
     /** When the hero cell can't be seen whole, the picture fades out after the draw-in instead. */
     fadeAway: { delay: 1000, duration: 400, easing: "ease-in" },
     skip: { delay: 0, duration: 250, easing: "ease-out" },
@@ -108,8 +110,8 @@ export function playIntro(config: IntroConfig, makeGeometry: typeof introGeometr
     if (finished) return;
     finished = true;
     removeListeners();
+    root.remove(); // before cancelling, which would put the picture back to full size
     animations.forEach((a) => a.cancel());
-    root.remove();
     html.classList.remove(config.className);
   };
   const skip = () => {
@@ -177,13 +179,19 @@ export function playIntro(config: IntroConfig, makeGeometry: typeof introGeometr
       const end = geometry.introEnd(cell);
       const inset = geometry.frameInset(viewport, cell);
       run(scene, [{ transform: transform(begin) }, { transform: transform(end) }], T.shrink);
+      // The crop shrinks with the scene, then holds instead of ending. When a clip-path animation
+      // ends, Chrome can drop the crop for one frame, which flashed the whole picture over the
+      // page. So it's still running when finish() takes the overlay away.
+      const crop = `inset(${inset.top}px ${inset.right}px ${inset.bottom}px ${inset.left}px)`;
+      const cropDuration = T.shrink.duration + T.cropHold;
       run(
         frame,
         [
-          { clipPath: "inset(0px 0px 0px 0px)" },
-          { clipPath: `inset(${inset.top}px ${inset.right}px ${inset.bottom}px ${inset.left}px)` },
+          { clipPath: "inset(0px 0px 0px 0px)", easing: T.shrink.easing },
+          { clipPath: crop, offset: T.shrink.duration / cropDuration },
+          { clipPath: crop },
         ],
-        T.shrink,
+        { delay: T.shrink.delay, duration: cropDuration },
       );
       run(backdrop, [{ opacity: 1 }, { opacity: 0 }], T.backdropOut);
       last = run(frame, [{ opacity: 1 }, { opacity: 0 }], T.frameOut);
