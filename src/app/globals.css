@@ -153,14 +153,52 @@
 }
 
 /*
- * Windows too short for the hero at full size, in steps: first less padding, then smaller type,
- * then the headline on one line. The heights are what's left under the browser's own bars, so a
- * 1366x768 laptop lands in the last step. In this order: a later step overrides an earlier one.
+ * Windows too short for the hero at full size, in steps: first a smaller headline with a little
+ * less padding, then smaller text, then the smallest of both. The heights are what's left under the browser's own bars, so a
+ * 1366x768 laptop lands in the last step or two. In this order: a later step overrides an earlier one.
  */
-@custom-variant short (@media (width >= 62rem) and (height < 54rem));
-@custom-variant shorter (@media (width >= 62rem) and (height < 50rem));
-@custom-variant shortest (@media (width >= 62rem) and (height < 44rem));
+@custom-variant short (@media (width >= 62rem) and (height < 56rem));
+@custom-variant shorter (@media (width >= 62rem) and (height < 52rem));
+@custom-variant shortest (@media (width >= 62rem) and (height < 46rem));
 @custom-variant short-phone (@media (width < 62rem) and (height < 47rem));
+
+/*
+ * Hero "Next up" (desktop): it fits its text to its cell instead of stretching the hero, because
+ * event names come from the CMS and a long one in this narrow column would push the scroll strip
+ * off the first screen. As the cell shrinks: smaller title, smaller date, then fewer lines, with
+ * an ellipsis. The heights are what each combination needs, measured inside the cell's padding.
+ */
+@custom-variant next-up-big-date (@container next-up (width >= 11rem) and (height >= 17.25rem));
+@custom-variant next-up-roomy (@container next-up (width >= 12.5rem) and (height >= 22rem));
+@media (width >= 62rem) {
+  .next-up {
+    container: next-up / size;
+  }
+}
+.next-up-text {
+  --title-lines: 2;
+  --meta-lines: 1;
+}
+@container next-up (height >= 13rem) {
+  .next-up-text {
+    --title-lines: 3;
+  }
+}
+@container next-up (height >= 14.5rem) {
+  .next-up-text {
+    --meta-lines: 2;
+  }
+}
+@container next-up (height >= 15.75rem) {
+  .next-up-text {
+    --title-lines: 4;
+  }
+}
+@container next-up (height >= 19rem) {
+  .next-up-text {
+    --title-lines: 5;
+  }
+}
 
 /*
  * Rail pattern panel: hides the vertical wordmark when the panel is too short to show all of

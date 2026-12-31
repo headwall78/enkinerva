@@ -10,6 +10,8 @@ import { SiteLink } from "./SiteLink";
  * Mobile: a one-line strip (dot, NEXT UP · date, title, arrow).
  * Desktop (lg and up): the tall cell, filling its grid cell; the grid's 2px gaps draw the rules.
  * Same elements in both; only the layout changes.
+ * The desktop cell takes the height the hero gives it and fits its text to that (`next-up` in
+ * globals.css), so a long event name never makes the hero taller than the window.
  */
 export type HeroNextUpProps = {
   /** Event startDate, short (Dec 12) */
@@ -28,9 +30,9 @@ export function HeroNextUp({ date, title, meta, href, linkText = "View event" }:
   return (
     <SiteLink
       href={href}
-      className="flex items-center gap-xtiny bg-background-primary px-xxsmall py-tiny text-text-primary no-underline lg:h-full lg:flex-col lg:items-stretch lg:justify-between lg:gap-none lg:p-small shorter:gap-xtiny shorter:py-xxsmall"
+      className="next-up flex items-center gap-xtiny bg-background-primary px-xxsmall py-tiny text-text-primary no-underline lg:h-full lg:flex-col lg:items-stretch lg:justify-between lg:gap-none lg:p-small shorter:py-xxsmall"
     >
-      <div className="flex min-w-0 flex-1 items-center gap-xtiny lg:flex-none lg:flex-col lg:items-stretch lg:gap-tiny shorter:gap-xtiny">
+      <div className="next-up-text flex min-w-0 flex-1 items-center gap-xtiny lg:flex-none lg:flex-col lg:items-stretch next-up-roomy:gap-tiny">
         <div className="flex shrink-0 items-center gap-xtiny font-heading text-label uppercase text-accent-primary">
           <span aria-hidden="true" className="size-xtiny shrink-0 rounded-full bg-accent-primary" />
           <span>Next up</span>
@@ -38,13 +40,13 @@ export function HeroNextUp({ date, title, meta, href, linkText = "View event" }:
             ·
           </span>
         </div>
-        <div className="shrink-0 font-heading text-label uppercase text-accent-primary lg:text-h2 shorter:text-h4 lg:normal-case lg:text-text-primary">
+        <div className="shrink-0 font-heading text-label uppercase text-accent-primary lg:text-h4 lg:whitespace-nowrap lg:normal-case lg:text-text-primary next-up-big-date:text-h2">
           {date}
         </div>
-        <div className="min-w-0 truncate font-heading text-h6 lg:whitespace-normal lg:text-h5 shorter:text-h6">
+        <div className="min-w-0 truncate font-heading text-h6 lg:line-clamp-(--title-lines) lg:whitespace-normal next-up-roomy:text-h5">
           {title}
         </div>
-        <div className="hidden font-body text-small text-text-secondary lg:block">{meta}</div>
+        <div className="hidden font-body text-small text-text-secondary lg:line-clamp-(--meta-lines)">{meta}</div>
       </div>
       <div className="flex shrink-0 items-center gap-xxtiny font-heading text-label uppercase">
         <span className="hidden lg:block">{linkText}</span>
