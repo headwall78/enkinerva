@@ -335,13 +335,14 @@ export function groupByKind<T extends Kinded>(groups: T[]): ListGroup<T>[] {
 /**
  * The Date box for a group's next meetup: "Dec" / "23". A timed meetup is shown in Bay Area time;
  * an all-day one ("2027-01-08") is a calendar date, read as is so it can't slip a day.
- * No meetup: "—" / "—", as for an event without a date.
+ * No meetup: "Next" / "TBA" (Roy, 2026-12-30): most groups have no date at any moment, and a column
+ * of dashes looked unfinished.
  */
 export function meetupDate(
   next: { start: string; allDay: boolean } | null | undefined,
   top: "month" | "weekday" = "month",
 ) {
-  if (!next) return { top: "—", main: "—" };
+  if (!next) return { top: "Next", main: "TBA" };
   const topOptions: Intl.DateTimeFormatOptions = top === "month" ? { month: "short" } : { weekday: "short" };
   if (!next.allDay) return { top: part(new Date(next.start), topOptions), main: dayOfMonth(next.start) };
   const utc = (options: Intl.DateTimeFormatOptions) =>

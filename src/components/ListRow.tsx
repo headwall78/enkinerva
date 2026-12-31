@@ -29,9 +29,9 @@ type CommonProps = {
 };
 
 type DatedProps = CommonProps & {
-  /** Date box month ("Dec"): an event's start, a group's next meetup, or "—" */
+  /** Date box month ("Dec"): an event's start, a group's next meetup ("Next" when it has none), or "—" */
   dateTop: ReactNode;
-  /** Date box day ("12"), or "—" */
+  /** Date box day ("12"), "TBA" for a group with no next meetup, or "—" */
   dateMain: ReactNode;
   /** CMS: angle. Desktop only. */
   tag?: ReactNode;

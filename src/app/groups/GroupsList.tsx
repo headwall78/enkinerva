@@ -18,7 +18,7 @@ import type { GroupListItem } from "@/sanity/group";
  *   "Events / List / Mobile" (10340:8170): same kind groups, the angle moved into the meta.
  *
  * Within a kind, the soonest next meetup comes first; groups with no date in their calendar feed
- * come last, with "—" in the date box (Roy, 2026-12-19). No kind chips on mobile: the list is
+ * come last, with "Next / TBA" in the date box (Roy, 2026-12-19; TBA in place of "—" since 2026-12-30). No kind chips on mobile: the list is
  * already grouped by kind.
  */
 export type GroupsListProps = {

@@ -237,7 +237,9 @@ test("meetupDate shows a timed meetup in Bay Area time and an all-day one as its
   assert.deepEqual(meetupDate({ start: "2026-12-24T03:00:00.000Z", allDay: false }), { top: "Dec", main: "23" });
   // An all-day date must not slip to the day before in SF.
   assert.deepEqual(meetupDate({ start: "2027-01-08", allDay: true }), { top: "Jan", main: "08" });
-  assert.deepEqual(meetupDate(null), { top: "—", main: "—" });
+  // No date in the feed (or no feed): "Next / TBA", so the list row doesn't look unfinished.
+  assert.deepEqual(meetupDate(null), { top: "Next", main: "TBA" });
+  assert.deepEqual(meetupDate(undefined), { top: "Next", main: "TBA" });
 });
 
 test("meetingThisWeek keeps groups whose next meetup is in this Bay Area week, soonest first", () => {
