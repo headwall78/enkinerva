@@ -489,7 +489,12 @@ export function locationLine(
   neighborhood: string | null | undefined,
   area: string | null | undefined,
 ): string | undefined {
-  return [neighborhood, areaLabel(area)].filter(Boolean).join(", ") || undefined;
+  const areaName = areaLabel(area);
+  const hood = neighborhood?.trim();
+  // A neighborhood that only repeats the area ("San Francisco" in SF) would read
+  // "San Francisco, San Francisco": show the area once.
+  if (hood && areaName && hood.toLowerCase() === areaName.toLowerCase()) return areaName;
+  return [hood, areaName].filter(Boolean).join(", ") || undefined;
 }
 
 // Company values (studio/schemaTypes/documents/company.ts).

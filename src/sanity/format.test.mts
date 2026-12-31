@@ -358,6 +358,10 @@ test("locationLine: neighborhood, area, either alone, or nothing", () => {
   assert.equal(locationLine(null, "east-bay"), "East Bay");
   assert.equal(locationLine("Mission", null), "Mission");
   assert.equal(locationLine(null, null), undefined);
+  // A neighborhood that just repeats the area ("San Francisco" in SF) shows once, not twice.
+  assert.equal(locationLine("San Francisco", "sf"), "San Francisco");
+  assert.equal(locationLine(" san francisco ", "sf"), "San Francisco");
+  assert.equal(locationLine("East Bay", "east-bay"), "East Bay");
 });
 
 test("company details: signal, size and work style labels; signals as N of 5", () => {
